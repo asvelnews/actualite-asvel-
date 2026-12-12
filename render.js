@@ -23,10 +23,11 @@
     if (p.length < 3) return MOIS[d.getMonth()].charAt(0).toUpperCase() + MOIS[d.getMonth()].slice(1) + ' ' + d.getFullYear();
     return d.getDate() + ' ' + MOIS[d.getMonth()] + ' ' + d.getFullYear();
   }
-  function played(m) { return m.asvel !== null && m.asvel !== undefined && m.adverse !== null && m.adverse !== undefined; }
-  function win(m) { return played(m) && m.asvel > m.adverse; }
+  function hasScore(m) { return m.asvel !== null && m.asvel !== undefined && m.adverse !== null && m.adverse !== undefined; }
+  function played(m) { return hasScore(m) || m.resultat === 'V' || m.resultat === 'D'; }
+  function win(m) { return hasScore(m) ? m.asvel > m.adverse : m.resultat === 'V'; }
   function matchup(m) { return m.domicile ? 'ASVEL – ' + m.adversaire : m.adversaire + ' – ASVEL'; }
-  function score(m) { return m.domicile ? m.asvel + '-' + m.adverse : m.adverse + '-' + m.asvel; }
+  function score(m) { if (!hasScore(m)) return ''; return m.domicile ? m.asvel + '-' + m.adverse : m.adverse + '-' + m.asvel; }
   function isCup(c) { return c !== 'Betclic ÉLITE' && c !== 'EuroLeague'; }
   function byDate(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
 
@@ -34,9 +35,9 @@
   var PLAYED = ALL.filter(played);
   var UPCOMING = ALL.filter(function (m) { return !played(m); });
 
-  function record(comp) {
+  function record(comp, list) {
     var w = 0, l = 0;
-    PLAYED.forEach(function (m) { if (m.competition === comp) { if (win(m)) w++; else l++; } });
+    (list || PLAYED).forEach(function (m) { if (played(m) && m.competition === comp) { if (win(m)) w++; else l++; } });
     return w + '-' + l;
   }
   function rank(list) {
@@ -46,7 +47,7 @@
 
   // ---------- bandeau des scores ----------
   function scorebar(el) {
-    var h = '<span class="scorebar-label">Scores ASVEL</span>';
+    var h = '';
     if (UPCOMING[0]) {
       var n = UPCOMING[0];
       h += '<a class="score" href="' + BASE + 'calendrier.html"><small>Prochain · ' + shortDate(n.date) + '</small><span>' +
@@ -57,7 +58,8 @@
       h += '<div class="score"><small>' + shortDate(m.date) + ' · ' + esc(m.competition) + '</small><span>' +
         esc(matchup(m)) + ' <b class="' + (w ? 'w' : 'l') + '">' + score(m) + ' ' + (w ? 'V' : 'D') + '</b></span></div>';
     });
-    el.innerHTML = h;
+    el.innerHTML = '<span class="scorebar-label">Scores ASVEL</span><div class="ticker"><div class="ticker-track">' +
+      '<div class="ticker-group">' + h + '</div><div class="ticker-group" aria-hidden="true">' + h + '</div></div></div>';
   }
 
   // ---------- tableau de matchs ----------
@@ -159,13 +161,35 @@
       if (pa < 0) pa = 99; if (pb < 0) pb = 99;
       return pa - pb || a.numero - b.numero;
     });
+    function taille(p) { return p.taille ? (p.taille / 100).toFixed(2).replace('.', ',') + ' m' : '—'; }
     el.innerHTML = '<div class="table-wrap"><table class="data"><thead><tr><th scope="col" class="num">N°</th><th scope="col">Joueur</th><th scope="col">Poste</th>' +
       '<th scope="col" class="num">Taille</th><th scope="col" class="hide-sm">Nationalité</th></tr></thead><tbody>' +
-      list.map(function (p) {
-        var t = p.taille ? (p.taille / 100).toFixed(2).replace('.', ',') + ' m' : '—';
-        return '<tr><td class="num"><b>' + esc(p.numero) + '</b></td><td class="team">' + esc(p.nom) + '</td><td>' + esc(p.poste) +
-          '</td><td class="num">' + t + '</td><td class="hide-sm">' + (esc(p.nationalite) || '—') + '</td></tr>';
-      }).join('') + '</tbody></table></div>';
+      list.map(function (p, i) {
+        return '<tr><td class="num"><b>' + esc(p.numero) + '</b></td><td class="team"><button type="button" class="player-link" data-i="' + i + '">' + esc(p.nom) +
+          '</button></td><td>' + esc(p.poste) + '</td><td class="num">' + taille(p) + '</td><td class="hide-sm">' + (esc(p.nationalite) || '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="note">Clique sur un joueur pour voir sa fiche : parcours et palmarès.</p>';
+
+    var dlg = document.createElement('dialog');
+    dlg.className = 'player-dialog';
+    dlg.setAttribute('aria-labelledby', 'pd-title');
+    document.body.appendChild(dlg);
+    function open(i) {
+      var p = list[i];
+      var par = (p.parcours || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+      var pal = (p.palmares || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+      dlg.innerHTML = '<div class="pd-head"><span class="pd-num">' + esc(p.numero) + '</span><div><span class="kicker">' + esc(p.poste) + '</span>' +
+        '<h2 id="pd-title">' + esc(p.nom) + '</h2></div><button type="button" class="pd-close" aria-label="Fermer la fiche">×</button></div>' +
+        '<div class="pd-facts"><div><small>Taille</small><b>' + taille(p) + '</b></div><div><small>Nationalité</small><b>' + (esc(p.nationalite) || '—') + '</b></div>' +
+        (p.naissance ? '<div class="pd-wide"><small>Naissance</small><b>' + esc(p.naissance) + '</b></div>' : '') + '</div>' +
+        '<h3>Parcours</h3>' + (par ? '<ul class="pd-list">' + par + '</ul>' : '<p class="empty">Parcours à compléter.</p>') +
+        '<h3>Palmarès</h3>' + (pal ? '<ul class="pd-list pd-gold">' + pal + '</ul>' : '<p class="empty">Pas encore de titre majeur.</p>');
+      dlg.querySelector('.pd-close').addEventListener('click', function () { dlg.close(); });
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+    el.querySelectorAll('.player-link').forEach(function (b) {
+      b.addEventListener('click', function () { open(+b.getAttribute('data-i')); });
+    });
   }
   function departs(el) {
     var list = D.departs || [];
@@ -176,8 +200,53 @@
     }).join('') + '</ul>';
   }
 
+  function rosterEspoirs(el) {
+    var list = (D.effectifEspoirs || []).slice().sort(function (a, b) { return b.points - a.points; });
+    if (!list.length) { el.innerHTML = '<p class="empty">Effectif à venir.</p>'; return; }
+    function n(x) { return (+x).toFixed(1).replace('.', ','); }
+    el.innerHTML = '<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Joueur</th><th scope="col" class="num">Taille</th>' +
+      '<th scope="col" class="num">MJ</th><th scope="col" class="num">Pts</th><th scope="col" class="num">Reb</th><th scope="col" class="num">Pd</th></tr></thead><tbody>' +
+      list.map(function (p) {
+        var t = p.taille ? (p.taille / 100).toFixed(2).replace('.', ',') + ' m' : '—';
+        return '<tr><td class="team">' + esc(p.nom) + '</td><td class="num">' + t + '</td><td class="num">' + esc(p.mj) + '</td><td class="num"><b>' +
+          n(p.points) + '</b></td><td class="num">' + n(p.rebonds) + '</td><td class="num">' + n(p.passes) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  // ---------- compte à rebours du prochain match ----------
+  function countdown(el) {
+    var src = el.getAttribute('data-source') || 'matchs';
+    var next = (D[src] || []).slice().sort(byDate).filter(function (m) { return !played(m); })[0];
+    if (!next) { el.hidden = true; return; }
+    var d = dt(next.date);
+    function tick() {
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((d - today) / 86400000);
+      var label;
+      if (next.heure && days === 0) {
+        var h = next.heure.match(/(\d{1,2})h(\d{2})?/);
+        if (h) {
+          var kick = new Date(d.getFullYear(), d.getMonth(), d.getDate(), +h[1], +(h[2] || 0));
+          var diff = kick - now;
+          if (diff > 0) {
+            var hh = Math.floor(diff / 3600000), mm = Math.floor(diff % 3600000 / 60000), ss = Math.floor(diff % 60000 / 1000);
+            label = '<b>' + hh + '</b>h <b>' + (mm < 10 ? '0' : '') + mm + '</b>min <b>' + (ss < 10 ? '0' : '') + ss + '</b>s';
+          } else { label = '<b>En cours</b>'; }
+        }
+      }
+      if (!label) label = days <= 0 ? '<b>Aujourd’hui</b>' : days === 1 ? '<b>Demain</b>' : 'Dans <b>' + days + '</b> jours';
+      el.innerHTML = '<span class="cd-k">Prochain match · ' + esc(next.competition) + '</span>' +
+        '<span class="cd-m">' + esc(matchup(next)) + '</span>' +
+        '<span class="cd-t">' + label + '</span>' +
+        '<span class="cd-i">' + dayDate(next.date) + (next.heure ? ' · ' + esc(next.heure) : '') + ' · ' + esc(next.salle) + '</span>';
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
   // ---------- articles ----------
-  var ARTS = D.articles || [];
+  var ARTS = (D.articles || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   function lead(el) {
     var a = ARTS[0]; if (!a) return;
     el.innerHTML = '<span class="kicker">À la une · ' + esc(a.rubrique) + '</span><h2><a href="' + BASE + esc(a.fichier) + '">' + esc(a.titre) +
@@ -207,6 +276,8 @@
   var FILL = {
     recordBetclic: function () { return record('Betclic ÉLITE'); },
     recordEuroLeague: function () { return record('EuroLeague'); },
+    recordEspoirs: function () { return record('Espoirs Élite', D.matchsEspoirs || []); },
+    dateEspoirs: function () { return D.effectifEspoirsDate; },
     rangBetclic: function () { return rank(D.classementBetclic) + 'ᵉ'; },
     rangEuroLeague: function () { return rank(D.classementEuroLeague) + 'ᵉ'; },
     nbJoueurs: function () { return (D.effectif || []).length; },
@@ -225,9 +296,108 @@
   run('[data-fixtures]', fixtures);
   run('[data-standing]', standing);
   run('[data-roster]', roster);
+  run('[data-roster-espoirs]', rosterEspoirs);
+  run('[data-countdown]', countdown);
   run('[data-departs]', departs);
   run('[data-lead]', lead);
   run('[data-stories]', stories);
   run('[data-newslist]', newslist);
   run('[data-fill]', function (el) { var f = FILL[el.getAttribute('data-fill')]; if (f) el.textContent = f(); });
+
+  // ---------- apparition au défilement ----------
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll('.lead, .section, .aside-block, .story, .newsrow, .hub a, .page-head, .countdown');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (t, i) { t.classList.add('reveal'); t.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms'; io.observe(t); });
+  }
+
+  // ---------- MODE NOËL ----------
+  var SLEIGH = '<svg viewBox="0 0 360 90" xmlns="http://www.w3.org/2000/svg">' +
+    // rennes
+    '<g fill="#7a4a2a"><path d="M8 52c6-8 22-10 34-6l8-10 4 2-6 11c4 2 6 6 5 10l-6 1-2 10h-4l1-10-14 1-4 9h-4l2-10c-8-1-13-4-14-8z"/>' +
+    '<path d="M70 50c6-8 22-10 34-6l8-10 4 2-6 11c4 2 6 6 5 10l-6 1-2 10h-4l1-10-14 1-4 9h-4l2-10c-8-1-13-4-14-8z"/></g>' +
+    '<g stroke="#5a3418" stroke-width="2" fill="none" stroke-linecap="round"><path d="M50 36l-2-8M50 36l6-6M48 28l-4-3M112 34l-2-8M112 34l6-6M110 26l-4-3"/></g>' +
+    '<circle cx="57" cy="43" r="2.6" fill="#e3242b"/><circle cx="119" cy="41" r="2.6" fill="#e3242b"/>' +
+    // harnais
+    '<path d="M54 50 Q120 62 180 58 M116 48 Q150 58 180 56" stroke="#E8C468" stroke-width="1.5" fill="none"/>' +
+    // traîneau
+    '<path d="M176 46h92c8 0 14-6 14-14v-4h8v8c0 14-10 24-24 24h-80c-6 0-10-6-10-14z" fill="#B5121B"/>' +
+    '<path d="M170 70h112c10 0 16-4 20-12" stroke="#E8C468" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M196 60v10M260 60v10" stroke="#E8C468" stroke-width="3"/>' +
+    // sac de cadeaux
+    '<path d="M248 14c-14 0-18 16-14 32h30c4-16 0-32-16-32z" fill="#6b4a2b"/>' +
+    '<rect x="240" y="6" width="12" height="10" fill="#2fb34a"/><rect x="254" y="2" width="10" height="12" fill="#4aa3ff"/>' +
+    // Père Noël
+    '<path d="M206 46c0-14 6-22 16-22s16 8 16 22z" fill="#C8102E"/>' +
+    '<circle cx="222" cy="20" r="7" fill="#f3c6a5"/>' +
+    '<path d="M215 22c2 8 12 8 14 0 2 6-2 12-7 12s-9-6-7-12z" fill="#fff"/>' +
+    '<path d="M214 16c2-10 14-12 18-2-2 2-6 3-9 2-3-1-6-1-9 0z" fill="#C8102E"/><circle cx="234" cy="12" r="3" fill="#fff"/>' +
+    '<rect x="213" y="15" width="19" height="4" rx="2" fill="#fff"/>' +
+    '</svg>';
+
+  if (D.modeNoel) {
+    document.documentElement.classList.add('noel');
+    var mast = document.querySelector('.masthead');
+    if (mast) {
+      var lights = document.createElement('div');
+      lights.className = 'lights';
+      lights.setAttribute('aria-hidden', 'true');
+      var bulbs = '';
+      for (var i = 0; i < 40; i++) bulbs += '<i></i>';
+      lights.innerHTML = bulbs;
+      mast.appendChild(lights);
+    }
+    if (!reduce) {
+      var c = document.createElement('canvas');
+      c.className = 'snow';
+      c.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(c);
+      var ctx = c.getContext('2d'), W = 0, H = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function size() {
+        W = window.innerWidth; H = window.innerHeight;
+        c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      size();
+      window.addEventListener('resize', size);
+      var N = W < 700 ? 70 : 150;
+      for (var k = 0; k < N; k++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .9, d: Math.random() * 6.28 });
+      var running = true;
+      document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+      function frame() {
+        if (!running) return;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(176,196,216,0.75)';
+        ctx.beginPath();
+        flakes.forEach(function (f) {
+          f.d += 0.01; f.y += f.s; f.x += Math.sin(f.d) * 0.4;
+          if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+          ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+        });
+        ctx.fill();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // message de fêtes (accueil)
+    run('[data-greeting]', function (g) {
+      var txt = 'L’équipe d’ASVEL NEWS vous souhaite de joyeuses fêtes';
+      g.innerHTML = '<p class="greet-k">Joyeux Noël · Bonne année 2027</p><p class="greet-t">' +
+        txt.split('').map(function (ch, i) { return ch === ' ' ? ' ' : '<span style="animation-delay:' + (i * 40) + 'ms">' + ch + '</span>'; }).join('') + '</p>';
+      g.hidden = false;
+    });
+
+    // Père Noël en traîneau
+    if (!reduce) {
+      var sl = document.createElement('div');
+      sl.className = 'sleigh';
+      sl.setAttribute('aria-hidden', 'true');
+      sl.innerHTML = SLEIGH;
+      document.body.appendChild(sl);
+    }
+  }
 })();

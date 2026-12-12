@@ -38,6 +38,10 @@
 window.ASVEL = {
 
   miseAJour: "2026-12-12",
+
+  /* MODE NOËL : neige, guirlande et bonnet sur le logo.
+     Après les fêtes, remplace true par false. */
+  modeNoel: true,
   entraineur: "Tony Parker",
 
   /* ---------- MATCHS DE L'ÉQUIPE PRO ----------
@@ -162,25 +166,61 @@ window.ASVEL = {
     { equipe: "Baskonia", victoires: 4, defaites: 12 },
   ],
 
-  /* ---------- EFFECTIF ----------  taille en cm */
+  /* ---------- EFFECTIF ----------
+     taille en cm ; parcours et palmares = listes de lignes entre [ ]
+     (clic sur un joueur = fiche détaillée)                              */
   effectif: [
-    { numero: 1, nom: "Marc-Owen Fodzo Dada", poste: "Meneur", taille: 187, nationalite: "France" },
-    { numero: 3, nom: "TyTy Washington Jr.", poste: "Meneur", taille: 189, nationalite: "États-Unis" },
-    { numero: 7, nom: "Lorenz Sanz", poste: "Meneur", taille: 187, nationalite: "France" },
-    { numero: 8, nom: "Patty Mills", poste: "Meneur", taille: 181, nationalite: "Australie" },
-    { numero: 51, nom: "Tremont Waters", poste: "Meneur", taille: 180, nationalite: "Porto Rico" },
-    { numero: 11, nom: "Edwin Jackson", poste: "Arrière", taille: 190, nationalite: "France" },
-    { numero: 25, nom: "Hugo Besson", poste: "Arrière", taille: 194, nationalite: "France" },
-    { numero: 97, nom: "Juhann Begarin", poste: "Arrière", taille: 196, nationalite: "France" },
-    { numero: 14, nom: "Both Gach", poste: "Ailier / Ailier fort", taille: 200, nationalite: "" },
-    { numero: 23, nom: "David Lighty", poste: "Ailier", taille: 198, nationalite: "États-Unis" },
-    { numero: 35, nom: "Yves Pons", poste: "Ailier / Ailier fort", taille: 198, nationalite: "France" },
-    { numero: 93, nom: "Yohan Bassoumba", poste: "Ailier", taille: 199, nationalite: "France" },
-    { numero: 99, nom: "Jae Crowder", poste: "Ailier", taille: 195, nationalite: "États-Unis" },
-    { numero: 77, nom: "Nate Sestina", poste: "Ailier fort", taille: 203, nationalite: "États-Unis" },
-    { numero: 10, nom: "Bodian Massa", poste: "Pivot", taille: 210, nationalite: "France" },
-    { numero: 12, nom: "Mathis Dossou-Yovo", poste: "Pivot", taille: 206, nationalite: "France" },
-    { numero: 21, nom: "Joel Bolomboy", poste: "Pivot", taille: 204, nationalite: "États-Unis" },
+    { numero: 1, nom: "Marc-Owen Fodzo Dada", poste: "Meneur", taille: 187, nationalite: "France",
+      parcours: ["Depuis 2026 : ASVEL"],
+      palmares: [] },
+    { numero: 3, nom: "TyTy Washington Jr.", poste: "Meneur", taille: 189, nationalite: "États-Unis", naissance: "15 novembre 2001 à Phoenix (États-Unis)",
+      parcours: ["Université : Kentucky (2021-2022)", "Draft NBA 2022 : 29e choix", "2022-2023 : Houston Rockets (NBA)", "2023-2024 : Milwaukee Bucks (NBA)", "2024-2025 : Phoenix Suns (NBA)", "2025-2026 : Los Angeles Clippers (NBA) / San Diego Clippers", "Depuis 2026 : ASVEL"],
+      palmares: ["Second meilleur cinq de la SEC (2022)"] },
+    { numero: 7, nom: "Lorenz Sanz", poste: "Meneur", taille: 187, nationalite: "France",
+      parcours: ["Formé à l'ASVEL", "2026-2027 : Espoirs et équipe pro"],
+      palmares: [] },
+    { numero: 8, nom: "Patty Mills", poste: "Meneur", taille: 181, nationalite: "Australie", naissance: "11 août 1988 à Canberra (Australie)",
+      parcours: ["2009-2011 : Portland Trail Blazers (NBA)", "2011 : Melbourne Tigers", "2011-2012 : Xinjiang Flying Tigers", "2012-2021 : San Antonio Spurs (NBA)", "2021-2023 : Brooklyn Nets (NBA)", "2023-2024 : Atlanta Hawks (NBA)", "2024 : Miami Heat (NBA)", "2024-2025 : Utah Jazz (NBA)", "2025 : Los Angeles Clippers (NBA)", "2026 : La Laguna Tenerife", "Depuis 2026 : ASVEL"],
+      palmares: ["Champion NBA (2014)", "3 fois Gaze Medal (2008, 2010, 2021)"] },
+    { numero: 51, nom: "Tremont Waters", poste: "Meneur", taille: 180, nationalite: "Porto Rico", naissance: "10 janvier 1998 à New Haven (États-Unis)",
+      parcours: ["Université : LSU (2017-2019)", "2019-2021 : Boston Celtics (NBA)", "2021-2022 : Toronto Raptors (NBA)", "2022 : Washington Wizards (NBA)", "2022-2023 : Metropolitans 92", "2023-2024 : Guangdong Southern Tigers", "2024 : Shanghai Sharks", "2026 : Gigantes de Carolina", "Depuis 2026 : ASVEL"],
+      palmares: ["Champion de Porto Rico (2023)", "Rookie de l'année en G League (2020)", "Défenseur de l'année SEC (2019)"] },
+    { numero: 11, nom: "Edwin Jackson", poste: "Arrière", taille: 190, nationalite: "France", naissance: "18 septembre 1989 à Pau",
+      parcours: ["2007-2014 : ASVEL (prêts à Nanterre et Rouen)", "2014-2015 : FC Barcelone", "2015-2016 : Málaga", "2016-2017 : Estudiantes", "2017-2018 : Guangdong Southern Tigers", "2018 : FC Barcelone", "2018-2019 : Budućnost", "2019-2020 : ASVEL", "2020-2022 : Estudiantes", "2022 : Nanterre", "2022-2023 : Menorca", "Depuis 2023 : ASVEL"],
+      palmares: ["Champion du Monténégro (2019)", "Coupe du Monténégro (2019)", "Meilleur marqueur de Liga ACB (2017)", "MVP français de Pro A (2013)", "Meilleur marqueur de Pro A (2014)"] },
+    { numero: 25, nom: "Hugo Besson", poste: "Arrière", taille: 194, nationalite: "France", naissance: "26 avril 2001 à Angers",
+      parcours: ["2018-2021 : Élan Chalon (prêt à Saint-Quentin)", "Draft NBA 2022 : 58e choix", "2021-2022 : New Zealand Breakers", "2022-2023 : Metropolitans 92", "2023-2024 : FMP Belgrade", "2024 : Varese", "2024-2025 : Manisa", "2025-2026 : Tofaş", "Depuis 2026 : ASVEL"],
+      palmares: ["Meilleur marqueur et meilleur jeune de Pro B (2021)", "Maillot n°25 retiré par Saint-Quentin"] },
+    { numero: 97, nom: "Juhann Begarin", poste: "Arrière", taille: 196, nationalite: "France", naissance: "7 août 2002 aux Abymes (Guadeloupe)",
+      parcours: ["Draft NBA 2021 : 45e choix", "2019-2023 : Paris Basketball", "2023-2024 : Nanterre 92", "2024-2026 : AS Monaco", "Depuis octobre 2026 : ASVEL (pigiste médical)"],
+      palmares: [] },
+    { numero: 14, nom: "Both Gach", poste: "Ailier / Ailier fort", taille: 200, nationalite: "Soudan du Sud / États-Unis", naissance: "4 février 1999 à Austin (États-Unis)",
+      parcours: ["Université : Utah et Minnesota", "2023 : Sigal Prishtina", "2023-2024 : Nokia", "2024-2025 : Darüşşafaka", "2025-2026 : JL Bourg", "Depuis 2026 : ASVEL"],
+      palmares: ["Vainqueur de l'EuroCup (2026)", "Champion et MVP de Finlande (2024)"] },
+    { numero: 23, nom: "David Lighty", poste: "Ailier", taille: 198, nationalite: "États-Unis", naissance: "27 mai 1988 à Cleveland (États-Unis)",
+      parcours: ["2011 : Cantù", "2011-2012 : Vanoli Cremona", "2012-2014 : Nanterre", "2014-2016 : ASVEL", "2016-2017 : Aquila Trento", "2017 : Dinamo Sassari", "Depuis 2017 : ASVEL"],
+      palmares: ["5 fois champion de France (2013, 2016, 2019, 2021, 2022)", "2 fois MVP des finales de Pro A (2013, 2021)", "3 Coupes de France (2014, 2019, 2021)", "Match des Champions (2016)", "2 fois All-Star LNB (2013, 2019)", "Vainqueur du NIT (2008)"] },
+    { numero: 35, nom: "Yves Pons", poste: "Ailier / Ailier fort", taille: 198, nationalite: "France", naissance: "7 mai 1999 à Port-au-Prince (Haïti)",
+      parcours: ["Université : Tennessee (2017-2021)", "2021-2022 : Memphis Grizzlies (NBA)", "2022-2023 : ASVEL", "2023-2025 : Girona", "2025-2026 : Andorre", "Depuis 2026 : ASVEL"],
+      palmares: ["Leaders Cup (2023)", "Défenseur de l'année SEC (2020)"] },
+    { numero: 93, nom: "Yohan Bassoumba", poste: "Ailier", taille: 199, nationalite: "France",
+      parcours: ["Formé à l'ASVEL", "2026-2027 : Espoirs et équipe pro"],
+      palmares: [] },
+    { numero: 99, nom: "Jae Crowder", poste: "Ailier", taille: 195, nationalite: "États-Unis", naissance: "6 juillet 1990 à Villa Rica (États-Unis)",
+      parcours: ["2012-2014 : Dallas Mavericks (NBA)", "2014-2017 : Boston Celtics (NBA)", "2017-2018 : Cleveland Cavaliers (NBA)", "2018-2019 : Utah Jazz (NBA)", "2019-2020 : Memphis Grizzlies (NBA)", "2020 : Miami Heat (NBA)", "2020-2023 : Phoenix Suns (NBA)", "2023-2024 : Milwaukee Bucks (NBA)", "2024-2025 : Sacramento Kings (NBA)", "2026 : Vaqueros de Bayamón (Porto Rico)", "Depuis 2026 : ASVEL"],
+      palmares: ["All-Star du championnat portoricain (2026)", "Joueur de l'année Big East (2012)", "Champion NJCAA (2010)"] },
+    { numero: 77, nom: "Nate Sestina", poste: "Ailier fort", taille: 203, nationalite: "États-Unis", naissance: "12 mai 1997 à St. Marys (États-Unis)",
+      parcours: ["Université : Bucknell puis Kentucky", "2021 : Long Island Nets, Hapoel Holon", "2021-2022 : Merkezefendi", "2022-2023 : Türk Telekom", "2023-2024 : Fenerbahçe", "2024-2025 : Valence", "2025-2026 : Olimpia Milan", "Depuis 2026 : ASVEL"],
+      palmares: ["Champion de Turquie (2024)"] },
+    { numero: 10, nom: "Bodian Massa", poste: "Pivot", taille: 210, nationalite: "France", naissance: "21 octobre 1997 à Marseille",
+      parcours: ["2017-2022 : Fos Provence Basket", "2022-2023 : SIG Strasbourg", "2023-2024 : JL Bourg", "2024-2025 : Manresa", "Depuis 2025 : ASVEL"],
+      palmares: [] },
+    { numero: 12, nom: "Mathis Dossou-Yovo", poste: "Pivot", taille: 206, nationalite: "France",
+      parcours: ["Depuis 2026 : ASVEL"],
+      palmares: [] },
+    { numero: 21, nom: "Joel Bolomboy", poste: "Pivot", taille: 204, nationalite: "États-Unis", naissance: "28 janvier 1994 à Donetsk (Ukraine)",
+      parcours: ["Université : Weber State (2012-2016)", "2016-2017 : Utah Jazz (NBA)", "2017-2018 : Milwaukee Bucks (NBA)", "2018-2022 : CSKA Moscou", "2022-2023 : Olympiacos", "2023-2026 : Étoile Rouge Belgrade", "Depuis 2026 : ASVEL"],
+      palmares: ["Vainqueur de l'EuroLeague (2019)", "2 fois champion de VTB League (2019, 2021)", "Champion de Grèce (2023)", "Champion de Serbie et de Ligue adriatique (2024)", "Coupe et Supercoupe de Grèce", "2 Coupes de Serbie (2024, 2025)"] },
   ],
 
   departs: [
@@ -190,8 +230,42 @@ window.ASVEL = {
   /* ---------- ESPOIRS ÉLITE ET U18 ----------
      Même format que « matchs ». Laisse vide [] s'il n'y a rien.     */
   matchsEspoirs: [
+    { date: "2026-09-26", competition: "Espoirs Élite", domicile: false, adversaire: "Cholet", salle: "Cholet", asvel: 68, adverse: 97, journee: 1 },
+    { date: "2026-10-03", competition: "Espoirs Élite", domicile: false, adversaire: "Gravelines-Dunkerque", salle: "Gravelines", asvel: 81, adverse: 80, journee: 2 },
+    { date: "2026-10-10", competition: "Espoirs Élite", domicile: true, adversaire: "Roanne", salle: "Astroballe", asvel: 74, adverse: 63, journee: 3 },
+    { date: "2026-10-17", competition: "Espoirs Élite", domicile: false, adversaire: "Limoges", salle: "Limoges", asvel: 70, adverse: 56, journee: 4 },
+    { date: "2026-10-24", competition: "Espoirs Élite", domicile: true, adversaire: "Nancy", salle: "Astroballe", asvel: 87, adverse: 72, journee: 5 },
+    /* score exact à compléter : victoire */
+    { date: "2026-10-31", competition: "Espoirs Élite", domicile: false, adversaire: "Saint-Quentin", salle: "Saint-Quentin", asvel: null, adverse: null, resultat: "V", journee: 6 },
+    { date: "2026-11-07", competition: "Espoirs Élite", domicile: true, adversaire: "Pau-Lacq-Orthez", salle: "Astroballe", asvel: 89, adverse: 64, journee: 7 },
+    { date: "2026-11-14", competition: "Espoirs Élite", domicile: false, adversaire: "Le Mans", salle: "Le Mans", asvel: 72, adverse: 67, journee: 8 },
+    { date: "2026-11-21", competition: "Espoirs Élite", domicile: true, adversaire: "Bourg-en-Bresse", salle: "Astroballe", asvel: 96, adverse: 99, journee: 9 },
+    { date: "2026-11-28", competition: "Espoirs Élite", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Chalon", asvel: 65, adverse: 85, journee: 10 },
+    { date: "2026-12-05", competition: "Espoirs Élite", domicile: false, adversaire: "Strasbourg", salle: "Strasbourg", asvel: 107, adverse: 68, journee: 11 },
     { date: "2026-12-12", competition: "Espoirs Élite", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", heure: "17h00", asvel: null, adverse: null, journee: 12 },
   ],
+
+  /* ---------- EFFECTIF ESPOIRS ----------
+     moyennes par match : points, rebonds, passes ; mj = matchs joués      */
+  effectifEspoirs: [
+    { nom: "Lorenz Sanz", taille: 187, points: 12.5, rebonds: 3.9, passes: 5.6, mj: 11 },
+    { nom: "Noha Sylves", taille: 203, points: 11.9, rebonds: 9.3, passes: 1.7, mj: 10 },
+    { nom: "Yohan Bassoumba", taille: 200, points: 11.4, rebonds: 5.4, passes: 1.6, mj: 9 },
+    { nom: "Benjamin Ruol", taille: 189, points: 10.6, rebonds: 4.9, passes: 2.3, mj: 8 },
+    { nom: "Stanley Risal", taille: 200, points: 8.6, rebonds: 2.0, passes: 0.7, mj: 9 },
+    { nom: "Devon Agot Fortes Vieira", taille: 187, points: 8.4, rebonds: 2.1, passes: 2.8, mj: 8 },
+    { nom: "Appolinaire Loussavouvou", taille: 200, points: 6.6, rebonds: 3.6, passes: 1.6, mj: 11 },
+    { nom: "Arthur Gruszka", taille: 200, points: 6.0, rebonds: 4.0, passes: 1.0, mj: 11 },
+    { nom: "Taig Nonga Drieux", taille: 203, points: 6.0, rebonds: 5.0, passes: 0.0, mj: 1 },
+    { nom: "Quentin Doumaye", taille: 187, points: 4.5, rebonds: 1.1, passes: 1.8, mj: 8 },
+    { nom: "Pape-Djibril Diouf", taille: 190, points: 4.3, rebonds: 1.1, passes: 1.4, mj: 9 },
+    { nom: "Jah Caille-Allah-Rabaye", taille: 195, points: 3.9, rebonds: 1.9, passes: 0.4, mj: 11 },
+    { nom: "Emmanuel Destom Alger", taille: 201, points: 3.9, rebonds: 0.9, passes: 0.5, mj: 8 },
+    { nom: "Luflore Loussavouvou", taille: 183, points: 3.5, rebonds: 1.3, passes: 0.0, mj: 4 },
+    { nom: "Lucas Berard", taille: 170, points: 0.0, rebonds: 1.0, passes: 0.0, mj: 1 },
+  ],
+  effectifEspoirsDate: "12 décembre 2026, après 11 journées",
+
   matchsU18: [
   ],
 
@@ -200,6 +274,9 @@ window.ASVEL = {
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
     { date: "2026-12-12", rubrique: "Espoirs", titre: "Game Day Espoirs : l'ASVEL reçoit Paris Basketball (12ᵉ journée)", resume: "Les Espoirs de la LDLC ASVEL reçoivent Paris Basketball à l'Astroballe à 17h00 pour la 12ᵉ journée d'Espoirs Élite.", fichier: "articles/game-day-espoirs-asvel-paris-12e-journee.html" },
+    { date: "2026-12-05", rubrique: "Espoirs", titre: "Les Espoirs de l'ASVEL écrasent Strasbourg (68-107)", resume: "Large victoire des Espoirs à Strasbourg pour la 11ᵉ journée d'Espoirs Élite. L'ASVEL remonte à 8 victoires pour 3 défaites.", fichier: "articles/espoirs-asvel-ecrasent-strasbourg-68-107.html" },
+    { date: "2026-11-28", rubrique: "Espoirs", titre: "Coup d'arrêt pour les Espoirs : Bourg puis Chalon", resume: "Après sept victoires de suite, les Espoirs de l'ASVEL ont perdu contre Bourg-en-Bresse (96-99) puis à Chalon-sur-Saône (85-65).", fichier: "articles/espoirs-asvel-deux-defaites-bourg-chalon.html" },
+    { date: "2026-11-14", rubrique: "Espoirs", titre: "Les Espoirs font tomber Le Mans, jusque-là invaincu (67-72)", resume: "Victoire de prestige à Le Mans pour la 8ᵉ journée : l'ASVEL inflige sa première défaite de la saison au leader et monte à 7-1.", fichier: "articles/espoirs-asvel-font-tomber-le-mans-67-72.html" },
     { date: "2026-11-24", rubrique: "Match", titre: "ASVEL vs Milan : la remontée inachevée (95-91)", resume: "L'ASVEL chuté 95-91 face à Olimpia Milano après avoir remonté 26 points de retard. Cinquième défaite consécutive.", fichier: "articles/asvel-milan-remontee-inachevee.html" },
     { date: "2026-11-23", rubrique: "Mercato", titre: "Myles Cale quitte l'ASVEL", resume: "L'ailier américain Myles Cale quitte l'ASVEL d'un commun accord après seulement six matchs. Juhann Begarin devrait être prolongé.", fichier: "articles/myles-cale-quitte-asvel.html" },
     { date: "2026-11-20", rubrique: "Match", titre: "Semaine turque catastrophique : 222 points encaissés", resume: "En déplacement à Istanbul, l'ASVEL subit deux lourdes défaites en EuroLeague : 115-81 à Fenerbahçe puis 107-81 à Anadolu Efes.", fichier: "articles/semaine-turque-222-points.html" },

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="asvel-news.css">
 </head>
 <body>
-  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· toute l'équipe ASVEL NEWS vous souhaite un joyeux Noël</span></div>
+  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· l’équipe d’ASVEL NEWS vous souhaite de joyeuses fêtes</span></div>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
@@ -27,6 +27,7 @@
     <div class="wrap">
       <div class="grid-main">
         <div>
+          <div class="greeting" data-greeting hidden></div>
           <article class="lead" data-lead></article>
           <section class="section" aria-labelledby="t-news">
             <div class="section-title"><h2 id="t-news">À lire aussi</h2><a href="actualites.html">Toutes les actus</a></div>
@@ -34,9 +35,10 @@
           </section>
         </div>
         <aside>
+          <div class="countdown" data-countdown></div>
           <div class="aside-block">
-            <div class="section-title"><h2>Prochains matchs</h2><a href="calendrier.html">Calendrier</a></div>
-            <div data-fixtures data-limit="3"></div>
+            <div class="section-title"><h2>Ensuite</h2><a href="calendrier.html">Calendrier</a></div>
+            <div data-fixtures data-limit="4"></div>
           </div>
           <div class="aside-block">
             <div class="section-title"><h2>Dernier résultat</h2></div>

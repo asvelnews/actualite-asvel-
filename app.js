@@ -75,26 +75,38 @@
     });
   }
 
-  // ---------- Actualités : recherche et rubriques ----------
+  // ---------- Actualités : recherche, rubriques et tri ----------
   var list = document.getElementById('newslist');
   if (list) {
-    var items = list.querySelectorAll('.newsrow');
+    var items = Array.prototype.slice.call(list.querySelectorAll('.newsrow'));
+    items.forEach(function (it, i) { it.setAttribute('data-pos', i); });
     var q = document.getElementById('q');
+    var sort = document.getElementById('sort');
     var none = document.getElementById('noresult');
-    var catBtns = document.querySelectorAll('[data-cat]:not(.newsrow)');
+    var count = document.getElementById('count');
+    var catBtns = document.querySelectorAll('.filters [data-cat]');
     var cat = 'all';
     function apply() {
       var term = (q.value || '').trim().toLowerCase();
+      var mode = sort ? sort.value : 'recent';
+      var sorted = items.slice().sort(function (a, b) {
+        if (mode === 'az') return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent, 'fr');
+        var d = (+a.getAttribute('data-pos')) - (+b.getAttribute('data-pos'));
+        return mode === 'ancien' ? -d : d;
+      });
       var shown = 0;
-      items.forEach(function (it) {
+      sorted.forEach(function (it) {
+        list.appendChild(it);
         var ok = (cat === 'all' || it.getAttribute('data-cat') === cat) &&
                  (!term || it.getAttribute('data-text').indexOf(term) > -1);
         it.hidden = !ok;
         if (ok) shown++;
       });
       none.hidden = shown !== 0;
+      if (count) count.textContent = shown + (shown > 1 ? ' articles' : ' article');
     }
     q.addEventListener('input', apply);
+    if (sort) sort.addEventListener('change', apply);
     catBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         cat = btn.getAttribute('data-cat');
@@ -102,6 +114,7 @@
         apply();
       });
     });
+    apply();
   }
 
   // ---------- Partage (articles) ----------

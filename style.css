@@ -895,3 +895,220 @@ table.compact td, table.compact th { padding: 7px 8px; }
   .subnav { overflow-x: auto; flex-wrap: nowrap; }
   .subnav a { white-space: nowrap; }
 }
+
+/* ---------- BANDEAU DES SCORES DÉFILANT ---------- */
+.scorebar { overflow: hidden; }
+.scorebar-inner { overflow: hidden; }
+.ticker { flex: 1; overflow: hidden; min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.ticker-track { display: flex; width: max-content; animation: ticker 55s linear infinite; }
+.ticker-group { display: flex; }
+.scorebar:hover .ticker-track, .scorebar:focus-within .ticker-track { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- COMPTE À REBOURS ---------- */
+.countdown {
+  display: grid;
+  gap: 4px;
+  background: var(--ink);
+  color: #fff;
+  padding: 18px 20px 20px;
+  margin-bottom: 30px;
+  border-top: 4px solid var(--red);
+}
+.countdown .cd-k { font-family: var(--head); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.countdown .cd-m { font-family: var(--head); font-weight: 700; font-size: 24px; line-height: 1.1; text-transform: uppercase; }
+.countdown .cd-t { font-family: var(--head); font-size: 20px; margin-top: 6px; color: #ddd; font-variant-numeric: tabular-nums; }
+.countdown .cd-t b { font-size: 34px; color: #fff; font-weight: 700; }
+.countdown .cd-i { font-size: 14px; color: #b9b9b9; }
+
+/* ---------- ANIMATIONS ---------- */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.story h3 a, .newsrow h3 a, .lead h2 a {
+  background-image: linear-gradient(var(--red), var(--red));
+  background-size: 0 2px; background-repeat: no-repeat; background-position: 0 100%;
+  transition: background-size .3s ease, color .2s;
+}
+.story h3 a:hover, .newsrow h3 a:hover, .lead h2 a:hover { background-size: 100% 2px; }
+table.data tbody tr { transition: background-color .15s; }
+table.data tbody tr:not(.month-row):hover td { background-color: #f7f7f5; }
+table.data tr.us:hover td { background-color: #f6e2e2; }
+.res { animation: pop .4s ease both; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- MODE NOËL ---------- */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
+
+.noel .masthead { position: sticky; }
+.lights {
+  position: absolute;
+  left: 0; right: 0; bottom: -9px;
+  height: 18px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse at 50% -40%, transparent 60%, rgba(0,0,0,.0) 61%);
+}
+.lights::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 2px;
+  border-top: 2px solid #2a2a2a;
+}
+.lights i {
+  position: relative;
+  width: 8px; height: 12px;
+  margin-top: 3px;
+  border-radius: 50% 50% 45% 45%;
+  background: #e8c468;
+  box-shadow: 0 0 8px 2px rgba(232,196,104,.7);
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.lights i:nth-child(4n+1) { background: #e3242b; box-shadow: 0 0 8px 2px rgba(227,36,43,.7); animation-delay: .2s; }
+.lights i:nth-child(4n+2) { background: #2fb34a; box-shadow: 0 0 8px 2px rgba(47,179,74,.7); animation-delay: .5s; }
+.lights i:nth-child(4n+3) { background: #4aa3ff; box-shadow: 0 0 8px 2px rgba(74,163,255,.7); animation-delay: .9s; }
+.lights i:nth-child(n+21) { display: block; }
+@media (max-width: 700px) { .lights i:nth-child(n+19) { display: none; } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: none; } }
+
+/* bonnet de Noël sur le logo */
+.noel .masthead .logo { position: relative; }
+.noel .masthead .logo::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  left: -9px; top: -13px;
+  width: 30px; height: 22px;
+  transform: rotate(-22deg);
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cpath d='M6 34 C14 10 34 0 50 8 C54 10 55 16 52 20 C44 14 32 16 22 34 Z' fill='%23C8102E'/%3E%3Crect x='2' y='30' width='28' height='9' rx='4.5' fill='%23fff'/%3E%3Ccircle cx='52' cy='20' r='6' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+html[data-base]:not(.noel) .holiday-band { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .lights i, .res { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+aside .newsrow { grid-template-columns: minmax(0,1fr); gap: 2px; padding: 12px 0; }
+aside .newsrow h3 { font-size: 18px; }
+aside .newsrow p { display: none; }
+
+/* ---------- FICHE JOUEUR ---------- */
+.player-link {
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+  padding: 4px 0;
+  min-height: 32px;
+  border-bottom: 1px dashed #b5b5b5;
+  cursor: pointer;
+}
+.player-link:hover, .player-link:focus-visible { color: var(--red); border-bottom-color: var(--red); }
+
+.player-dialog {
+  margin: auto;
+  border: none;
+  border-top: 5px solid var(--red);
+  padding: 0;
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  color: var(--ink);
+}
+.player-dialog::backdrop { background: rgba(10,10,10,.65); }
+.player-dialog[open] { animation: dlgIn .25s ease; }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.pd-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+  padding: 18px 20px;
+}
+.pd-num { font-family: 'Anton', var(--head); font-size: 52px; line-height: 1; color: var(--gold); }
+.pd-head h2 { font-family: var(--head); font-weight: 700; font-size: 28px; line-height: 1.05; text-transform: uppercase; }
+.pd-head .kicker { color: var(--gold); margin: 0; }
+.pd-close { width: 44px; height: 44px; font-size: 30px; line-height: 1; color: #fff; }
+.pd-close:hover { color: var(--gold); }
+.pd-facts { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.pd-facts div { padding: 12px 20px; border-right: 1px solid var(--line); border-top: 1px solid var(--line); }
+.pd-facts .pd-wide { grid-column: 1 / -1; border-right: none; }
+.pd-facts small { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.pd-facts b { font-family: var(--head); font-size: 18px; font-weight: 600; }
+.player-dialog h3 { font-family: var(--head); font-weight: 700; font-size: 18px; text-transform: uppercase; margin: 18px 20px 6px; }
+.pd-list { list-style: none; margin: 0 20px 6px; border-top: 1px solid var(--line); }
+.pd-list li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.pd-gold li { padding-left: 22px; position: relative; font-weight: 600; }
+.pd-gold li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); }
+.player-dialog .empty { margin: 0 20px; }
+.player-dialog > :last-child { margin-bottom: 22px; }
+
+/* ---------- TRI DES ARTICLES ---------- */
+.news-tools { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; margin-bottom: 18px; }
+.news-tools .search { margin-bottom: 0; }
+.news-tools .filters { margin-bottom: 0; }
+.sort label { display: block; }
+.sort select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font: inherit;
+  background: #fff;
+}
+.count { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+
+/* ---------- NOËL : MESSAGE ---------- */
+.greeting {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0d0d0d, #1c1c1c);
+  color: #fff;
+  text-align: center;
+  padding: 26px 20px 28px;
+  margin-bottom: 30px;
+  border-top: 3px solid var(--red);
+  border-bottom: 3px solid var(--gold);
+}
+.greet-k { font-family: var(--head); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.greet-t {
+  font-family: 'Anton', var(--head);
+  font-size: clamp(26px, 4.2vw, 46px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.greet-t span { display: inline-block; animation: wave 3.2s ease-in-out infinite, glow 3.2s ease-in-out infinite; }
+@keyframes wave { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-6px); } }
+@keyframes glow { 0%, 60%, 100% { color: #fff; } 20% { color: var(--gold); } }
+
+/* ---------- NOËL : TRAÎNEAU ---------- */
+.sleigh {
+  position: fixed;
+  top: 128px;
+  left: 0;
+  width: 300px;
+  z-index: 75;
+  pointer-events: none;
+  animation: fly 26s linear infinite;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
+}
+.sleigh svg { width: 100%; height: auto; display: block; animation: bob 1.6s ease-in-out infinite; }
+@keyframes fly {
+  0% { transform: translateX(105vw) translateY(0); }
+  55% { transform: translateX(-320px) translateY(-40px); }
+  100% { transform: translateX(-320px) translateY(-40px); }
+}
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+@media (max-width: 700px) { .sleigh { width: 190px; top: 150px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .greet-t span, .sleigh, .sleigh svg, .player-dialog[open] { animation: none; }
+}

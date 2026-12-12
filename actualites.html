@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="asvel-news.css">
 </head>
 <body>
-  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· toute l'équipe ASVEL NEWS vous souhaite un joyeux Noël</span></div>
+  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· l’équipe d’ASVEL NEWS vous souhaite de joyeuses fêtes</span></div>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
@@ -26,11 +26,20 @@
   <main>
     <div class="wrap">
 <div class="page-head"><span class="kicker">ASVEL NEWS</span><h1>Actualités</h1><p><span data-fill="nbArticles"></span> articles, du plus récent au plus ancien.</p></div>
-      <label for="q" class="kicker">Rechercher</label><br>
-      <input id="q" class="search" type="search" placeholder="Joueur, adversaire, mercato…">
+      <div class="news-tools">
+        <div><label for="q" class="kicker">Rechercher</label><br>
+        <input id="q" class="search" type="search" placeholder="Joueur, adversaire, mercato…"></div>
+        <div class="sort"><label for="sort" class="kicker">Trier</label>
+          <select id="sort">
+            <option value="recent">Plus récents d’abord</option>
+            <option value="ancien">Plus anciens d’abord</option>
+            <option value="az">Titre de A à Z</option>
+          </select></div>
+      </div>
       <div class="filters" role="group" aria-label="Filtrer par rubrique">
         <button type="button" data-cat="all" aria-pressed="true">Tout</button><button type="button" data-cat="Match" aria-pressed="false">Match</button><button type="button" data-cat="Mercato" aria-pressed="false">Mercato</button><button type="button" data-cat="Club" aria-pressed="false">Club</button><button type="button" data-cat="Espoirs" aria-pressed="false">Espoirs</button><button type="button" data-cat="Histoire" aria-pressed="false">Histoire</button>
       </div>
+      <p class="count" id="count" aria-live="polite"></p>
       <div class="newslist" id="newslist" data-newslist></div>
       <p class="empty" id="noresult" hidden>Aucun article ne correspond à cette recherche.</p>
     </div>
