@@ -1,0 +1,242 @@
+/* ================================================================
+   ASVEL NEWS — FICHIER DE DONNÉES DU SITE
+   ================================================================
+   C'est le SEUL fichier à modifier pour mettre le site à jour.
+   Ouvre-le avec le Bloc-notes (clic droit > Ouvrir avec > Bloc-notes)
+   ou avec VS Code, modifie, enregistre, puis envoie-le chez ton hébergeur.
+
+   ► APRÈS UN MATCH
+     Cherche la ligne du match dans « matchs » et remplace
+       asvel: null, adverse: null
+     par le score, par exemple :
+       asvel: 88, adverse: 80
+     (asvel = points de l'ASVEL, adverse = points de l'adversaire,
+      que l'ASVEL joue à domicile ou à l'extérieur)
+     Tu peux aussi ajouter la journée : journee: 11
+
+   ► CLASSEMENTS
+     Modifie les chiffres dans « classementBetclic » et
+     « classementEuroLeague » (l'ordre des lignes = l'ordre du classement).
+     Change aussi la date dans « classementBetclicDate » / « classementEuroLeagueDate ».
+
+   ► EFFECTIF
+     Une ligne par joueur dans « effectif ». Pour un départ, supprime la ligne
+     et ajoute-le dans « departs ».
+
+   ► NOUVEL ARTICLE
+     1. Copie un article existant du dossier « articles », renomme-le et change le texte.
+     2. Ajoute une ligne EN HAUT de la liste « articles » ci-dessous.
+     La une de l'accueil = le premier article de la liste.
+
+   ► RÈGLES À RESPECTER (sinon la page reste vide)
+     - Garde les guillemets "..." autour des textes.
+     - Garde la virgule à la fin de chaque ligne entre { }.
+     - Pour une apostrophe dans un texte, utilise ’ ou écris l\'ASVEL.
+     - Dates au format "AAAA-MM-JJ" (ex : "2026-12-13").
+   ================================================================ */
+
+window.ASVEL = {
+
+  miseAJour: "2026-12-12",
+  entraineur: "Tony Parker",
+
+  /* ---------- MATCHS DE L'ÉQUIPE PRO ----------
+     competition : "Betclic ÉLITE", "EuroLeague", "Coupe de France", "Supercoupe", "Leaders Cup"
+     domicile : true (à la maison) ou false (à l'extérieur)                */
+  matchs: [
+    { date: "2026-09-19", competition: "Supercoupe", domicile: false, adversaire: "Roanne", salle: "Roanne", asvel: 71, adverse: 73, journee: null },
+    { date: "2026-09-24", competition: "EuroLeague", domicile: true, adversaire: "Maccabi Tel Aviv", salle: "LDLC Arena", asvel: 84, adverse: 74, journee: 1 },
+    { date: "2026-09-27", competition: "Betclic ÉLITE", domicile: false, adversaire: "Cholet", salle: "La Meilleraie, Cholet", asvel: 97, adverse: 85, journee: 1 },
+    { date: "2026-09-30", competition: "EuroLeague", domicile: false, adversaire: "Panathinaikos", salle: "Telekom Center, Athènes", asvel: 79, adverse: 102, journee: 2 },
+    { date: "2026-10-02", competition: "EuroLeague", domicile: true, adversaire: "Valence", salle: "LDLC Arena", asvel: 92, adverse: 105, journee: 3 },
+    { date: "2026-10-04", competition: "Betclic ÉLITE", domicile: false, adversaire: "Gravelines-Dunkerque", salle: "Sportica, Gravelines", asvel: 70, adverse: 65, journee: 2 },
+    { date: "2026-10-07", competition: "EuroLeague", domicile: false, adversaire: "Paris Basketball", salle: "Adidas Arena, Paris", asvel: 98, adverse: 96, journee: 4 },
+    { date: "2026-10-11", competition: "Betclic ÉLITE", domicile: true, adversaire: "Roanne", salle: "Astroballe", asvel: 96, adverse: 77, journee: 3 },
+    { date: "2026-10-13", competition: "EuroLeague", domicile: true, adversaire: "Étoile Rouge Belgrade", salle: "Astroballe", asvel: 82, adverse: 84, journee: 5 },
+    { date: "2026-10-15", competition: "EuroLeague", domicile: false, adversaire: "Real Madrid", salle: "Madrid", asvel: 92, adverse: 111, journee: 6 },
+    { date: "2026-10-17", competition: "Betclic ÉLITE", domicile: false, adversaire: "Limoges", salle: "Beaublanc, Limoges", asvel: 97, adverse: 94, journee: 4 },
+    { date: "2026-10-23", competition: "EuroLeague", domicile: false, adversaire: "Zalgiris Kaunas", salle: "Zalgirio Arena, Kaunas", asvel: 85, adverse: 105, journee: 7 },
+    { date: "2026-10-25", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nancy", salle: "Astroballe", asvel: 78, adverse: 74, journee: 5 },
+    { date: "2026-10-28", competition: "EuroLeague", domicile: true, adversaire: "Partizan Belgrade", salle: "LDLC Arena", asvel: 82, adverse: 75, journee: 8 },
+    { date: "2026-10-30", competition: "EuroLeague", domicile: true, adversaire: "Baskonia", salle: "LDLC Arena", asvel: 94, adverse: 79, journee: 9 },
+    { date: "2026-11-01", competition: "Betclic ÉLITE", domicile: false, adversaire: "Saint-Quentin", salle: "Saint-Quentin", asvel: 94, adverse: 99, journee: 6 },
+    { date: "2026-11-05", competition: "EuroLeague", domicile: true, adversaire: "Bayern Munich", salle: "LDLC Arena", asvel: 95, adverse: 99, journee: 10 },
+    { date: "2026-11-07", competition: "Betclic ÉLITE", domicile: true, adversaire: "Pau-Lacq-Orthez", salle: "Astroballe", asvel: 106, adverse: 97, journee: 7 },
+    { date: "2026-11-13", competition: "EuroLeague", domicile: true, adversaire: "Besiktas", salle: "LDLC Arena", asvel: 91, adverse: 95, journee: 11 },
+    { date: "2026-11-15", competition: "Betclic ÉLITE", domicile: false, adversaire: "Le Mans", salle: "Antarès, Le Mans", asvel: 93, adverse: 109, journee: 8 },
+    { date: "2026-11-17", competition: "EuroLeague", domicile: false, adversaire: "Fenerbahçe", salle: "Istanbul", asvel: 81, adverse: 115, journee: 12 },
+    { date: "2026-11-20", competition: "EuroLeague", domicile: false, adversaire: "Anadolu Efes", salle: "Istanbul", asvel: 81, adverse: 107, journee: 13 },
+    { date: "2026-11-22", competition: "Betclic ÉLITE", domicile: true, adversaire: "Bourg-en-Bresse", salle: "Astroballe", asvel: 91, adverse: 101, journee: 9 },
+    { date: "2026-11-24", competition: "EuroLeague", domicile: true, adversaire: "Olimpia Milan", salle: "LDLC Arena", asvel: 91, adverse: 95, journee: 14 },
+    { date: "2026-12-02", competition: "Coupe de France", domicile: false, adversaire: "Hyères-Toulon", salle: "Palais des Sports, Toulon", asvel: 95, adverse: 94, journee: null },
+    { date: "2026-12-04", competition: "EuroLeague", domicile: false, adversaire: "Olympiacos", salle: "Le Pirée", asvel: 81, adverse: 97, journee: 15 },
+    { date: "2026-12-06", competition: "Betclic ÉLITE", domicile: false, adversaire: "Strasbourg", salle: "Rhénus, Strasbourg", asvel: 90, adverse: 87, journee: 10 },
+    { date: "2026-12-10", competition: "EuroLeague", domicile: false, adversaire: "Hapoel Tel Aviv", salle: "Sofia", asvel: 81, adverse: 110, journee: 16 },
+    { date: "2026-12-13", competition: "Betclic ÉLITE", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-15", competition: "EuroLeague", domicile: false, adversaire: "Virtus Bologne", salle: "Bologne", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-17", competition: "EuroLeague", domicile: true, adversaire: "Dubai Basketball", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-20", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nanterre", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-22", competition: "EuroLeague", domicile: true, adversaire: "FC Barcelone", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-26", competition: "Betclic ÉLITE", domicile: true, adversaire: "Dijon", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-28", competition: "Betclic ÉLITE", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Le Colisée, Chalon", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-08", competition: "EuroLeague", domicile: false, adversaire: "Étoile Rouge Belgrade", salle: "Belgrade Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-10", competition: "Betclic ÉLITE", domicile: false, adversaire: "Boulazac", salle: "Le Palio, Boulazac", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-12", competition: "EuroLeague", domicile: true, adversaire: "Zalgiris Kaunas", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-14", competition: "EuroLeague", domicile: false, adversaire: "Olimpia Milan", salle: "Unipol Forum, Milan", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-16", competition: "Betclic ÉLITE", domicile: false, adversaire: "Paris Basketball", salle: "Halle Georges-Carpentier, Paris", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-22", competition: "EuroLeague", domicile: false, adversaire: "Valence", salle: "Roig Arena, Valence", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-23", competition: "Betclic ÉLITE", domicile: true, adversaire: "Strasbourg", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-29", competition: "EuroLeague", domicile: true, adversaire: "Hapoel Tel Aviv", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-31", competition: "Betclic ÉLITE", domicile: false, adversaire: "Bourg-en-Bresse", salle: "Ekinox, Bourg", asvel: null, adverse: null, journee: null },
+    { date: "2027-02-03", competition: "EuroLeague", domicile: false, adversaire: "FC Barcelone", salle: "Palau Blaugrana, Barcelone", asvel: null, adverse: null, journee: null },
+    { date: "2027-02-05", competition: "EuroLeague", domicile: true, adversaire: "Fenerbahçe", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-02-06", competition: "Betclic ÉLITE", domicile: true, adversaire: "Chalon-sur-Saône", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-02-10", competition: "EuroLeague", domicile: true, adversaire: "Anadolu Efes", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-02-13", competition: "Betclic ÉLITE", domicile: true, adversaire: "Boulazac", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-05", competition: "EuroLeague", domicile: false, adversaire: "Bayern Munich", salle: "SAP Garden, Munich", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-06", competition: "Betclic ÉLITE", domicile: false, adversaire: "Nanterre", salle: "Nanterre", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-09", competition: "EuroLeague", domicile: false, adversaire: "Besiktas", salle: "Istanbul", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-11", competition: "EuroLeague", domicile: false, adversaire: "Maccabi Tel Aviv", salle: "Belgrade", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-13", competition: "Betclic ÉLITE", domicile: true, adversaire: "Le Mans", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-19", competition: "EuroLeague", domicile: true, adversaire: "Virtus Bologne", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-20", competition: "Betclic ÉLITE", domicile: false, adversaire: "Pau-Lacq-Orthez", salle: "Palais des Sports, Pau", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-23", competition: "EuroLeague", domicile: true, adversaire: "Panathinaikos", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-25", competition: "EuroLeague", domicile: true, adversaire: "Paris Basketball", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-03-27", competition: "Betclic ÉLITE", domicile: true, adversaire: "Cholet", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-02", competition: "EuroLeague", domicile: false, adversaire: "Partizan Belgrade", salle: "Belgrade Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-03", competition: "Betclic ÉLITE", domicile: false, adversaire: "Dijon", salle: "Palais des Sports, Dijon", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-06", competition: "EuroLeague", domicile: false, adversaire: "Baskonia", salle: "Buesa Arena, Vitoria", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-08", competition: "EuroLeague", domicile: true, adversaire: "Real Madrid", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-10", competition: "Betclic ÉLITE", domicile: true, adversaire: "Gravelines-Dunkerque", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-16", competition: "EuroLeague", domicile: false, adversaire: "Dubai Basketball", salle: "Dubaï", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-17", competition: "Betclic ÉLITE", domicile: false, adversaire: "Roanne", salle: "Halle Vacheresse, Roanne", asvel: null, adverse: null, journee: null },
+    { date: "2027-04-27", competition: "Betclic ÉLITE", domicile: true, adversaire: "Limoges", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-05-01", competition: "Betclic ÉLITE", domicile: false, adversaire: "Nancy", salle: "Palais des Sports Jean-Weille, Nancy", asvel: null, adverse: null, journee: null },
+    { date: "2027-05-09", competition: "Betclic ÉLITE", domicile: true, adversaire: "Saint-Quentin", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+  ],
+
+  /* ---------- CLASSEMENT BETCLIC ÉLITE ---------- */
+  classementBetclicDate: "12 décembre 2026 (11e journée en cours)",
+  classementBetclic: [
+    { equipe: "Paris Basketball", joues: 11, victoires: 10, defaites: 1, pointsPour: 1075, pointsContre: 942 },
+    { equipe: "Le Mans", joues: 10, victoires: 8, defaites: 2, pointsPour: 976, pointsContre: 878 },
+    { equipe: "Nanterre", joues: 10, victoires: 7, defaites: 3, pointsPour: 892, pointsContre: 805 },
+    { equipe: "LDLC ASVEL", joues: 10, victoires: 7, defaites: 3, pointsPour: 912, pointsContre: 888 },
+    { equipe: "Dijon", joues: 10, victoires: 7, defaites: 3, pointsPour: 923, pointsContre: 840 },
+    { equipe: "Roanne", joues: 11, victoires: 7, defaites: 4, pointsPour: 896, pointsContre: 878 },
+    { equipe: "Chalon-sur-Saône", joues: 10, victoires: 6, defaites: 4, pointsPour: 932, pointsContre: 842 },
+    { equipe: "Strasbourg", joues: 11, victoires: 6, defaites: 5, pointsPour: 904, pointsContre: 945 },
+    { equipe: "Cholet", joues: 11, victoires: 5, defaites: 6, pointsPour: 890, pointsContre: 949 },
+    { equipe: "Nancy", joues: 10, victoires: 4, defaites: 6, pointsPour: 810, pointsContre: 825 },
+    { equipe: "Bourg-en-Bresse", joues: 10, victoires: 4, defaites: 6, pointsPour: 888, pointsContre: 915 },
+    { equipe: "Boulazac", joues: 10, victoires: 3, defaites: 7, pointsPour: 794, pointsContre: 851 },
+    { equipe: "Limoges", joues: 10, victoires: 3, defaites: 7, pointsPour: 863, pointsContre: 880 },
+    { equipe: "Gravelines-Dunkerque", joues: 10, victoires: 2, defaites: 8, pointsPour: 803, pointsContre: 908 },
+    { equipe: "Pau-Lacq-Orthez", joues: 11, victoires: 2, defaites: 9, pointsPour: 877, pointsContre: 973 },
+    { equipe: "Saint-Quentin", joues: 11, victoires: 2, defaites: 9, pointsPour: 940, pointsContre: 1056 },
+  ],
+
+  /* ---------- CLASSEMENT EUROLEAGUE ---------- */
+  classementEuroLeagueDate: "11 décembre 2026 (16e journée en cours)",
+  classementEuroLeague: [
+    { equipe: "Olympiacos", victoires: 12, defaites: 3 },
+    { equipe: "Panathinaikos", victoires: 11, defaites: 4 },
+    { equipe: "Fenerbahçe", victoires: 11, defaites: 5 },
+    { equipe: "Valence", victoires: 11, defaites: 5 },
+    { equipe: "Dubai Basketball", victoires: 10, defaites: 5 },
+    { equipe: "Paris Basketball", victoires: 10, defaites: 6 },
+    { equipe: "Partizan Belgrade", victoires: 9, defaites: 6 },
+    { equipe: "Étoile Rouge Belgrade", victoires: 9, defaites: 7 },
+    { equipe: "Real Madrid", victoires: 9, defaites: 7 },
+    { equipe: "FC Barcelone", victoires: 8, defaites: 7 },
+    { equipe: "Zalgiris Kaunas", victoires: 8, defaites: 8 },
+    { equipe: "Hapoel Tel Aviv", victoires: 8, defaites: 8 },
+    { equipe: "Besiktas", victoires: 6, defaites: 9 },
+    { equipe: "Virtus Bologne", victoires: 6, defaites: 9 },
+    { equipe: "Anadolu Efes", victoires: 6, defaites: 10 },
+    { equipe: "Olimpia Milan", victoires: 6, defaites: 10 },
+    { equipe: "Maccabi Tel Aviv", victoires: 4, defaites: 11 },
+    { equipe: "Bayern Munich", victoires: 4, defaites: 12 },
+    { equipe: "LDLC ASVEL", victoires: 4, defaites: 12 },
+    { equipe: "Baskonia", victoires: 4, defaites: 12 },
+  ],
+
+  /* ---------- EFFECTIF ----------  taille en cm */
+  effectif: [
+    { numero: 1, nom: "Marc-Owen Fodzo Dada", poste: "Meneur", taille: 187, nationalite: "France" },
+    { numero: 3, nom: "TyTy Washington Jr.", poste: "Meneur", taille: 189, nationalite: "États-Unis" },
+    { numero: 7, nom: "Lorenz Sanz", poste: "Meneur", taille: 187, nationalite: "France" },
+    { numero: 8, nom: "Patty Mills", poste: "Meneur", taille: 181, nationalite: "Australie" },
+    { numero: 51, nom: "Tremont Waters", poste: "Meneur", taille: 180, nationalite: "Porto Rico" },
+    { numero: 11, nom: "Edwin Jackson", poste: "Arrière", taille: 190, nationalite: "France" },
+    { numero: 25, nom: "Hugo Besson", poste: "Arrière", taille: 194, nationalite: "France" },
+    { numero: 97, nom: "Juhann Begarin", poste: "Arrière", taille: 196, nationalite: "France" },
+    { numero: 14, nom: "Both Gach", poste: "Ailier / Ailier fort", taille: 200, nationalite: "" },
+    { numero: 23, nom: "David Lighty", poste: "Ailier", taille: 198, nationalite: "États-Unis" },
+    { numero: 35, nom: "Yves Pons", poste: "Ailier / Ailier fort", taille: 198, nationalite: "France" },
+    { numero: 93, nom: "Yohan Bassoumba", poste: "Ailier", taille: 199, nationalite: "France" },
+    { numero: 99, nom: "Jae Crowder", poste: "Ailier", taille: 195, nationalite: "États-Unis" },
+    { numero: 77, nom: "Nate Sestina", poste: "Ailier fort", taille: 203, nationalite: "États-Unis" },
+    { numero: 10, nom: "Bodian Massa", poste: "Pivot", taille: 210, nationalite: "France" },
+    { numero: 12, nom: "Mathis Dossou-Yovo", poste: "Pivot", taille: 206, nationalite: "France" },
+    { numero: 21, nom: "Joel Bolomboy", poste: "Pivot", taille: 204, nationalite: "États-Unis" },
+  ],
+
+  departs: [
+    { date: "2026-11-23", nom: "Myles Cale", texte: "Quitte le club d’un commun accord après 6 matchs.", lien: "articles/myles-cale-quitte-asvel.html" },
+  ],
+
+  /* ---------- ESPOIRS ÉLITE ET U18 ----------
+     Même format que « matchs ». Laisse vide [] s'il n'y a rien.     */
+  matchsEspoirs: [
+    { date: "2026-12-12", competition: "Espoirs Élite", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", heure: "17h00", asvel: null, adverse: null, journee: 12 },
+  ],
+  matchsU18: [
+  ],
+
+  /* ---------- ARTICLES ----------
+     rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
+     date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
+  articles: [
+    { date: "2026-12-12", rubrique: "Espoirs", titre: "Game Day Espoirs : l'ASVEL reçoit Paris Basketball (12ᵉ journée)", resume: "Les Espoirs de la LDLC ASVEL reçoivent Paris Basketball à l'Astroballe à 17h00 pour la 12ᵉ journée d'Espoirs Élite.", fichier: "articles/game-day-espoirs-asvel-paris-12e-journee.html" },
+    { date: "2026-11-24", rubrique: "Match", titre: "ASVEL vs Milan : la remontée inachevée (95-91)", resume: "L'ASVEL chuté 95-91 face à Olimpia Milano après avoir remonté 26 points de retard. Cinquième défaite consécutive.", fichier: "articles/asvel-milan-remontee-inachevee.html" },
+    { date: "2026-11-23", rubrique: "Mercato", titre: "Myles Cale quitte l'ASVEL", resume: "L'ailier américain Myles Cale quitte l'ASVEL d'un commun accord après seulement six matchs. Juhann Begarin devrait être prolongé.", fichier: "articles/myles-cale-quitte-asvel.html" },
+    { date: "2026-11-20", rubrique: "Match", titre: "Semaine turque catastrophique : 222 points encaissés", resume: "En déplacement à Istanbul, l'ASVEL subit deux lourdes défaites en EuroLeague : 115-81 à Fenerbahçe puis 107-81 à Anadolu Efes.", fichier: "articles/semaine-turque-222-points.html" },
+    { date: "2026-11-15", rubrique: "Match", titre: "L'ASVEL chute au Mans (109-93)", resume: "L'ASVEL perd contre Le Mans 109-93 en Betclic ÉLITE. Deuxième défaite en championnat, chute à la 5e place.", fichier: "articles/asvel-mans-chute-109-93.html" },
+    { date: "2026-10-07", rubrique: "Mercato", titre: "Juhann Begarin rejoint LDLC ASVEL comme pigiste médical", resume: "LDLC ASVEL accueille un nouveau renfort : Juhann Begarin rejoint Villeurbanne pour une durée initiale d’un mois afin de pallier l’absence de Mathis Dossou-Yovo.", fichier: "articles/juhann-begarin-asvel-pigiste-medical.html" },
+    { date: "2026-10-01", rubrique: "Club", titre: "Tony Parker clarifie la situation de l’ASVEL dans le dossier Joffrey Lauvergne", resume: "Par la voix de Tony Parker, l’ASVEL affirme ne faire l’objet, pour le moment, d’aucune sanction l’empêchant de recruter. Des échanges sont toujours en cours avec l’EuroLeague.", fichier: "articles/tony-parker-clarifie-situation-asvel-lauvergne.html" },
+    { date: "2026-10-01", rubrique: "Club", titre: "Recrutement interdit pour l’ASVEL : une dette envers Joffrey Lauvergne en cause ?", resume: "Selon Eurohoops, l’ASVEL serait interdite d’enregistrer de nouveaux joueurs en raison d’une dette de 300 000 euros envers son ancien pivot Joffrey Lauvergne.", fichier: "articles/recrutement-interdit-asvel-dette-lauvergne.html" },
+    { date: "2026-09-21", rubrique: "Club", titre: "Les frères Buss auraient une exclusivité pour négocier un possible rachat de LDLC ASVEL", resume: "Selon Eurohoops, Joey et Jesse Buss bénéficieraient d’une période de négociation exclusive jusqu’aux premiers jours de novembre autour d’une possible acquisition de LDLC ASVEL. Aucune vente définitive n’a été annoncée.", fichier: "articles/freres-buss-exclusivite-negociation-asvel.html" },
+    { date: "2026-09-18", rubrique: "Club", titre: "Nadir Hifi, Sylvain Francisco : Tony Parker dévoile les coulisses de deux dossiers manqués par l’ASVEL", resume: "Tony Parker revient sur les coulisses de deux pistes manquées : Nadir Hifi, freiné par un désaccord sportif avec TJ Parker, et Sylvain Francisco, stoppé par un changement de calendrier.", fichier: "articles/tony-parker-hifi-francisco-dossiers-manques.html" },
+    { date: "2026-08-31", rubrique: "Histoire", titre: "ASVEL : de 1948 à aujourd’hui, l’histoire d’un géant du basket français", resume: "Née en 1948 de la fusion de deux clubs, l’ASVEL est devenue une institution du basket français forte de 21 titres de champion de France. Retour sur près de huit décennies d’histoire.", fichier: "articles/histoire-asvel-1948-aujourdhui.html" },
+    { date: "2026-08-29", rubrique: "Club", titre: "Vincent Collet a hésité à rester à l’ASVEL cet été", resume: "De retour sur le banc pour un match amical face à Saint-Chamond en l’absence de Tony Parker, Vincent Collet a confié avoir envisagé de quitter le projet villeurbannais après un été compliqué.", fichier: "articles/vincent-collet-hesitation-asvel.html" },
+    { date: "2026-08-22", rubrique: "Mercato", titre: "Officiel : TyTy Washington s’engage avec l’ASVEL", resume: "Le club a officiellement confirmé la signature de TyTy Washington. L’ancien premier tour de Draft NBA découvrira l’EuroLeague sous le maillot villeurbannais.", fichier: "articles/tyty-washington-officiel-asvel.html" },
+    { date: "2026-08-22", rubrique: "Mercato", titre: "Officiel : Tremont Waters portera le numéro 51 à l’ASVEL", resume: "Le club a officiellement confirmé la signature de Tremont Waters. Le meneur portoricain, passé par la NBA et les Metropolitans 92, portera le numéro 51 à Villeurbanne.", fichier: "articles/tremont-waters-officiel-asvel.html" },
+    { date: "2026-08-22", rubrique: "Mercato", titre: "Officiel : Mathis Dossou-Yovo portera le numéro 12 à l’ASVEL", resume: "Le club a officiellement confirmé la signature de Mathis Dossou-Yovo. L’intérieur français, auteur d’une grosse saison à Nanterre, portera le numéro 12 à Villeurbanne.", fichier: "articles/mathis-dossou-yovo-officiel-asvel.html" },
+    { date: "2026-08-22", rubrique: "Club", titre: "L’effectif villeurbannais est au complet pour 2026-2027", resume: "Retour sur un mercato estival mouvementé : l’ASVEL boucle son recrutement avec un groupe de 15 joueurs pour la saison 2026-2027.", fichier: "articles/effectif-complet-recap-asvel.html" },
+    { date: "2026-08-22", rubrique: "Club", titre: "Tony Parker a sacrifié une grande partie de son salaire pour l’ASVEL", resume: "Pour permettre à l’ASVEL de recruter malgré les difficultés budgétaires du club, Tony Parker aurait accepté une baisse spectaculaire de sa rémunération.", fichier: "articles/tony-parker-salaire-sacrifice-asvel.html" },
+    { date: "2026-08-22", rubrique: "Mercato", titre: "Officiel : Hugo Besson portera le numéro 25 à l’ASVEL", resume: "Le club a officiellement confirmé la signature d’Hugo Besson. L’arrière-meneur français, passé par la Draft NBA et les Metropolitans 92, portera le numéro 25 à Villeurbanne.", fichier: "articles/hugo-besson-officiel-asvel.html" },
+    { date: "2026-08-21", rubrique: "Mercato", titre: "L’ASVEL sur le point d’accueillir quatre nouvelles recrues avant la reprise", resume: "Hugo Besson, Mathis Dossou-Yovo, Tremont Waters et TyTy Washington rejoignent officiellement l’ASVEL, qui aligne désormais 15 joueurs pour la reprise collective de lundi.", fichier: "articles/asvel-quatre-recrues-reprise-collective.html" },
+    { date: "2026-08-21", rubrique: "Mercato", titre: "Edwin Jackson et David Lighty prolongent l’aventure à l’ASVEL", resume: "Edwin Jackson a prolongé début août, et David Lighty vient d’annoncer qu’il reste au club. Deux figures expérimentées qui continuent l’aventure villeurbannaise, même si le rôle exact de Lighty reste flou.", fichier: "articles/jackson-lighty-prolongation-asvel.html" },
+    { date: "2026-08-21", rubrique: "Mercato", titre: "Mathis Dossou-Yovo : la piste ASVEL reprend de la consistance", resume: "Selon BeBasket, l’ASVEL et Mathis Dossou-Yovo ont repris langue alors que son accord avec Monaco reste fragilisé par l’incertitude entourant le club de la Principauté.", fichier: "articles/mathis-dossou-yovo-asvel.html" },
+    { date: "2026-08-19", rubrique: "Mercato", titre: "Hugo Besson, une nouvelle pièce pour le projet villeurbannais", resume: "Selon BeBasket, Hugo Besson est en passe de rejoindre l’ASVEL. L’arrière français de 25 ans, auteur d’une saison convaincante en Turquie, découvrirait l’EuroLeague pour la première fois.", fichier: "articles/hugo-besson-nouvelle-piece-asvel.html" },
+    { date: "2026-08-19", rubrique: "Mercato", titre: "Myles Cale rejoint l’ASVEL après son passage à Barcelone", resume: "L’ASVEL a annoncé la signature de Myles Cale, ailier américain de 27 ans passé notamment par le FC Barcelone, Trento et Limburg United.", fichier: "articles/myles-cale-asvel.html" },
+    { date: "2026-08-19", rubrique: "Mercato", titre: "ASVEL – Mercato : Tremont Waters dans le viseur de Villeurbanne", resume: "Tremont Waters est cité parmi les pistes de l’ASVEL pour renforcer le poste de meneur. Le Portoricain de 28 ans, passé par la NBA et les Metropolitans 92, possède déjà une expérience du championnat français.", fichier: "articles/tremont-waters-asvel.html" },
+    { date: "2026-08-19", rubrique: "Mercato", titre: "Jae Crowder s’engage avec l’ASVEL, une expérience NBA rare pour Villeurbanne", resume: "L’ASVEL a officialisé la signature de Jae Crowder pour la saison 2026-2027. L’ailier américain de 36 ans apporte 14 saisons de NBA et deux finales disputées.", fichier: "articles/jae-crowder-asvel.html" },
+    { date: "2026-08-19", rubrique: "Mercato", titre: "Le nom d’Hugo Besson évoqué du côté de l’ASVEL", resume: "L’arrière français de 25 ans, drafté par les Indiana Pacers en 2022, a été cité par le journaliste Gabriel Pantel-Jouve parmi les noms évoqués autour du club villeurbannais.", fichier: "articles/hugo-besson-asvel.html" },
+    { date: "2026-08-18", rubrique: "Mercato", titre: "Plusieurs JFL dans le viseur de l’ASVEL", resume: "Après la signature actée de Marc-Owen Fodzo Dada, l’ASVEL étudie d’autres pistes pour compléter sa base JFL, dont Axel Toupane, Sekou Doumbouya et Daniel Batcho.", fichier: "articles/asvel-mercato-jfl.html" },
+    { date: "2026-08-18", rubrique: "Mercato", titre: "Officiel : Marc-Owen Fodzo Dada s’engage avec l’ASVEL", resume: "L’ASVEL a officialisé l’arrivée du jeune meneur Marc-Owen Fodzo Dada, en provenance du SLUC Nancy. Le Français de 19 ans portera le numéro 3 à Villeurbanne.", fichier: "articles/fodzo-dada-officiel-asvel.html" },
+    { date: "2026-08-18", rubrique: "Mercato", titre: "TyTy Washington vers l’ASVEL ? Le meneur américain en discussions avancées", resume: "TyTy Washington Jr., ancien premier tour de Draft NBA, est en discussions avancées avec l’ASVEL. Parcours, statistiques et profil du meneur américain.", fichier: "articles/tyty-washington-asvel.html" },
+    { date: "2026-08-15", rubrique: "Mercato", titre: "L’ASVEL cible Petr Cornelie pour renforcer son secteur intérieur", resume: "L’ASVEL aurait manifesté un intérêt pour Petr Cornelie. À 31 ans, l’intérieur français possède un CV solide, avec des passages en NBA, au Real Madrid et à Monaco, et un titre en EuroLeague en 2023.", fichier: "articles/petr-cornelie-asvel.html" },
+    { date: "2026-08-15", rubrique: "Mercato", titre: "Les frères Buss à Lyon : Tony Parker avance sur l’avenir de l’ASVEL", resume: "Selon Le Progrès, Tony Parker a reçu mercredi à Lyon plusieurs investisseurs potentiels, parmi lesquels Joey et Jesse Buss, deux fils de Jerry Buss, l’ancien propriétaire des Los Angeles Lakers.", fichier: "articles/freres-buss-asvel.html" },
+    { date: "2026-08-15", rubrique: "Mercato", titre: "L’ASVEL avance sur Marc-Owen Fodzo Dada, un jeune JFL à fort potentiel", resume: "Selon BeBasket, l’ASVEL est en discussions avancées avec le SLUC Nancy pour recruter Marc-Owen Fodzo Dada, meneur-arrière de 19 ans formé localement.", fichier: "articles/fodzo-dada-asvel.html" },
+    { date: "2026-08-14", rubrique: "Club", titre: "Joffrey Lauvergne livre un constat sévère sur le projet de l’ASVEL", resume: "Joffrey Lauvergne revient sur ses trois saisons à l’ASVEL et évoque le manque de stabilité du projet villeurbannais.", fichier: "articles/joffrey-lauvergne-asvel.html" },
+    { date: "2026-08-14", rubrique: "Club", titre: "ASVEL : « Une honte, un fiasco, un manque de respect total »… la colère monte chez les supporters", resume: "Manque de communication, instabilité permanente, départs à répétition, promesses non tenues : chez les supporters de l'ASVEL, la frustration semble avoir laissé place à une véritable rupture de confiance.", fichier: "articles/supporters-colere-asvel.html" },
+    { date: "2026-08-13", rubrique: "Mercato", titre: "Mbaye Ndiaye quitte LDLC ASVEL après trois saisons", resume: "L’Olympiakos versera 400 000 euros à l’ASVEL pour libérer l’ailier-fort sénégalais, un mois seulement après sa prolongation.", fichier: "articles/mbaye-ndiaye-depart-olympiakos.html" },
+    { date: "2026-08-13", rubrique: "Mercato", titre: "Mbaye Ndiaye quitte LDLC ASVEL après trois saisons", resume: "Mbaye Ndiaye rejoint l’Olympiacos pour deux saisons. LDLC ASVEL récupère une indemnité de 400 000 euros.", fichier: "articles/mbaye-ndiaye-quitte-asvel.html" },
+    { date: "2026-08-13", rubrique: "Club", titre: "Le projet villeurbannais est-il en train de tourner au fiasco ?", resume: "Budget ramené de 59 à 24 millions d’euros, recrues déjà reparties : le projet construit par Tony Parker traverse une crise majeure.", fichier: "articles/projet-villeurbannais-fiasco.html" },
+    { date: "2026-08", rubrique: "Mercato", titre: "Nate Sestina s’engage pour une saison à Villeurbanne", resume: "L’ailier-fort américain, passé par Fenerbahçe, Valence et Milan, vient renforcer la raquette et apporter son adresse extérieure.", fichier: "articles/nate-sestina-asvel.html" },
+    { date: "2026-07-07", rubrique: "Mercato", titre: "Joel Bolomboy rejoint l’ASVEL pour deux saisons", resume: "Le pivot expérimenté, champion d’EuroLeague avec le CSKA Moscou, est lié au club villeurbannais jusqu’en 2028.", fichier: "articles/joel-bolomboy-asvel.html" },
+  ],
+};

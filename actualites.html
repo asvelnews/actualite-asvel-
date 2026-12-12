@@ -1,277 +1,77 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-base="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Actualités ASVEL 2026-2027 — Toutes les infos du club</title>
-  <meta name="description" content="Toutes les actualités de l'ASVEL : mercato, résultats, EuroLeague, Betclic ÉLITE et vie du club Villeurbanne.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23d4a574' width='100' height='100'/><text x='50' y='70' font-size='80' font-weight='bold' text-anchor='middle' fill='%230a0a0a'>◆</text></svg>">
+  <title>Actualités ASVEL 2026-2027 — Tous les articles | ASVEL NEWS</title>
+  <meta name="description" content="Toutes les actualités de la LDLC ASVEL : matchs, mercato, vie du club, Espoirs.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a0a' width='100' height='100'/><text x='50' y='64' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='52' text-anchor='middle' fill='white'>AN</text><rect x='20' y='74' width='60' height='9' fill='%23B5121B'/></svg>">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .news-full-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
-    }
-
-    .news-full-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .news-full-card:hover {
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-4px);
-    }
-
-    .news-thumb-img {
-      width: 100%;
-      height: 180px;
-      background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      color: var(--accent);
-    }
-
-    .news-full-content {
-      padding: 1.5rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .news-full-date {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 0.8rem;
-    }
-
-    .news-full-card h3 {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.4;
-      margin-bottom: 1rem;
-    }
-
-    .news-full-excerpt {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      flex: 1;
-      margin-bottom: 1rem;
-    }
-
-    .news-full-link {
-      display: inline-block;
-      color: var(--accent);
-      font-weight: 600;
-      text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      transition: var(--transition);
-    }
-
-    .news-full-link:hover {
-      transform: translateX(4px);
-    }
-
-    .filter-buttons {
-      display: flex;
-      gap: 0.8rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      padding: 0.6rem 1.2rem;
-      border: 2px solid var(--border);
-      border-radius: 24px;
-      background: var(--bg-card);
-      font-weight: 600;
-      text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--primary);
-    }
-
-    .filter-btn:hover {
-      border-color: var(--accent);
-    }
-  </style>
+  <link rel="stylesheet" href="asvel-news.css">
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-container">
-      <a href="index.html" class="logo">ASVEL</a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link">Accueil</a>
-        <a href="actualites.html" class="nav-link active">Actualités</a>
-        <a href="calendrier.html" class="nav-link">Calendrier</a>
-        <a href="effectif.html" class="nav-link">Effectif</a>
-        <a href="mercato.html" class="nav-link">Mercato</a>
-        <a href="palmares.html" class="nav-link">Palmarès</a>
+  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· toute l'équipe ASVEL NEWS vous souhaite un joyeux Noël</span></div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav"><span></span></button>
+      <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a><a href="actualites.html" class="on" aria-current="page">Actualités</a><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-pro">Équipe pro</button><div class="submenu" id="m-pro"><a href="calendrier.html">Calendrier (vue d'ensemble)</a><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a><a href="calendrier-euroleague.html">Calendrier EuroLeague</a><a href="calendrier-coupes.html">Coupes</a><a href="classement-betclic.html">Classement Betclic ÉLITE</a><a href="classement-euroleague.html">Classement EuroLeague</a><a href="effectif.html">Effectif</a><a href="mercato.html">Mercato</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-jeunes">Jeunes</button><div class="submenu" id="m-jeunes"><a href="espoirs.html">Espoirs Élite</a><a href="u18.html">U18</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-club">Club</button><div class="submenu" id="m-club"><a href="palmares.html">Palmarès</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></div></div>
       </nav>
-      <button class="menu-btn" aria-label="Menu">☰</button>
     </div>
+    <div class="scorebar"><div class="wrap scorebar-inner" data-scorebar></div></div>
   </header>
 
-  <!-- PAGE TITLE -->
-  <section style="background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%); color: var(--text-light); padding: 3rem 1.5rem;">
-    <div class="container">
-      <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Actualités</h1>
-      <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8);">Toutes les informations sur l'ASVEL Villeurbanne</p>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
   <main>
-    <div class="container">
-
-      <!-- FILTERS -->
-      <div class="filter-buttons">
-        <button class="filter-btn active" onclick="filterNews('all')">Toutes les actus</button>
-        <button class="filter-btn" onclick="filterNews('mercato')">Mercato</button>
-        <button class="filter-btn" onclick="filterNews('match')">Matchs</button>
-        <button class="filter-btn" onclick="filterNews('club')">Club</button>
+    <div class="wrap">
+<div class="page-head"><span class="kicker">ASVEL NEWS</span><h1>Actualités</h1><p><span data-fill="nbArticles"></span> articles, du plus récent au plus ancien.</p></div>
+      <label for="q" class="kicker">Rechercher</label><br>
+      <input id="q" class="search" type="search" placeholder="Joueur, adversaire, mercato…">
+      <div class="filters" role="group" aria-label="Filtrer par rubrique">
+        <button type="button" data-cat="all" aria-pressed="true">Tout</button><button type="button" data-cat="Match" aria-pressed="false">Match</button><button type="button" data-cat="Mercato" aria-pressed="false">Mercato</button><button type="button" data-cat="Club" aria-pressed="false">Club</button><button type="button" data-cat="Espoirs" aria-pressed="false">Espoirs</button><button type="button" data-cat="Histoire" aria-pressed="false">Histoire</button>
       </div>
-
-      <!-- NEWS GRID -->
-      <div class="news-full-grid">
-
-        <article class="news-full-card reveal" data-category="match">
-          <div class="news-thumb-img">🏀</div>
-          <div class="news-full-content">
-            <div class="news-full-date">24 novembre 2026</div>
-            <h3>ASVEL vs Milan : la remontée inachevée</h3>
-            <p class="news-full-excerpt">L'ASVEL a chuté 95-91 face à Olimpia Milano après avoir remonté 26 points de retard en dernier quart. Cinquième défaite consécutive toutes compétitions confondues.</p>
-            <a href="articles/asvel-milan-remontee-inachevee.html" class="news-full-link">Lire l'article →</a>
-          </div>
-        </article>
-
-        <article class="news-full-card reveal" data-category="mercato">
-          <div class="news-thumb-img">📋</div>
-          <div class="news-full-content">
-            <div class="news-full-date">23 novembre 2026</div>
-            <h3>Myles Cale quitte l'ASVEL</h3>
-            <p class="news-full-excerpt">L'ailier américain quitte le club par consentement mutuel. Cale n'a pas trouvé sa place durant son passage à Villeurbanne (6 matchs).</p>
-            <a href="mercato.html" class="news-full-link">Voir le mercato →</a>
-          </div>
-        </article>
-
-        <article class="news-full-card reveal" data-category="match">
-          <div class="news-thumb-img">⚡</div>
-          <div class="news-full-content">
-            <div class="news-full-date">15 novembre 2026</div>
-            <h3>L'ASVEL chute au Mans (109-93)</h3>
-            <p class="news-full-excerpt">Menée 18-0 dans le deuxième quart, l'ASVEL concède sa 2e défaite en championnat et recule à la 5e place de Betclic ÉLITE.</p>
-            <a href="articles/asvel-mans-chute-109-93.html" class="news-full-link">Lire l'article →</a>
-          </div>
-        </article>
-
-        <article class="news-full-card reveal" data-category="club">
-          <div class="news-thumb-img">🎯</div>
-          <div class="news-full-content">
-            <div class="news-full-date">10 novembre 2026</div>
-            <h3>Juhann Begarin prolongé jusqu'à la fin de saison</h3>
-            <p class="news-full-excerpt">L'ailier français, arrivé comme pigiste médical, devrait rester à l'ASVEL pour le reste de la saison. Selon les sources proches du club, l'annonce officielle est imminente.</p>
-            <a href="#" class="news-full-link">Lire la suite →</a>
-          </div>
-        </article>
-
-        <article class="news-full-card reveal" data-category="match">
-          <div class="news-thumb-img">🏆</div>
-          <div class="news-full-content">
-            <div class="news-full-date">8 novembre 2026</div>
-            <h3>ASVEL domine Pau-Lacq-Orthez (106-97)</h3>
-            <p class="news-full-excerpt">Victoire importante de l'ASVEL face à Pau en Betclic ÉLITE. L'équipe de Tony Parker redresse la barre après les déceptions en EuroLeague.</p>
-            <a href="#" class="news-full-link">Lire l'article →</a>
-          </div>
-        </article>
-
-        <article class="news-full-card reveal" data-category="club">
-          <div class="news-thumb-img">📢</div>
-          <div class="news-full-content">
-            <div class="news-full-date">1er novembre 2026</div>
-            <h3>Saison 2026-2027 : l'ASVEL débute son défi en EuroLeague</h3>
-            <p class="news-full-excerpt">La saison commence avec une équipe remaniée : TyTy Washington, Tremont Waters et Jae Crowder rejoignent les effectifs villeurbannais.</p>
-            <a href="#" class="news-full-link">Lire l'article →</a>
-          </div>
-        </article>
-
-      </div>
-
+      <div class="newslist" id="newslist" data-newslist></div>
+      <p class="empty" id="noresult" hidden>Aucun article ne correspond à cette recherche.</p>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h4>À propos</h4>
-          <p>ASVEL Villeurbanne est un club de basketball français basé à Lyon, engagé en EuroLeague et Betclic ÉLITE.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+          <p>Média indépendant consacré à la LDLC ASVEL : équipe pro, Espoirs Élite et U18. Non affilié au club.</p>
         </div>
-        <div class="footer-section">
-          <h4>Navigation</h4>
+        <div>
+          <h4>Équipe pro</h4>
           <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="actualites.html">Actualités</a></li>
-            <li><a href="calendrier.html">Calendrier</a></li>
+            <li><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a></li>
+            <li><a href="calendrier-euroleague.html">Calendrier EuroLeague</a></li>
+            <li><a href="classement-betclic.html">Classement Betclic ÉLITE</a></li>
+            <li><a href="classement-euroleague.html">Classement EuroLeague</a></li>
             <li><a href="effectif.html">Effectif</a></li>
+            <li><a href="mercato.html">Mercato</a></li>
           </ul>
         </div>
-        <div class="footer-section">
-          <h4>Infos</h4>
+        <div>
+          <h4>Le site</h4>
           <ul>
-            <li><a href="mercato.html">Mercato</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="espoirs.html">Espoirs Élite</a></li>
+            <li><a href="u18.html">U18</a></li>
             <li><a href="palmares.html">Palmarès</a></li>
             <li><a href="a-propos.html">À propos</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 ASVEL Fans • Média indépendant • Non affilié au club LDLC ASVEL</p>
-      </div>
+      <p class="footer-bottom">© 2026 ASVEL NEWS · Média indépendant, non affilié à la LDLC ASVEL. Données mises à jour le <span data-fill="miseAJour"></span>.</p>
     </div>
   </footer>
 
+  <script src="donnees.js" defer></script>
+  <script src="render.js" defer></script>
   <script src="app.js" defer></script>
-  <script>
-    function filterNews(category) {
-      const cards = document.querySelectorAll('.news-full-card');
-      const buttons = document.querySelectorAll('.filter-btn');
-
-      buttons.forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-
-      cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
 </body>
 </html>

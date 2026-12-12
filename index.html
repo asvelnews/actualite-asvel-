@@ -1,220 +1,106 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-base="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASVEL Villeurbanne — Actualités, Résultats & Calendrier 2026-2027</title>
-  <meta name="description" content="Suivi complet de LDLC ASVEL : actualités, résultats en direct, calendrier EuroLeague & Betclic ÉLITE, effectif et mercato de la saison 2026-2027.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23d4a574' width='100' height='100'/><text x='50' y='70' font-size='80' font-weight='bold' text-anchor='middle' fill='%230a0a0a'>◆</text></svg>">
+  <title>ASVEL NEWS — Toute l&#x27;actualité de la LDLC ASVEL</title>
+  <meta name="description" content="Actualités, résultats, calendrier, classements et effectif de la LDLC ASVEL : équipe pro, Espoirs Élite et U18.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a0a' width='100' height='100'/><text x='50' y='64' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='52' text-anchor='middle' fill='white'>AN</text><rect x='20' y='74' width='60' height='9' fill='%23B5121B'/></svg>">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="asvel-news.css">
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-container">
-      <a href="index.html" class="logo">ASVEL</a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link active">Accueil</a>
-        <a href="actualites.html" class="nav-link">Actualités</a>
-        <a href="calendrier.html" class="nav-link">Calendrier</a>
-        <a href="effectif.html" class="nav-link">Effectif</a>
-        <a href="mercato.html" class="nav-link">Mercato</a>
-        <a href="palmares.html" class="nav-link">Palmarès</a>
+  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· toute l'équipe ASVEL NEWS vous souhaite un joyeux Noël</span></div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav"><span></span></button>
+      <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+        <a href="index.html" class="on" aria-current="page">Accueil</a><a href="actualites.html">Actualités</a><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-pro">Équipe pro</button><div class="submenu" id="m-pro"><a href="calendrier.html">Calendrier (vue d'ensemble)</a><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a><a href="calendrier-euroleague.html">Calendrier EuroLeague</a><a href="calendrier-coupes.html">Coupes</a><a href="classement-betclic.html">Classement Betclic ÉLITE</a><a href="classement-euroleague.html">Classement EuroLeague</a><a href="effectif.html">Effectif</a><a href="mercato.html">Mercato</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-jeunes">Jeunes</button><div class="submenu" id="m-jeunes"><a href="espoirs.html">Espoirs Élite</a><a href="u18.html">U18</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-club">Club</button><div class="submenu" id="m-club"><a href="palmares.html">Palmarès</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></div></div>
       </nav>
-      <button class="menu-btn" aria-label="Menu">☰</button>
     </div>
+    <div class="scorebar"><div class="wrap scorebar-inner" data-scorebar></div></div>
   </header>
 
-  <!-- CAROUSEL / BANDEAU DÉFILANT -->
-  <section class="carousel">
-    <div class="carousel-track">
-      <article class="carousel-slide active" data-id="1">
-        <div class="carousel-content">
-          <span class="carousel-label">Dernière actualité</span>
-          <h2>ASVEL vs Milan : la remontée inachevée</h2>
-          <p>L'ASVEL a chuté 95-91 face à Olimpia Milano après avoir remonté 26 points de retard en dernier quart. Cinquième défaite consécutive toutes compétitions confondues.</p>
-          <a href="articles/asvel-milan-remontee-inachevee.html" class="btn btn-primary">Lire la suite →</a>
-        </div>
-      </article>
-      <article class="carousel-slide" data-id="2">
-        <div class="carousel-content">
-          <span class="carousel-label">Mercato</span>
-          <h2>Myles Cale quitte l'ASVEL</h2>
-          <p>L'ailier américain quitte le club par consentement mutuel. Cale n'a pas trouvé sa place durant son passage à Villeurbanne.</p>
-          <a href="mercato.html" class="btn btn-primary">Voir le mercato →</a>
-        </div>
-      </article>
-      <article class="carousel-slide" data-id="3">
-        <div class="carousel-content">
-          <span class="carousel-label">Résultat Betclic ÉLITE</span>
-          <h2>L'ASVEL chute au Mans (109-93)</h2>
-          <p>Menée 18-0 dans le deuxième quart, l'ASVEL concède sa 2e défaite en championnat et recule à la 5e place.</p>
-          <a href="calendrier.html" class="btn btn-primary">Voir le calendrier →</a>
-        </div>
-      </article>
-    </div>
-    <div class="carousel-nav">
-      <button class="carousel-dot active" data-slide="1" aria-label="Slide 1"></button>
-      <button class="carousel-dot" data-slide="2" aria-label="Slide 2"></button>
-      <button class="carousel-dot" data-slide="3" aria-label="Slide 3"></button>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
   <main>
-    <div class="container">
-
-      <!-- DERNIÈRE STAT -->
-      <section class="stats-section">
-        <h2 class="section-title">Saison 2026-2027 en chiffres</h2>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-number">4-10</div>
-            <div class="stat-label">Bilan EuroLeague</div>
+    <div class="wrap">
+      <div class="grid-main">
+        <div>
+          <article class="lead" data-lead></article>
+          <div class="figures">
+            <div class="figure"><b data-fill="rangBetclic"></b><span>Betclic ÉLITE (<span data-fill="recordBetclic"></span>)</span></div>
+            <div class="figure"><b data-fill="recordEuroLeague"></b><span>EuroLeague (<span data-fill="rangEuroLeague"></span>)</span></div>
+            <div class="figure"><b data-fill="nbJoueurs"></b><span>Joueurs à l'effectif</span></div>
+            <div class="figure"><b data-fill="nbRestants"></b><span>Matchs restants</span></div>
           </div>
-          <div class="stat-card">
-            <div class="stat-number">4ᵉ</div>
-            <div class="stat-label">Betclic ÉLITE</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">5</div>
-            <div class="stat-label">Défaites consécutives</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">16</div>
-            <div class="stat-label">Joueurs à l'effectif</div>
-          </div>
+          <section class="section" aria-labelledby="t-news">
+            <div class="section-title"><h2 id="t-news">Dernières actualités</h2><a href="actualites.html">Toutes les actus</a></div>
+            <div class="stories" data-stories data-limit="8"></div>
+          </section>
+          <section class="section" aria-labelledby="t-res">
+            <div class="section-title"><h2 id="t-res">Derniers résultats</h2><a href="calendrier.html">Calendrier</a></div>
+            <div data-games data-mode="played" data-order="desc" data-limit="6" data-months="no"></div>
+          </section>
         </div>
-      </section>
-
-      <!-- PROCHAINS MATCHS -->
-      <section class="upcoming-section">
-        <h2 class="section-title">Prochains rendez-vous</h2>
-        <div class="matches-preview">
-          <div class="match-card">
-            <div class="match-header">
-              <span class="comp-label">EuroLeague</span>
-              <span class="match-date">17 décembre</span>
-            </div>
-            <div class="match-body">
-              <h3>ASVEL <span class="vs">vs</span> Dubai Basketball</h3>
-              <p>LDLC Arena • heure à confirmer</p>
-            </div>
+        <aside>
+          <div class="aside-block">
+            <div class="section-title"><h2>Prochains matchs</h2><a href="calendrier.html">Tout voir</a></div>
+            <div data-fixtures data-limit="5"></div>
           </div>
-          <div class="match-card">
-            <div class="match-header">
-              <span class="comp-label">EuroLeague</span>
-              <span class="match-date">22 décembre</span>
-            </div>
-            <div class="match-body">
-              <h3>ASVEL <span class="vs">vs</span> FC Barcelone</h3>
-              <p>LDLC Arena • 20h00</p>
-            </div>
+          <div class="aside-block">
+            <div class="section-title"><h2>Betclic ÉLITE</h2><a href="classement-betclic.html">Complet</a></div>
+            <div data-standing="betclic" data-limit="8" data-compact></div>
           </div>
-          <div class="match-card">
-            <div class="match-header">
-              <span class="comp-label">EuroLeague</span>
-              <span class="match-date">30 décembre</span>
-            </div>
-            <div class="match-body">
-              <h3>ASVEL <span class="vs">vs</span> Olympiacos</h3>
-              <p>LDLC Arena • 20h00</p>
-            </div>
+          <div class="aside-block">
+            <div class="section-title"><h2>EuroLeague</h2><a href="classement-euroleague.html">Complet</a></div>
+            <div data-standing="euroleague" data-limit="6" data-compact></div>
           </div>
-        </div>
-        <a href="calendrier.html" class="btn btn-secondary">Voir le calendrier complet →</a>
-      </section>
-
-      <!-- EFFECTIF SECTION -->
-      <section class="roster-section">
-        <h2 class="section-title">Effectif 2026-2027</h2>
-        <div class="roster-preview">
-          <div class="roster-card">
-            <div class="card-label">Coach</div>
-            <h3>Tony Parker</h3>
-            <p>Entraîneur depuis 2023</p>
+          <div class="aside-block">
+            <div class="section-title"><h2>Jeunes</h2><a href="espoirs.html">Espoirs</a></div>
+            <div data-fixtures data-source="matchsEspoirs" data-limit="2" data-empty="Pas de match Espoirs programmé."></div>
           </div>
-          <div class="roster-card">
-            <div class="card-label">Meneurs</div>
-            <h3>4</h3>
-            <p>Patty Mills, TyTy Washington, Tremont Waters, Marc-Owen Fodzo Dada</p>
-          </div>
-          <div class="roster-card">
-            <div class="card-label">Arrières</div>
-            <h3>2</h3>
-            <p>Edwin Jackson, Hugo Besson</p>
-          </div>
-          <div class="roster-card">
-            <div class="card-label">Ailiers</div>
-            <h3>5</h3>
-            <p>David Lighty, Juhann Begarin, Both Gach, Jae Crowder, Yves Pons</p>
-          </div>
-        </div>
-        <a href="effectif.html" class="btn btn-secondary">Voir l'effectif complet →</a>
-      </section>
-
-      <!-- ACTUALITÉS SECTION -->
-      <section class="news-section">
-        <h2 class="section-title">Dernières actualités</h2>
-        <div class="news-grid">
-          <article class="news-card">
-            <div class="news-date">24 novembre 2026</div>
-            <h3>ASVEL vs Milan : la remontée inachevée</h3>
-            <p>L'ASVEL a chuté 95-91 face à Olimpia Milano après avoir remonté 26 points de retard en dernier quart...</p>
-            <a href="articles/asvel-milan-remontee-inachevee.html" class="news-link">Lire l'article</a>
-          </article>
-          <article class="news-card">
-            <div class="news-date">23 novembre 2026</div>
-            <h3>Myles Cale quitte l'ASVEL</h3>
-            <p>L'ailier américain quitte le club par consentement mutuel après 6 matchs seulement cette saison...</p>
-            <a href="mercato.html" class="news-link">Lire l'article</a>
-          </article>
-          <article class="news-card">
-            <div class="news-date">15 novembre 2026</div>
-            <h3>L'ASVEL chute au Mans (109-93)</h3>
-            <p>Menée 18-0 dans le deuxième quart, l'ASVEL concède sa 2e défaite en championnat...</p>
-            <a href="articles/asvel-mans-chute-109-93.html" class="news-link">Lire l'article</a>
-          </article>
-        </div>
-        <a href="tous-les-articles.html" class="btn btn-secondary">Voir tous les articles (38) →</a>
-      </section>
-
+        </aside>
+      </div>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h4>À propos</h4>
-          <p>ASVEL Villeurbanne est un club de basketball français basé à Lyon, engagé en EuroLeague et Betclic ÉLITE. Entraîné par Tony Parker depuis 2023.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+          <p>Média indépendant consacré à la LDLC ASVEL : équipe pro, Espoirs Élite et U18. Non affilié au club.</p>
         </div>
-        <div class="footer-section">
-          <h4>Navigation</h4>
+        <div>
+          <h4>Équipe pro</h4>
           <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="actualites.html">Actualités</a></li>
-            <li><a href="calendrier.html">Calendrier</a></li>
+            <li><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a></li>
+            <li><a href="calendrier-euroleague.html">Calendrier EuroLeague</a></li>
+            <li><a href="classement-betclic.html">Classement Betclic ÉLITE</a></li>
+            <li><a href="classement-euroleague.html">Classement EuroLeague</a></li>
             <li><a href="effectif.html">Effectif</a></li>
+            <li><a href="mercato.html">Mercato</a></li>
           </ul>
         </div>
-        <div class="footer-section">
-          <h4>Infos</h4>
+        <div>
+          <h4>Le site</h4>
           <ul>
-            <li><a href="mercato.html">Mercato</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="espoirs.html">Espoirs Élite</a></li>
+            <li><a href="u18.html">U18</a></li>
             <li><a href="palmares.html">Palmarès</a></li>
             <li><a href="a-propos.html">À propos</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 ASVEL Fans • Média indépendant • Non affilié au club LDLC ASVEL</p>
-      </div>
+      <p class="footer-bottom">© 2026 ASVEL NEWS · Média indépendant, non affilié à la LDLC ASVEL. Données mises à jour le <span data-fill="miseAJour"></span>.</p>
     </div>
   </footer>
 
+  <script src="donnees.js" defer></script>
+  <script src="render.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

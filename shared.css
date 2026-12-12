@@ -3,8 +3,9 @@
 :root {
   --primary-dark: #0a0a0a;
   --primary-light: #f5f3f0;
-  --accent-gold: #d4a574;
-  --accent-gold-light: #e8c9a0;
+  --accent-gold: #B5121B;       /* rouge ASVEL NEWS (fonds clairs) */
+  --accent-gold-light: #D11F29;
+  --gold: #E8C468;              /* doré ASVEL NEWS (fonds sombres) */
   --accent-red: #c41e3a;
   --text-dark: #1a1a1a;
   --text-light: #ffffff;
@@ -75,7 +76,7 @@ img {
   align-items: center;
   padding: 0.55rem 0.9rem;
   background: var(--primary-dark);
-  color: var(--accent-gold);
+  color: var(--gold);
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -136,7 +137,7 @@ img {
   padding: 0.15rem 0.4rem;
   border-radius: 3px;
   background: rgba(10, 10, 10, 0.88);
-  color: var(--accent-gold);
+  color: var(--gold);
 }
 
 .ticker:hover .ticker-track,
@@ -410,7 +411,7 @@ h4 {
 
 .btn-primary {
   background: var(--accent-gold);
-  color: var(--primary-dark);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
@@ -501,7 +502,7 @@ h4 {
   padding: 0.3rem 0.7rem;
   border-radius: 4px;
   background: var(--primary-dark);
-  color: var(--accent-gold);
+  color: var(--gold);
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -563,7 +564,7 @@ h4 {
   text-align: center;
   font-size: 2.1rem;
   font-weight: 700;
-  color: var(--accent-gold);
+  color: var(--gold);
   white-space: nowrap;
 }
 
@@ -724,7 +725,7 @@ footer .container {
 }
 
 footer h4 {
-  color: var(--accent-gold);
+  color: var(--gold);
   margin-bottom: 1rem;
 }
 
@@ -735,11 +736,11 @@ footer p {
 }
 
 footer a {
-  color: var(--accent-gold);
+  color: var(--gold);
 }
 
 footer a:hover {
-  color: var(--accent-gold-light);
+  color: var(--gold);
 }
 
 .footer-bottom {

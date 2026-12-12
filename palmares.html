@@ -1,204 +1,98 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-base="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Palmarès ASVEL — Histoire et Titres du Club</title>
-  <meta name="description" content="Palmarès complet de LDLC ASVEL : titres, victoires historiques et grandes performances du club Villeurbanne.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23d4a574' width='100' height='100'/><text x='50' y='70' font-size='80' font-weight='bold' text-anchor='middle' fill='%230a0a0a'>◆</text></svg>">
+  <title>Palmarès LDLC ASVEL — 21 titres de champion de France | ASVEL NEWS</title>
+  <meta name="description" content="Le palmarès complet de l&#x27;ASVEL : 21 titres de champion de France, 10 Coupes de France.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a0a' width='100' height='100'/><text x='50' y='64' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='52' text-anchor='middle' fill='white'>AN</text><rect x='20' y='74' width='60' height='9' fill='%23B5121B'/></svg>">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .palmares-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .palmares-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      transition: var(--transition);
-    }
-
-    .palmares-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-4px);
-    }
-
-    .palmares-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    .palmares-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .palmares-items {
-      list-style: none;
-      padding: 0;
-    }
-
-    .palmares-items li {
-      padding: 0.8rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-    }
-
-    .palmares-items li:last-child {
-      border-bottom: none;
-    }
-
-    .year {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--primary);
-      padding: 0.2rem 0.6rem;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.75rem;
-      margin-right: 0.5rem;
-    }
-  </style>
+  <link rel="stylesheet" href="asvel-news.css">
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-container">
-      <a href="index.html" class="logo">ASVEL</a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link">Accueil</a>
-        <a href="actualites.html" class="nav-link">Actualités</a>
-        <a href="calendrier.html" class="nav-link">Calendrier</a>
-        <a href="effectif.html" class="nav-link">Effectif</a>
-        <a href="mercato.html" class="nav-link">Mercato</a>
-        <a href="palmares.html" class="nav-link active">Palmarès</a>
+  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· toute l'équipe ASVEL NEWS vous souhaite un joyeux Noël</span></div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav"><span></span></button>
+      <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-pro">Équipe pro</button><div class="submenu" id="m-pro"><a href="calendrier.html">Calendrier (vue d'ensemble)</a><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a><a href="calendrier-euroleague.html">Calendrier EuroLeague</a><a href="calendrier-coupes.html">Coupes</a><a href="classement-betclic.html">Classement Betclic ÉLITE</a><a href="classement-euroleague.html">Classement EuroLeague</a><a href="effectif.html">Effectif</a><a href="mercato.html">Mercato</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-jeunes">Jeunes</button><div class="submenu" id="m-jeunes"><a href="espoirs.html">Espoirs Élite</a><a href="u18.html">U18</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-club" class="on">Club</button><div class="submenu" id="m-club"><a href="palmares.html" class="on" aria-current="page">Palmarès</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></div></div>
       </nav>
-      <button class="menu-btn" aria-label="Menu">☰</button>
     </div>
+    <div class="scorebar"><div class="wrap scorebar-inner" data-scorebar></div></div>
   </header>
 
-  <!-- PAGE TITLE -->
-  <section style="background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%); color: var(--text-light); padding: 3rem 1.5rem;">
-    <div class="container">
-      <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Palmarès ASVEL</h1>
-      <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8);">Histoire et titres du club depuis sa fondation</p>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
   <main>
-    <div class="container">
-
-      <div class="palmares-grid">
-
-        <!-- LIGUE 1 / LNB PRO A -->
-        <div class="palmares-card">
-          <div class="palmares-icon">🏆</div>
-          <h2 class="palmares-title">Betclic ÉLITE (LNB Pro A)</h2>
-          <ul class="palmares-items">
-            <li><span class="year">1963</span> Champion de France</li>
-            <li><span class="year">1964</span> Champion de France</li>
-            <li><span class="year">1965</span> Champion de France</li>
-            <li><span class="year">1971</span> Champion de France</li>
-            <li><span class="year">1983</span> Champion de France</li>
-            <li><span class="year">1987</span> Champion de France</li>
-            <li><span class="year">1989</span> Champion de France</li>
-            <li><span class="year">1990</span> Champion de France</li>
-            <li><span class="year">1996</span> Champion de France</li>
-            <li><span class="year">1997</span> Champion de France</li>
-          </ul>
-        </div>
-
-        <!-- COUPES -->
-        <div class="palmares-card">
-          <div class="palmares-icon">🏅</div>
-          <h2 class="palmares-title">Coupe de France</h2>
-          <ul class="palmares-items">
-            <li><span class="year">1973</span> Vainqueur</li>
-            <li><span class="year">2001</span> Vainqueur</li>
-            <li><span class="year">2006</span> Vainqueur</li>
-            <li><span class="year">2007</span> Vainqueur</li>
-            <li><span class="year">2008</span> Vainqueur</li>
-            <li><span class="year">2010</span> Vainqueur</li>
-            <li><span class="year">2013</span> Vainqueur</li>
-            <li><span class="year">2014</span> Vainqueur</li>
-            <li><span class="year">2019</span> Vainqueur</li>
-            <li><span class="year">2021</span> Vainqueur</li>
-          </ul>
-        </div>
-
-        <!-- COMPÉTITIONS EUROPÉENNES -->
-        <div class="palmares-card">
-          <div class="palmares-icon">🌍</div>
-          <h2 class="palmares-title">Compétitions Européennes</h2>
-          <ul class="palmares-items">
-            <li><span class="year">2020</span> Leaders Cup</li>
-            <li><span class="year">2021</span> Leaders Cup</li>
-            <li><span class="year">2022</span> Supercoupe de France</li>
-            <li><span class="year">2023</span> Leaders Cup</li>
-            <li>Participation régulière en EuroLeague</li>
-            <li>Participation en Eurocup</li>
-          </ul>
-        </div>
-
-        <!-- RECORDS & STATISTIQUES -->
-        <div class="palmares-card">
-          <div class="palmares-icon">📊</div>
-          <h2 class="palmares-title">Records & Faits Marquants</h2>
-          <ul class="palmares-items">
-            <li>✓ Plus ancien club français</li>
-            <li>✓ 11× Champion de France</li>
-            <li>✓ 11× Vainqueur de la Coupe de France</li>
-            <li>✓ Plus de 60 ans de participation européenne</li>
-            <li>✓ Demi-finaliste EuroLeague (1992)</li>
-          </ul>
-        </div>
-
+    <div class="wrap">
+      <div class="page-head">
+        <span class="kicker">Depuis 1948</span>
+        <h1>Palmarès</h1>
+        <p>Club le plus titré de l'histoire du championnat de France.</p>
       </div>
-
+      <div class="figures">
+        <div class="figure"><b>21</b><span>Titres de champion de France</span></div>
+        <div class="figure"><b>10</b><span>Coupes de France</span></div>
+        <div class="figure"><b>2</b><span>Leaders Cup / Semaine des As</span></div>
+        <div class="figure"><b>2</b><span>Match des Champions</span></div>
+      </div>
+      <table class="data">
+        <thead><tr><th scope="col">Compétition</th><th scope="col">Saisons (année de fin de saison)</th></tr></thead>
+        <tbody>
+          <tr><td class="team">Champion de France (21)</td><td>1949 · 1950 · 1952 · 1955 · 1956 · 1957 · 1964 · 1966 · 1968 · 1969 · 1971 · 1972 · 1975 · 1977 · 1981 · 2002 · 2009 · 2016 · 2019 · 2021 · 2022</td></tr>
+          <tr><td class="team">Coupe de France (10)</td><td>1953 · 1957 · 1965 · 1967 · 1996 · 1997 · 2001 · 2008 · 2019 · 2021</td></tr>
+          <tr><td class="team">Leaders Cup / Semaine des As (2)</td><td>2010 · 2023</td></tr>
+          <tr><td class="team">Match des Champions (2)</td><td>2009 · 2016</td></tr>
+        </tbody>
+      </table>
+      <section class="section" style="margin-top:34px" aria-labelledby="t-eu">
+        <div class="section-title"><h2 id="t-eu">En Europe</h2></div>
+        <ul class="list-plain">
+          <li><b>1976</b><span>Demi-finale de Coupe des clubs champions</span></li>
+          <li><b>1978</b><span>3<sup>e</sup> place</span></li>
+          <li><b>1997</b><span>Final Four de l'Euroligue (4<sup>e</sup>)</span></li>
+        </ul>
+      </section>
+      <p class="note">Source : palmarès officiel du club, relevé sur Wikipédia.</p>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h4>À propos</h4>
-          <p>ASVEL Villeurbanne est un club de basketball français basé à Lyon, engagé en EuroLeague et Betclic ÉLITE.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+          <p>Média indépendant consacré à la LDLC ASVEL : équipe pro, Espoirs Élite et U18. Non affilié au club.</p>
         </div>
-        <div class="footer-section">
-          <h4>Navigation</h4>
+        <div>
+          <h4>Équipe pro</h4>
           <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="actualites.html">Actualités</a></li>
-            <li><a href="calendrier.html">Calendrier</a></li>
+            <li><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a></li>
+            <li><a href="calendrier-euroleague.html">Calendrier EuroLeague</a></li>
+            <li><a href="classement-betclic.html">Classement Betclic ÉLITE</a></li>
+            <li><a href="classement-euroleague.html">Classement EuroLeague</a></li>
             <li><a href="effectif.html">Effectif</a></li>
+            <li><a href="mercato.html">Mercato</a></li>
           </ul>
         </div>
-        <div class="footer-section">
-          <h4>Infos</h4>
+        <div>
+          <h4>Le site</h4>
           <ul>
-            <li><a href="mercato.html">Mercato</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="espoirs.html">Espoirs Élite</a></li>
+            <li><a href="u18.html">U18</a></li>
             <li><a href="palmares.html">Palmarès</a></li>
             <li><a href="a-propos.html">À propos</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 ASVEL Fans • Média indépendant • Non affilié au club LDLC ASVEL</p>
-      </div>
+      <p class="footer-bottom">© 2026 ASVEL NEWS · Média indépendant, non affilié à la LDLC ASVEL. Données mises à jour le <span data-fill="miseAJour"></span>.</p>
     </div>
   </footer>
 
+  <script src="donnees.js" defer></script>
+  <script src="render.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

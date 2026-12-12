@@ -1,220 +1,81 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-base="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>À Propos — ASVEL Villeurbanne</title>
-  <meta name="description" content="En savoir plus sur ASVEL Villeurbanne et ce site fan indépendant dédié au club.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23d4a574' width='100' height='100'/><text x='50' y='70' font-size='80' font-weight='bold' text-anchor='middle' fill='%230a0a0a'>◆</text></svg>">
+  <title>À propos — ASVEL NEWS</title>
+  <meta name="description" content="ASVEL NEWS, média indépendant consacré à la LDLC ASVEL.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a0a' width='100' height='100'/><text x='50' y='64' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='52' text-anchor='middle' fill='white'>AN</text><rect x='20' y='74' width='60' height='9' fill='%23B5121B'/></svg>">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 3rem;
-      align-items: start;
-    }
-
-    .about-content h2 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      color: var(--text-dark);
-    }
-
-    .about-content p {
-      line-height: 1.8;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      font-size: 1rem;
-    }
-
-    .about-facts {
-      background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
-      color: var(--text-light);
-      padding: 2rem;
-      border-radius: 12px;
-    }
-
-    .fact-item {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      align-items: flex-start;
-    }
-
-    .fact-icon {
-      font-size: 1.8rem;
-      flex-shrink: 0;
-    }
-
-    .fact-text h3 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .fact-text p {
-      margin: 0.3rem 0 0;
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.8);
-    }
-
-    @media (max-width: 768px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="asvel-news.css">
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-container">
-      <a href="index.html" class="logo">ASVEL</a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link">Accueil</a>
-        <a href="actualites.html" class="nav-link">Actualités</a>
-        <a href="calendrier.html" class="nav-link">Calendrier</a>
-        <a href="effectif.html" class="nav-link">Effectif</a>
-        <a href="mercato.html" class="nav-link">Mercato</a>
-        <a href="palmares.html" class="nav-link">Palmarès</a>
+  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· toute l'équipe ASVEL NEWS vous souhaite un joyeux Noël</span></div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav"><span></span></button>
+      <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-pro">Équipe pro</button><div class="submenu" id="m-pro"><a href="calendrier.html">Calendrier (vue d'ensemble)</a><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a><a href="calendrier-euroleague.html">Calendrier EuroLeague</a><a href="calendrier-coupes.html">Coupes</a><a href="classement-betclic.html">Classement Betclic ÉLITE</a><a href="classement-euroleague.html">Classement EuroLeague</a><a href="effectif.html">Effectif</a><a href="mercato.html">Mercato</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-jeunes">Jeunes</button><div class="submenu" id="m-jeunes"><a href="espoirs.html">Espoirs Élite</a><a href="u18.html">U18</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-club" class="on">Club</button><div class="submenu" id="m-club"><a href="palmares.html">Palmarès</a><a href="a-propos.html" class="on" aria-current="page">À propos</a><a href="contact.html">Contact</a></div></div>
       </nav>
-      <button class="menu-btn" aria-label="Menu">☰</button>
     </div>
+    <div class="scorebar"><div class="wrap scorebar-inner" data-scorebar></div></div>
   </header>
 
-  <!-- PAGE TITLE -->
-  <section style="background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%); color: var(--text-light); padding: 3rem 1.5rem;">
-    <div class="container">
-      <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">À Propos</h1>
-      <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8);">ASVEL Villeurbanne et ce site fan</p>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
   <main>
-    <div class="container">
-
-      <div class="about-grid">
-
-        <div class="about-content">
-          <h2>ASVEL Villeurbanne</h2>
-          <p>LDLC ASVEL est un club de basketball professionnel français fondé en 1931, basé à Villeurbanne (Lyon). Le club est l'un des plus prestigieux du basketball français avec de nombreux titres nationaux et une participation régulière aux compétitions européennes majeures.</p>
-          <p>Depuis la saison 2023-2024, l'équipe est entraînée par Tony Parker, légende du basketball français et international. L'ASVEL évolue en EuroLeague (plus haute compétition européenne) et en Betclic ÉLITE (championnat professionnel français).</p>
-          <p>Le club joue ses matchs à domicile à la LDLC Arena, qui peut accueillir plus de 5 500 spectateurs. Les couleurs historiques du club sont le rouge et blanc.</p>
-        </div>
-
-        <div class="about-facts">
-          <div class="fact-item">
-            <div class="fact-icon">🏆</div>
-            <div class="fact-text">
-              <h3>11 titres nationaux</h3>
-              <p>Champion de France 11 fois depuis 1963</p>
-            </div>
-          </div>
-          <div class="fact-item">
-            <div class="fact-icon">🏅</div>
-            <div class="fact-text">
-              <h3>11 Coupes de France</h3>
-              <p>Vainqueur de la Coupe de France 11 fois</p>
-            </div>
-          </div>
-          <div class="fact-item">
-            <div class="fact-icon">🌍</div>
-            <div class="fact-text">
-              <h3>EuroLeague</h3>
-              <p>Participation régulière en compétition européenne majeure</p>
-            </div>
-          </div>
-          <div class="fact-item">
-            <div class="fact-icon">👨‍🏫</div>
-            <div class="fact-text">
-              <h3>Tony Parker</h3>
-              <p>Entraîneur depuis 2023, légende du basketball</p>
-            </div>
-          </div>
-          <div class="fact-item">
-            <div class="fact-icon">📍</div>
-            <div class="fact-text">
-              <h3>Villeurbanne</h3>
-              <p>Basé à Lyon, France. Stadium : LDLC Arena</p>
-            </div>
-          </div>
-          <div class="fact-item">
-            <div class="fact-icon">📅</div>
-            <div class="fact-text">
-              <h3>Depuis 1931</h3>
-              <p>Plus de 90 ans d'histoire et de traditions</p>
-            </div>
-          </div>
-        </div>
-
+    <div class="wrap">
+      <div class="page-head">
+        <span class="kicker">ASVEL NEWS</span>
+        <h1>À propos</h1>
       </div>
-
-      <!-- SITE -->
-      <section style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 3rem; margin-bottom: 2rem;">
-        <h2 class="section-title">Ce site</h2>
-        <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem;">
-          <strong>Actu ASVEL</strong> est un site fan indépendant dédié à la couverture complète de LDLC ASVEL Villeurbanne.
-          Nous ne sommes pas affiliés au club officiel, mais nous proposons un suivi détaillé de l'actualité, des résultats,
-          du calendrier, de l'effectif et du mercato.
-        </p>
-        <p style="color: var(--text-muted); line-height: 1.8;">
-          Notre objectif est de fournir un point central d'information pour les supporters de l'ASVEL, avec
-          un design moderne et une navigation fluide. Les articles sont mis à jour régulièrement avec les
-          dernières informations du club.
-        </p>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact" style="background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%); color: var(--text-light); border-radius: 12px; padding: 3rem; text-align: center;">
-        <h2 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 1rem;">Nous contacter</h2>
-        <p style="font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem;">
-          Avez-vous des questions, des suggestions ou des informations à partager ?
-        </p>
-        <a href="mailto:contact@asvel-fans.fr" class="btn btn-primary">Envoyer un email</a>
-      </section>
-
+      <div class="prose">
+        <p><strong>ASVEL NEWS</strong> est un média indépendant tenu par un supporter. Il suit toute l'actualité de la LDLC ASVEL : l'équipe pro en Betclic ÉLITE et en EuroLeague, les Espoirs Élite et les U18.</p>
+        <p>Le site n'est pas affilié au club. Les informations viennent des communications officielles du club, de la LNB, de l'EuroLeague et de la presse sportive, et sont vérifiées avant publication.</p>
+        <h2>Le club</h2>
+        <p>Fondée en 1948 à Villeurbanne, l'ASVEL est le club le plus titré du championnat de France avec 21 titres. L'équipe joue à l'Astroballe et à la LDLC Arena, à Décines. Elle est présidée par Tony Parker, qui est aussi l'entraîneur de l'équipe pro cette saison.</p>
+        <h2>Nous suivre</h2>
+        <p>Instagram, X et TikTok : <strong>@asvel_news</strong>. Pour nous écrire, passez par la page <a href="contact.html">Contact</a>.</p>
+      </div>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h4>À propos</h4>
-          <p>ASVEL Villeurbanne est un club de basketball français basé à Lyon, engagé en EuroLeague et Betclic ÉLITE.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+          <p>Média indépendant consacré à la LDLC ASVEL : équipe pro, Espoirs Élite et U18. Non affilié au club.</p>
         </div>
-        <div class="footer-section">
-          <h4>Navigation</h4>
+        <div>
+          <h4>Équipe pro</h4>
           <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="actualites.html">Actualités</a></li>
-            <li><a href="calendrier.html">Calendrier</a></li>
+            <li><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a></li>
+            <li><a href="calendrier-euroleague.html">Calendrier EuroLeague</a></li>
+            <li><a href="classement-betclic.html">Classement Betclic ÉLITE</a></li>
+            <li><a href="classement-euroleague.html">Classement EuroLeague</a></li>
             <li><a href="effectif.html">Effectif</a></li>
+            <li><a href="mercato.html">Mercato</a></li>
           </ul>
         </div>
-        <div class="footer-section">
-          <h4>Infos</h4>
+        <div>
+          <h4>Le site</h4>
           <ul>
-            <li><a href="mercato.html">Mercato</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="espoirs.html">Espoirs Élite</a></li>
+            <li><a href="u18.html">U18</a></li>
             <li><a href="palmares.html">Palmarès</a></li>
             <li><a href="a-propos.html">À propos</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 ASVEL Fans • Média indépendant • Non affilié au club LDLC ASVEL</p>
-      </div>
+      <p class="footer-bottom">© 2026 ASVEL NEWS · Média indépendant, non affilié à la LDLC ASVEL. Données mises à jour le <span data-fill="miseAJour"></span>.</p>
     </div>
   </footer>
 
+  <script src="donnees.js" defer></script>
+  <script src="render.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

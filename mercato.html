@@ -1,232 +1,78 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-base="">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mercato ASVEL 2026-2027 — Transferts & Rumeurs</title>
-  <meta name="description" content="Suivi complet du mercato de l'ASVEL 2026-2027 : transferts, arrivées, départs et rumeurs du club Villeurbanne.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23d4a574' width='100' height='100'/><text x='50' y='70' font-size='80' font-weight='bold' text-anchor='middle' fill='%230a0a0a'>◆</text></svg>">
+  <title>Mercato ASVEL 2026-2027 — Arrivées et départs | ASVEL NEWS</title>
+  <meta name="description" content="Le mercato de la LDLC ASVEL 2026-2027 : arrivées, départs et prolongations.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a0a' width='100' height='100'/><text x='50' y='64' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='52' text-anchor='middle' fill='white'>AN</text><rect x='20' y='74' width='60' height='9' fill='%23B5121B'/></svg>">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .mercato-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-    }
-
-    .mercato-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-      color: var(--text-dark);
-      padding-bottom: 0.8rem;
-      border-bottom: 2px solid var(--accent);
-    }
-
-    .transfer-item {
-      display: grid;
-      grid-template-columns: 150px 1fr auto;
-      gap: 1.5rem;
-      align-items: center;
-      padding: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .transfer-item:last-child {
-      border-bottom: none;
-    }
-
-    .transfer-player {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .transfer-info {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .transfer-date {
-      text-align: right;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .arrival { border-left: 4px solid #4ade80; }
-    .departure { border-left: 4px solid var(--accent-red); }
-
-    @media (max-width: 768px) {
-      .transfer-item {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
-      .transfer-date {
-        text-align: left;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="asvel-news.css">
 </head>
 <body>
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-container">
-      <a href="index.html" class="logo">ASVEL</a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link">Accueil</a>
-        <a href="actualites.html" class="nav-link">Actualités</a>
-        <a href="calendrier.html" class="nav-link">Calendrier</a>
-        <a href="effectif.html" class="nav-link">Effectif</a>
-        <a href="mercato.html" class="nav-link active">Mercato</a>
-        <a href="palmares.html" class="nav-link">Palmarès</a>
+  <div class="holiday-band" role="note"><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M0,-28V28M-24,-14L24,14M-24,14L24,-14"/><path d="M-8,-20L0,-12L8,-20M-8,20L0,12L8,20"/></svg>Joyeuses fêtes<span>· toute l'équipe ASVEL NEWS vous souhaite un joyeux Noël</span></div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav"><span></span></button>
+      <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-pro" class="on">Équipe pro</button><div class="submenu" id="m-pro"><a href="calendrier.html">Calendrier (vue d'ensemble)</a><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a><a href="calendrier-euroleague.html">Calendrier EuroLeague</a><a href="calendrier-coupes.html">Coupes</a><a href="classement-betclic.html">Classement Betclic ÉLITE</a><a href="classement-euroleague.html">Classement EuroLeague</a><a href="effectif.html">Effectif</a><a href="mercato.html" class="on" aria-current="page">Mercato</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-jeunes">Jeunes</button><div class="submenu" id="m-jeunes"><a href="espoirs.html">Espoirs Élite</a><a href="u18.html">U18</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-club">Club</button><div class="submenu" id="m-club"><a href="palmares.html">Palmarès</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></div></div>
       </nav>
-      <button class="menu-btn" aria-label="Menu">☰</button>
     </div>
+    <div class="scorebar"><div class="wrap scorebar-inner" data-scorebar></div></div>
   </header>
 
-  <!-- PAGE TITLE -->
-  <section style="background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%); color: var(--text-light); padding: 3rem 1.5rem;">
-    <div class="container">
-      <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Mercato 2026-2027</h1>
-      <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8);">Transferts, arrivées et départs de l'ASVEL</p>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
   <main>
-    <div class="container">
-
-      <!-- ARRIVÉES -->
-      <section class="mercato-section">
-        <h2 class="mercato-title">🟢 Arrivées 2026-2027</h2>
-        <div>
-          <div class="transfer-item arrival">
-            <div class="transfer-player">TyTy Washington</div>
-            <div>
-              <div class="transfer-info">Meneur, 1,91 m • Depuis NBA (Phoenix Suns)</div>
-              <div style="font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem;">Contrat 2 ans</div>
-            </div>
-            <div class="transfer-date">Août 2026</div>
-          </div>
-          <div class="transfer-item arrival">
-            <div class="transfer-player">Tremont Waters</div>
-            <div>
-              <div class="transfer-info">Meneur, 1,78 m • Depuis Shanghai Sharks</div>
-              <div style="font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem;">Contrat 1 an</div>
-            </div>
-            <div class="transfer-date">Août 2026</div>
-          </div>
-          <div class="transfer-item arrival">
-            <div class="transfer-player">Jae Crowder</div>
-            <div>
-              <div class="transfer-info">Ailier / Ailier fort, 1,98 m • Depuis Sacramento Kings</div>
-              <div style="font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem;">Contrat 1 an</div>
-            </div>
-            <div class="transfer-date">Août 2026</div>
-          </div>
-          <div class="transfer-item arrival">
-            <div class="transfer-player">Joel Bolomboy</div>
-            <div>
-              <div class="transfer-info">Ailier fort, 2,06 m • Depuis Crvena Zvezda Belgrade</div>
-              <div style="font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem;">Contrat 1 an</div>
-            </div>
-            <div class="transfer-date">Août 2026</div>
-          </div>
-          <div class="transfer-item arrival">
-            <div class="transfer-player">Both Gach</div>
-            <div>
-              <div class="transfer-info">Ailier, 2,01 m • Depuis JL Bourg</div>
-              <div style="font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem;">Contrat 1 an</div>
-            </div>
-            <div class="transfer-date">Août 2026</div>
-          </div>
-          <div class="transfer-item arrival">
-            <div class="transfer-player">Juhann Begarin</div>
-            <div>
-              <div class="transfer-info">Ailier, 1,96 m • Depuis AS Monaco (pigiste médical)</div>
-              <div style="font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem;">À confirmer jusqu'à fin saison</div>
-            </div>
-            <div class="transfer-date">Octobre 2026</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- DÉPARTS -->
-      <section class="mercato-section">
-        <h2 class="mercato-title">🔴 Départs 2026-2027</h2>
-        <div>
-          <div class="transfer-item departure">
-            <div class="transfer-player">Myles Cale</div>
-            <div>
-              <div class="transfer-info">Arrière / Ailier, 1,88 m • Départ d'un commun accord</div>
-              <div style="font-size: 0.8rem; color: var(--accent-red); margin-top: 0.3rem;">6 matchs disputés cette saison</div>
-            </div>
-            <div class="transfer-date">23 novembre 2026</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- INFOS -->
-      <section class="mercato-section" style="background: rgba(212, 165, 116, 0.05);">
-        <h2 class="mercato-title">ℹ️ État du marché</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-          <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">6</div>
-            <div style="font-size: 0.9rem; color: var(--text-muted);">Arrivées principales</div>
-          </div>
-          <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; font-weight: 800; color: var(--accent-red); margin-bottom: 0.5rem;">1</div>
-            <div style="font-size: 0.9rem; color: var(--text-muted);">Départ majeur</div>
-          </div>
-          <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">16</div>
-            <div style="font-size: 0.9rem; color: var(--text-muted);">Joueurs actuels</div>
-          </div>
-          <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">10</div>
-            <div style="font-size: 0.9rem; color: var(--text-muted);">Nationalités différentes</div>
-          </div>
-        </div>
-      </section>
-
+    <div class="wrap">
+      <div class="page-head">
+        <span class="kicker">Saison 2026-2027</span>
+        <h1>Mercato</h1>
+        <p>Arrivées, départs et prolongations de l'équipe pro.</p>
+      </div>
+      <section class="section" aria-labelledby="t-a"><div class="section-title"><h2 id="t-a">Arrivées</h2></div><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Date</th><th scope="col">Joueur</th><th scope="col">Poste</th><th scope="col" class="hide-sm">Provenance</th><th scope="col" class="hide-sm">Précision</th></tr></thead><tbody><tr><td>7 juil.</td><td class="team"><a href="articles/joel-bolomboy-asvel.html">Joel Bolomboy</a></td><td>Pivot</td><td class="hide-sm">Étoile Rouge Belgrade</td><td class="hide-sm">Contrat de deux saisons</td></tr><tr><td>18 août</td><td class="team"><a href="articles/fodzo-dada-officiel-asvel.html">Marc-Owen Fodzo Dada</a></td><td>Meneur</td><td class="hide-sm">—</td><td class="hide-sm"></td></tr><tr><td>19 août</td><td class="team"><a href="articles/jae-crowder-asvel.html">Jae Crowder</a></td><td>Ailier</td><td class="hide-sm">Sacramento Kings (NBA)</td><td class="hide-sm"></td></tr><tr><td>19 août</td><td class="team"><a href="articles/myles-cale-asvel.html">Myles Cale</a></td><td>Arrière / Ailier</td><td class="hide-sm">FC Barcelone</td><td class="hide-sm">Parti le 23 novembre</td></tr><tr><td>22 août</td><td class="team"><a href="articles/hugo-besson-officiel-asvel.html">Hugo Besson</a></td><td>Arrière</td><td class="hide-sm">—</td><td class="hide-sm">N° 25</td></tr><tr><td>22 août</td><td class="team"><a href="articles/mathis-dossou-yovo-officiel-asvel.html">Mathis Dossou-Yovo</a></td><td>Pivot</td><td class="hide-sm">—</td><td class="hide-sm">N° 12</td></tr><tr><td>22 août</td><td class="team"><a href="articles/tremont-waters-officiel-asvel.html">Tremont Waters</a></td><td>Meneur</td><td class="hide-sm">Shanghai Sharks</td><td class="hide-sm">N° 51</td></tr><tr><td>22 août</td><td class="team"><a href="articles/tyty-washington-officiel-asvel.html">TyTy Washington Jr.</a></td><td>Meneur</td><td class="hide-sm">Phoenix Suns (NBA)</td><td class="hide-sm"></td></tr><tr><td>Août</td><td class="team"><a href="articles/nate-sestina-asvel.html">Nate Sestina</a></td><td>Ailier fort</td><td class="hide-sm">—</td><td class="hide-sm">Contrat d&#x27;une saison</td></tr><tr><td>Août</td><td class="team">Both Gach</td><td>Ailier</td><td class="hide-sm">Bourg-en-Bresse</td><td class="hide-sm"></td></tr><tr><td>7 oct.</td><td class="team"><a href="articles/juhann-begarin-asvel-pigiste-medical.html">Juhann Begarin</a></td><td>Arrière</td><td class="hide-sm">AS Monaco</td><td class="hide-sm">Pigiste médical</td></tr></tbody></table></div></section>
+      <section class="section" aria-labelledby="t-d"><div class="section-title"><h2 id="t-d">Départs</h2></div><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Date</th><th scope="col">Joueur</th><th scope="col">Poste</th><th scope="col" class="hide-sm">Destination</th><th scope="col" class="hide-sm">Précision</th></tr></thead><tbody><tr><td>13 août</td><td class="team"><a href="articles/mbaye-ndiaye-quitte-asvel.html">Mbaye Ndiaye</a></td><td>Ailier fort</td><td class="hide-sm">Olympiacos</td><td class="hide-sm">Après trois saisons</td></tr><tr><td>Été</td><td class="team">Melvin Ajinça</td><td>Ailier</td><td class="hide-sm">Le Mans</td><td class="hide-sm"></td></tr><tr><td>23 nov.</td><td class="team"><a href="articles/myles-cale-quitte-asvel.html">Myles Cale</a></td><td>Arrière / Ailier</td><td class="hide-sm">—</td><td class="hide-sm">D&#x27;un commun accord, après 6 matchs</td></tr></tbody></table></div></section>
+      <section class="section" aria-labelledby="t-p"><div class="section-title"><h2 id="t-p">Prolongations</h2></div><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Date</th><th scope="col">Joueur</th><th scope="col">Poste</th><th scope="col" class="hide-sm">—</th><th scope="col" class="hide-sm">Précision</th></tr></thead><tbody><tr><td>21 août</td><td class="team"><a href="articles/jackson-lighty-prolongation-asvel.html">Edwin Jackson et David Lighty</a></td><td>Arrière / Ailier</td><td class="hide-sm">—</td><td class="hide-sm">Prolongations</td></tr></tbody></table></div></section>
+      <p class="note">Sur le banc : Tony Parker, après le départ de Pierric Poupet (remercié en juin 2026).</p>
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h4>À propos</h4>
-          <p>ASVEL Villeurbanne est un club de basketball français basé à Lyon, engagé en EuroLeague et Betclic ÉLITE.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
+          <p>Média indépendant consacré à la LDLC ASVEL : équipe pro, Espoirs Élite et U18. Non affilié au club.</p>
         </div>
-        <div class="footer-section">
-          <h4>Navigation</h4>
+        <div>
+          <h4>Équipe pro</h4>
           <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="actualites.html">Actualités</a></li>
-            <li><a href="calendrier.html">Calendrier</a></li>
+            <li><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a></li>
+            <li><a href="calendrier-euroleague.html">Calendrier EuroLeague</a></li>
+            <li><a href="classement-betclic.html">Classement Betclic ÉLITE</a></li>
+            <li><a href="classement-euroleague.html">Classement EuroLeague</a></li>
             <li><a href="effectif.html">Effectif</a></li>
+            <li><a href="mercato.html">Mercato</a></li>
           </ul>
         </div>
-        <div class="footer-section">
-          <h4>Infos</h4>
+        <div>
+          <h4>Le site</h4>
           <ul>
-            <li><a href="mercato.html">Mercato</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="espoirs.html">Espoirs Élite</a></li>
+            <li><a href="u18.html">U18</a></li>
             <li><a href="palmares.html">Palmarès</a></li>
             <li><a href="a-propos.html">À propos</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 ASVEL Fans • Média indépendant • Non affilié au club LDLC ASVEL</p>
-      </div>
+      <p class="footer-bottom">© 2026 ASVEL NEWS · Média indépendant, non affilié à la LDLC ASVEL. Données mises à jour le <span data-fill="miseAJour"></span>.</p>
     </div>
   </footer>
 
+  <script src="donnees.js" defer></script>
+  <script src="render.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
