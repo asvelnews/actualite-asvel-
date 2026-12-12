@@ -255,7 +255,7 @@ window.ASVEL = {
     { date: "2026-11-21", competition: "Espoirs Élite", domicile: true, adversaire: "Bourg-en-Bresse", salle: "Astroballe", asvel: 96, adverse: 99, journee: 9 },
     { date: "2026-11-28", competition: "Espoirs Élite", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Chalon", asvel: 65, adverse: 85, journee: 10 },
     { date: "2026-12-05", competition: "Espoirs Élite", domicile: false, adversaire: "Strasbourg", salle: "Strasbourg", asvel: 107, adverse: 68, journee: 11 },
-    { date: "2026-12-12", competition: "Espoirs Élite", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", heure: "17h00", asvel: null, adverse: null, journee: 12 },
+    { date: "2026-12-12", competition: "Espoirs Élite", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", heure: "17h00", asvel: 96, adverse: 100, journee: 12, note: "a.p." },
   ],
 
   /* ---------- EFFECTIF ESPOIRS ----------
@@ -264,7 +264,7 @@ window.ASVEL = {
      null = pas encore de statistique cette saison                          */
   effectifEspoirs: [
     { nom: "Lorenz Sanz", poste: "Meneur", taille: 187, points: 12.5, rebonds: 3.9, passes: 5.6, mj: 11 },
-    { nom: "Noha Sylves", poste: "Pivot", taille: 203, points: 11.9, rebonds: 9.3, passes: 1.7, mj: 10 },
+    { nom: "Noha Sylves", poste: "Pivot", taille: 205, points: 11.9, rebonds: 9.3, passes: 1.7, mj: 10 },
     { nom: "Yohan Bassoumba", poste: "Pivot", taille: 200, points: 11.4, rebonds: 5.4, passes: 1.6, mj: 9 },
     { nom: "Benjamin Ruol", poste: "Arrière / Meneur", taille: 189, points: 10.6, rebonds: 4.9, passes: 2.3, mj: 8 },
     { nom: "Stanley Risal", poste: "Pivot", taille: 200, points: 8.6, rebonds: 2.0, passes: 0.7, mj: 9 },
@@ -289,6 +289,7 @@ window.ASVEL = {
      rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
+    { date: "2026-12-12", rubrique: "Club", titre: "Rachat de l'ASVEL : qui sont Jesse et Joey Buss, les héritiers des Lakers ?", resume: "Selon L'Équipe, le fonds des frères Buss est tout proche d'acquérir la majorité de l'ASVEL. Parcours, fortune, projet : ce qu'il faut savoir sur les possibles futurs propriétaires du club.", fichier: "articles/rachat-asvel-qui-sont-les-freres-buss.html" },
     { date: "2026-12-12", rubrique: "Espoirs", titre: "Game Day Espoirs : l'ASVEL reçoit Paris Basketball (12ᵉ journée)", resume: "Les Espoirs de la LDLC ASVEL reçoivent Paris Basketball à l'Astroballe à 17h00 pour la 12ᵉ journée d'Espoirs Élite.", fichier: "articles/game-day-espoirs-asvel-paris-12e-journee.html" },
     { date: "2026-12-05", rubrique: "Espoirs", titre: "Les Espoirs de l'ASVEL écrasent Strasbourg (68-107)", resume: "Large victoire des Espoirs à Strasbourg pour la 11ᵉ journée d'Espoirs Élite. L'ASVEL remonte à 8 victoires pour 3 défaites.", fichier: "articles/espoirs-asvel-ecrasent-strasbourg-68-107.html" },
     { date: "2026-11-28", rubrique: "Espoirs", titre: "Coup d'arrêt pour les Espoirs : Bourg puis Chalon", resume: "Après sept victoires de suite, les Espoirs de l'ASVEL ont perdu contre Bourg-en-Bresse (96-99) puis à Chalon-sur-Saône (85-65).", fichier: "articles/espoirs-asvel-deux-defaites-bourg-chalon.html" },
