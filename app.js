@@ -118,6 +118,15 @@
   }
 
   // ---------- Partage (articles) ----------
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.title;
+      if (navigator.share) { navigator.share({ title: t, url: location.href }).catch(function () {}); }
+      else if (navigator.clipboard) {
+        navigator.clipboard.writeText(location.href).then(function () { b.textContent = 'Lien copié'; });
+      }
+    });
+  });
   window.shareArticle = function (title, text, url) {
     var data = { title: title, text: text, url: url || location.href };
     if (navigator.share) { navigator.share(data).catch(function () {}); }

@@ -42,6 +42,19 @@ window.ASVEL = {
   /* MODE NOËL : neige, guirlande et bonnet sur le logo.
      Après les fêtes, remplace true par false. */
   modeNoel: true,
+
+  /* MESSAGES DE FIN D'ANNÉE : ils défilent sur l'accueil et dans le bandeau du haut.
+     « du » et « au » (facultatifs) = période d'affichage, au format "AAAA-MM-JJ".
+     Ajoute, modifie ou supprime des lignes librement.                          */
+  messagesFetes: [
+    { texte: "L’équipe d’ASVEL NEWS vous souhaite de joyeuses fêtes" },
+    { texte: "Joyeux Noël à tous les supporters de l’ASVEL", au: "2026-12-26" },
+    { texte: "Merci d’avoir suivi l’ASVEL avec nous en 2026" },
+    { texte: "Bonnes fêtes de fin d’année, et rendez-vous à l’Astroballe" },
+    { texte: "Pros, Espoirs, U18 : on vous donne rendez-vous en 2027" },
+    { texte: "Bon réveillon à tous les supporters villeurbannais", du: "2026-12-29", au: "2027-01-01" },
+    { texte: "Bonne année 2027 ! Allez l’ASVEL", du: "2026-12-31" },
+  ],
   entraineur: "Tony Parker",
 
   /* ---------- MATCHS DE L'ÉQUIPE PRO ----------
@@ -200,7 +213,7 @@ window.ASVEL = {
     { numero: 23, nom: "David Lighty", poste: "Ailier", taille: 198, nationalite: "États-Unis", naissance: "27 mai 1988 à Cleveland (États-Unis)",
       parcours: ["2011 : Cantù", "2011-2012 : Vanoli Cremona", "2012-2014 : Nanterre", "2014-2016 : ASVEL", "2016-2017 : Aquila Trento", "2017 : Dinamo Sassari", "Depuis 2017 : ASVEL"],
       palmares: ["5 fois champion de France (2013, 2016, 2019, 2021, 2022)", "2 fois MVP des finales de Pro A (2013, 2021)", "3 Coupes de France (2014, 2019, 2021)", "Match des Champions (2016)", "2 fois All-Star LNB (2013, 2019)", "Vainqueur du NIT (2008)"] },
-    { numero: 35, nom: "Yves Pons", poste: "Ailier / Ailier fort", taille: 198, nationalite: "France", naissance: "7 mai 1999 à Port-au-Prince (Haïti)",
+    { numero: 35, nom: "Yves Pons", poste: "Ailier", taille: 198, nationalite: "France", naissance: "7 mai 1999 à Port-au-Prince (Haïti)",
       parcours: ["Université : Tennessee (2017-2021)", "2021-2022 : Memphis Grizzlies (NBA)", "2022-2023 : ASVEL", "2023-2025 : Girona", "2025-2026 : Andorre", "Depuis 2026 : ASVEL"],
       palmares: ["Leaders Cup (2023)", "Défenseur de l'année SEC (2020)"] },
     { numero: 93, nom: "Yohan Bassoumba", poste: "Ailier", taille: 199, nationalite: "France",
@@ -246,23 +259,26 @@ window.ASVEL = {
   ],
 
   /* ---------- EFFECTIF ESPOIRS ----------
-     moyennes par match : points, rebonds, passes ; mj = matchs joués      */
+     poste : "Meneur", "Arrière", "Ailier", "Ailier fort" ou "Pivot" (laisser "" si inconnu)
+     moyennes par match : points, rebonds, passes ; mj = matchs joués
+     null = pas encore de statistique cette saison                          */
   effectifEspoirs: [
-    { nom: "Lorenz Sanz", taille: 187, points: 12.5, rebonds: 3.9, passes: 5.6, mj: 11 },
-    { nom: "Noha Sylves", taille: 203, points: 11.9, rebonds: 9.3, passes: 1.7, mj: 10 },
-    { nom: "Yohan Bassoumba", taille: 200, points: 11.4, rebonds: 5.4, passes: 1.6, mj: 9 },
-    { nom: "Benjamin Ruol", taille: 189, points: 10.6, rebonds: 4.9, passes: 2.3, mj: 8 },
-    { nom: "Stanley Risal", taille: 200, points: 8.6, rebonds: 2.0, passes: 0.7, mj: 9 },
-    { nom: "Devon Agot Fortes Vieira", taille: 187, points: 8.4, rebonds: 2.1, passes: 2.8, mj: 8 },
-    { nom: "Appolinaire Loussavouvou", taille: 200, points: 6.6, rebonds: 3.6, passes: 1.6, mj: 11 },
-    { nom: "Arthur Gruszka", taille: 200, points: 6.0, rebonds: 4.0, passes: 1.0, mj: 11 },
-    { nom: "Taig Nonga Drieux", taille: 203, points: 6.0, rebonds: 5.0, passes: 0.0, mj: 1 },
-    { nom: "Quentin Doumaye", taille: 187, points: 4.5, rebonds: 1.1, passes: 1.8, mj: 8 },
-    { nom: "Pape-Djibril Diouf", taille: 190, points: 4.3, rebonds: 1.1, passes: 1.4, mj: 9 },
-    { nom: "Jah Caille-Allah-Rabaye", taille: 195, points: 3.9, rebonds: 1.9, passes: 0.4, mj: 11 },
-    { nom: "Emmanuel Destom Alger", taille: 201, points: 3.9, rebonds: 0.9, passes: 0.5, mj: 8 },
-    { nom: "Luflore Loussavouvou", taille: 183, points: 3.5, rebonds: 1.3, passes: 0.0, mj: 4 },
-    { nom: "Lucas Berard", taille: 170, points: 0.0, rebonds: 1.0, passes: 0.0, mj: 1 },
+    { nom: "Lorenz Sanz", poste: "Meneur", taille: 187, points: 12.5, rebonds: 3.9, passes: 5.6, mj: 11 },
+    { nom: "Noha Sylves", poste: "Pivot", taille: 203, points: 11.9, rebonds: 9.3, passes: 1.7, mj: 10 },
+    { nom: "Yohan Bassoumba", poste: "Pivot", taille: 200, points: 11.4, rebonds: 5.4, passes: 1.6, mj: 9 },
+    { nom: "Benjamin Ruol", poste: "Arrière / Meneur", taille: 189, points: 10.6, rebonds: 4.9, passes: 2.3, mj: 8 },
+    { nom: "Stanley Risal", poste: "Pivot", taille: 200, points: 8.6, rebonds: 2.0, passes: 0.7, mj: 9 },
+    { nom: "Devon Agot Fortes Vieira", poste: "Meneur", taille: 187, points: 8.4, rebonds: 2.1, passes: 2.8, mj: 8 },
+    { nom: "Appolinaire Loussavouvou", poste: "Ailier / Ailier fort", taille: 200, points: 6.6, rebonds: 3.6, passes: 1.6, mj: 11 },
+    { nom: "Arthur Gruszka", poste: "Ailier / Ailier fort", taille: 200, points: 6.0, rebonds: 4.0, passes: 1.0, mj: 11 },
+    { nom: "Taig Nonga Drieux", poste: "Ailier fort / Pivot", taille: 203, points: 6.0, rebonds: 5.0, passes: 0.0, mj: 1 },
+    { nom: "Camron Nonga Drieux", poste: "", taille: 206, points: null, rebonds: null, passes: null, mj: 0 },
+    { nom: "Quentin Doumaye", poste: "Meneur", taille: 187, points: 4.5, rebonds: 1.1, passes: 1.8, mj: 8 },
+    { nom: "Pape-Djibril Diouf", poste: "Meneur", taille: 190, points: 4.3, rebonds: 1.1, passes: 1.4, mj: 9 },
+    { nom: "Jah Caille-Allah-Rabaye", poste: "", taille: 195, points: 3.9, rebonds: 1.9, passes: 0.4, mj: 11 },
+    { nom: "Emmanuel Destom Alger", poste: "Ailier fort", taille: 201, points: 3.9, rebonds: 0.9, passes: 0.5, mj: 8 },
+    { nom: "Luflore Loussavouvou", poste: "", taille: 183, points: 3.5, rebonds: 1.3, passes: 0.0, mj: 4 },
+    { nom: "Lucas Berard", poste: "Meneur", taille: 170, points: 0.0, rebonds: 1.0, passes: 0.0, mj: 1 },
   ],
   effectifEspoirsDate: "12 décembre 2026, après 11 journées",
 

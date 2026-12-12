@@ -162,12 +162,52 @@
       return pa - pb || a.numero - b.numero;
     });
     function taille(p) { return p.taille ? (p.taille / 100).toFixed(2).replace('.', ',') + ' m' : '—'; }
-    el.innerHTML = '<div class="table-wrap"><table class="data"><thead><tr><th scope="col" class="num">N°</th><th scope="col">Joueur</th><th scope="col">Poste</th>' +
-      '<th scope="col" class="num">Taille</th><th scope="col" class="hide-sm">Nationalité</th></tr></thead><tbody>' +
-      list.map(function (p, i) {
-        return '<tr><td class="num"><b>' + esc(p.numero) + '</b></td><td class="team"><button type="button" class="player-link" data-i="' + i + '">' + esc(p.nom) +
+    var GROUPES = [['Meneurs', ['Meneur']], ['Arrières', ['Arrière']], ['Ailiers', ['Ailier']],
+                   ['Ailiers forts', ['Ailier / Ailier fort', 'Ailier fort']], ['Pivots', ['Pivot']]];
+    function groupe(p) {
+      for (var g = 0; g < GROUPES.length; g++) if (GROUPES[g][1].indexOf(p.poste) > -1) return GROUPES[g][0];
+      return 'Autres';
+    }
+    var mode = 'poste', filt = 'all';
+    var btns = '<button type="button" data-g="all" aria-pressed="true">Tous</button>' +
+      GROUPES.map(function (g) { return '<button type="button" data-g="' + g[0] + '" aria-pressed="false">' + g[0] + '</button>'; }).join('');
+    el.innerHTML = '<div class="roster-tools"><div class="filters" role="group" aria-label="Filtrer par poste">' + btns + '</div>' +
+      '<div class="sort"><label for="rsort" class="kicker">Trier</label><select id="rsort"><option value="poste">Par poste</option>' +
+      '<option value="taille">Par taille (du plus grand)</option><option value="numero">Par numéro</option><option value="nom">Par nom</option></select></div></div>' +
+      '<div class="table-wrap"><table class="data"><thead><tr><th scope="col" class="num">N°</th><th scope="col">Joueur</th><th scope="col">Poste</th>' +
+      '<th scope="col" class="num">Taille</th><th scope="col" class="hide-sm">Nationalité</th></tr></thead><tbody></tbody></table></div>' +
+      '<p class="note">Clique sur un joueur pour voir sa fiche : parcours et palmarès.</p>';
+    var tbody = el.querySelector('tbody');
+    function draw() {
+      var arr = list.map(function (p, i) { return { p: p, i: i }; }).filter(function (o) { return filt === 'all' || groupe(o.p) === filt; });
+      if (mode === 'taille') arr.sort(function (a, b) { return (b.p.taille || 0) - (a.p.taille || 0); });
+      if (mode === 'numero') arr.sort(function (a, b) { return a.p.numero - b.p.numero; });
+      if (mode === 'nom') arr.sort(function (a, b) { return a.p.nom.localeCompare(b.p.nom, 'fr'); });
+      var rows = '', cur = '';
+      arr.forEach(function (o) {
+        var p = o.p, g = groupe(p);
+        if (mode === 'poste' && g !== cur) {
+          cur = g;
+          var n = arr.filter(function (x) { return groupe(x.p) === g; }).length;
+          rows += '<tr class="month-row"><td colspan="5">' + g + ' <span class="comp">(' + n + ')</span></td></tr>';
+        }
+        rows += '<tr><td class="num"><b>' + esc(p.numero) + '</b></td><td class="team"><button type="button" class="player-link" data-i="' + o.i + '">' + esc(p.nom) +
           '</button></td><td>' + esc(p.poste) + '</td><td class="num">' + taille(p) + '</td><td class="hide-sm">' + (esc(p.nationalite) || '—') + '</td></tr>';
-      }).join('') + '</tbody></table></div><p class="note">Clique sur un joueur pour voir sa fiche : parcours et palmarès.</p>';
+      });
+      tbody.innerHTML = rows;
+      tbody.querySelectorAll('.player-link').forEach(function (bt) {
+        bt.addEventListener('click', function () { open(+bt.getAttribute('data-i')); });
+      });
+    }
+    var fb = el.querySelectorAll('[data-g]');
+    fb.forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        filt = bt.getAttribute('data-g');
+        fb.forEach(function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
+        draw();
+      });
+    });
+    el.querySelector('#rsort').addEventListener('change', function (ev) { mode = ev.target.value; draw(); });
 
     var dlg = document.createElement('dialog');
     dlg.className = 'player-dialog';
@@ -187,9 +227,7 @@
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     }
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
-    el.querySelectorAll('.player-link').forEach(function (b) {
-      b.addEventListener('click', function () { open(+b.getAttribute('data-i')); });
-    });
+    draw();
   }
   function departs(el) {
     var list = D.departs || [];
@@ -201,16 +239,47 @@
   }
 
   function rosterEspoirs(el) {
-    var list = (D.effectifEspoirs || []).slice().sort(function (a, b) { return b.points - a.points; });
+    var list = (D.effectifEspoirs || []).slice();
     if (!list.length) { el.innerHTML = '<p class="empty">Effectif à venir.</p>'; return; }
-    function n(x) { return (+x).toFixed(1).replace('.', ','); }
-    el.innerHTML = '<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Joueur</th><th scope="col" class="num">Taille</th>' +
-      '<th scope="col" class="num">MJ</th><th scope="col" class="num">Pts</th><th scope="col" class="num">Reb</th><th scope="col" class="num">Pd</th></tr></thead><tbody>' +
-      list.map(function (p) {
-        var t = p.taille ? (p.taille / 100).toFixed(2).replace('.', ',') + ' m' : '—';
-        return '<tr><td class="team">' + esc(p.nom) + '</td><td class="num">' + t + '</td><td class="num">' + esc(p.mj) + '</td><td class="num"><b>' +
-          n(p.points) + '</b></td><td class="num">' + n(p.rebonds) + '</td><td class="num">' + n(p.passes) + '</td></tr>';
-      }).join('') + '</tbody></table></div>';
+    function n(x) { return x === null || x === undefined ? '—' : (+x).toFixed(1).replace('.', ','); }
+    function t(p) { return p.taille ? (p.taille / 100).toFixed(2).replace('.', ',') + ' m' : '—'; }
+    var ORDRE = ['Meneur', 'Arrière', 'Ailier', 'Ailier fort', 'Pivot'];
+    var TITRES = ['Meneurs', 'Arrières', 'Ailiers', 'Ailiers forts', 'Pivots'];
+    function pg(p) { var i = ORDRE.indexOf(String(p.poste || '').split(' / ')[0]); return i < 0 ? 99 : i; }
+    el.innerHTML = '<div class="roster-tools"><div class="filters" role="group" aria-label="Trier l’effectif">' +
+      '<button type="button" data-m="points" aria-pressed="true">Par points</button>' +
+      '<button type="button" data-m="taille" aria-pressed="false">Par taille</button>' +
+      '<button type="button" data-m="poste" aria-pressed="false">Par poste</button>' +
+      '<button type="button" data-m="nom" aria-pressed="false">Par nom</button></div></div>' +
+      '<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Joueur</th><th scope="col" class="hide-sm">Poste</th><th scope="col" class="num">Taille</th>' +
+      '<th scope="col" class="num">MJ</th><th scope="col" class="num">Pts</th><th scope="col" class="num">Reb</th><th scope="col" class="num">Pd</th></tr></thead><tbody></tbody></table></div>';
+    var tbody = el.querySelector('tbody');
+    function draw(mode) {
+      var arr = list.slice();
+      if (mode === 'points') arr.sort(function (a, b) { return (b.points == null ? -1 : b.points) - (a.points == null ? -1 : a.points); });
+      if (mode === 'taille') arr.sort(function (a, b) { return (b.taille || 0) - (a.taille || 0); });
+      if (mode === 'nom') arr.sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr'); });
+      if (mode === 'poste') arr.sort(function (a, b) { return pg(a) - pg(b) || (b.taille || 0) - (a.taille || 0); });
+      var rows = '', cur = null;
+      arr.forEach(function (p) {
+        if (mode === 'poste') {
+          var g = pg(p) < 99 ? TITRES[pg(p)] : 'Poste à renseigner';
+          if (g !== cur) { cur = g; rows += '<tr class="month-row"><td colspan="7">' + esc(g) + '</td></tr>'; }
+        }
+        rows += '<tr><td class="team">' + esc(p.nom) + '</td><td class="hide-sm">' + (esc(p.poste) || '—') + '</td><td class="num">' + t(p) +
+          '</td><td class="num">' + esc(p.mj) + '</td><td class="num"><b>' + n(p.points) + '</b></td><td class="num">' + n(p.rebonds) +
+          '</td><td class="num">' + n(p.passes) + '</td></tr>';
+      });
+      tbody.innerHTML = rows;
+    }
+    var bs = el.querySelectorAll('[data-m]');
+    bs.forEach(function (bt) {
+      bt.addEventListener('click', function () {
+        bs.forEach(function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); });
+        draw(bt.getAttribute('data-m'));
+      });
+    });
+    draw('points');
   }
 
   // ---------- compte à rebours du prochain match ----------
@@ -383,13 +452,78 @@
       requestAnimationFrame(frame);
     }
 
-    // message de fêtes (accueil)
+    // messages de fin d'année (accueil + bandeau du haut)
+    var todayIso = (function () { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); })();
+    var MSG = (D.messagesFetes || [{ texte: 'L’équipe d’ASVEL NEWS vous souhaite de joyeuses fêtes' }]).filter(function (m) {
+      return (!m.du || todayIso >= m.du) && (!m.au || todayIso <= m.au);
+    }).map(function (m) { return m.texte; });
+    if (!MSG.length) MSG = ['L’équipe d’ASVEL NEWS vous souhaite de joyeuses fêtes'];
+    function letters(txt) {
+      var i = 0;
+      return txt.split(' ').map(function (w) {
+        return '<b class="w">' + w.split('').map(function (ch) {
+          return '<span style="animation-delay:' + (i++ * 40) + 'ms">' + ch + '</span>';
+        }).join('') + '</b>';
+      }).join(' ');
+    }
     run('[data-greeting]', function (g) {
-      var txt = 'L’équipe d’ASVEL NEWS vous souhaite de joyeuses fêtes';
-      g.innerHTML = '<p class="greet-k">Joyeux Noël · Bonne année 2027</p><p class="greet-t">' +
-        txt.split('').map(function (ch, i) { return ch === ' ' ? ' ' : '<span style="animation-delay:' + (i * 40) + 'ms">' + ch + '</span>'; }).join('') + '</p>';
+      var k = 0;
+      g.innerHTML = '<p class="greet-k">Joyeux Noël · Bonne année 2027</p><p class="greet-t" aria-live="polite"></p>' +
+        (MSG.length > 1 ? '<div class="greet-dots" aria-hidden="true">' + MSG.map(function () { return '<i></i>'; }).join('') + '</div>' : '');
+      var t = g.querySelector('.greet-t'), dots = g.querySelectorAll('.greet-dots i');
+      function show() {
+        t.classList.remove('in');
+        void t.offsetWidth;
+        t.innerHTML = letters(MSG[k]);
+        t.classList.add('in');
+        dots.forEach(function (d, j) { d.className = j === k ? 'on' : ''; });
+      }
+      show();
       g.hidden = false;
+      if (MSG.length > 1 && !reduce) setInterval(function () { k = (k + 1) % MSG.length; show(); }, 6500);
     });
+    var bandSpan = document.querySelector('.holiday-band span');
+    if (bandSpan && MSG.length) {
+      var b = 0;
+      bandSpan.textContent = '· ' + MSG[0];
+      if (MSG.length > 1 && !reduce) setInterval(function () {
+        b = (b + 1) % MSG.length;
+        bandSpan.style.opacity = 0;
+        setTimeout(function () { bandSpan.textContent = '· ' + MSG[b]; bandSpan.style.opacity = 1; }, 400);
+      }, 6500);
+    }
+
+    // bande de marque qui défile (avec les messages de fêtes)
+    var mastEl = document.querySelector('.masthead');
+    if (mastEl) {
+      var star = '<svg class="br-star" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0,-9 2.6,-2.6 9,0 2.6,2.6 0,9 -2.6,2.6 -9,0 -2.6,-2.6z"/></svg>';
+      var items = ['<span class="br-logo">ASVEL<em>NEWS</em></span>', 'L’actu de la LDLC ASVEL', 'Pros · Espoirs Élite · U18']
+        .concat(MSG).map(function (x) { return '<span class="br-item">' + x + '</span>' + star; }).join('');
+      var roll = document.createElement('div');
+      roll.className = 'brandroll';
+      roll.setAttribute('role', 'marquee');
+      roll.setAttribute('aria-label', MSG.join('. '));
+      roll.innerHTML = '<div class="br-track"><div class="br-group">' + items + '</div><div class="br-group" aria-hidden="true">' + items + '</div></div>';
+      mastEl.parentNode.insertBefore(roll, mastEl.nextSibling);
+    }
+
+    // boules de Noël suspendues
+    var deco = document.createElement('div');
+    deco.className = 'baubles';
+    deco.setAttribute('aria-hidden', 'true');
+    var cols = ['#C8102E', '#E8C468', '#1f7a3a', '#C8102E', '#E8C468'];
+    var lens = [70, 110, 50, 90, 60];
+    var h = '';
+    ['left', 'right'].forEach(function (side) {
+      h += '<div class="bb-side bb-' + side + '">';
+      for (var q = 0; q < 3; q++) {
+        var c = cols[(q + (side === 'right' ? 2 : 0)) % cols.length], L = lens[(q + (side === 'right' ? 1 : 0)) % lens.length];
+        h += '<span class="bb" style="--l:' + L + 'px;--d:' + (q * 0.7) + 's"><i style="background:radial-gradient(circle at 35% 30%, #fff8 0 12%, ' + c + ' 13% 100%)"></i></span>';
+      }
+      h += '</div>';
+    });
+    deco.innerHTML = h;
+    document.body.appendChild(deco);
 
     // Père Noël en traîneau
     if (!reduce) {
