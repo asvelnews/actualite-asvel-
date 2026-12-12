@@ -17,7 +17,7 @@
       <a href="index.html" class="logo" aria-label="ASVEL NEWS, accueil">ASVEL<span class="logo-news">NEWS</span></a>
       <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainnav"><span></span></button>
       <nav class="mainnav" id="mainnav" aria-label="Navigation principale">
-        <a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-pro">Équipe pro</button><div class="submenu" id="m-pro"><a href="calendrier.html">Calendrier (vue d'ensemble)</a><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a><a href="calendrier-euroleague.html">Calendrier EuroLeague</a><a href="calendrier-coupes.html">Coupes</a><a href="classement-betclic.html">Classement Betclic ÉLITE</a><a href="classement-euroleague.html">Classement EuroLeague</a><a href="effectif.html">Effectif</a><a href="mercato.html">Mercato</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-jeunes" class="on">Jeunes</button><div class="submenu" id="m-jeunes"><a href="espoirs.html" class="on" aria-current="page">Espoirs Élite</a><a href="u18.html">U18</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-club">Club</button><div class="submenu" id="m-club"><a href="palmares.html">Palmarès</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></div></div>
+        <a href="index.html">Accueil</a><a href="actualites.html">Actualités</a><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-pro">Équipe pro</button><div class="submenu" id="m-pro"><a href="calendrier.html">Calendrier (vue d'ensemble)</a><a href="calendrier-betclic.html">Calendrier Betclic ÉLITE</a><a href="calendrier-euroleague.html">Calendrier EuroLeague</a><a href="calendrier-coupes.html">Coupes</a><a href="classement-betclic.html">Classement Betclic ÉLITE</a><a href="classement-euroleague.html">Classement EuroLeague</a><a href="effectif.html">Effectif pro</a><a href="mercato.html">Mercato</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-jeunes" class="on">Jeunes</button><div class="submenu" id="m-jeunes"><a href="espoirs.html" class="on" aria-current="page">Espoirs Élite : matchs et actu</a><a href="effectif-espoirs.html">Effectif Espoirs Élite</a><a href="u18.html">U18</a></div></div><div class="navgroup"><button type="button" aria-expanded="false" aria-controls="m-club">Club</button><div class="submenu" id="m-club"><a href="palmares.html">Palmarès</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a></div></div>
       </nav>
     </div>
     <div class="scorebar"><div class="wrap scorebar-inner" data-scorebar></div></div>
@@ -25,21 +25,17 @@
 
   <main>
     <div class="wrap">
-<div class="page-head"><span class="kicker">Jeunes · 2026-2027</span><h1>Espoirs Élite</h1><p>Bilan : <span data-fill="recordEspoirs"></span> · matchs à domicile à l'Astroballe.</p></div><nav class="subnav" aria-label="Sous-rubriques"><a href="espoirs.html" class="on" aria-current="page">Espoirs Élite</a><a href="u18.html">U18</a></nav>
+<div class="page-head"><span class="kicker">Jeunes · 2026-2027</span><h1>Espoirs Élite</h1><p>Bilan : <span data-fill="recordEspoirs"></span> · matchs à domicile à l'Astroballe.</p></div><nav class="subnav" aria-label="Sous-rubriques"><a href="espoirs.html" class="on" aria-current="page">Espoirs : matchs et actu</a><a href="effectif-espoirs.html">Effectif Espoirs</a><a href="u18.html">U18</a></nav>
       <div class="grid-main">
         <div>
           <section class="section" aria-labelledby="t-r">
             <div class="section-title"><h2 id="t-r">Résultats</h2></div>
             <div data-games data-source="matchsEspoirs" data-mode="played" data-order="desc" data-showcomp="no" data-empty="Les résultats seront ajoutés ici au fil de la saison."></div>
           </section>
-          <section class="section" aria-labelledby="t-e">
-            <div class="section-title"><h2 id="t-e">Effectif</h2></div>
-            <div data-roster-espoirs></div>
-            <p class="note">Moyennes par match en Espoirs Élite au <span data-fill="dateEspoirs"></span>. MJ : matchs joués.</p>
-          </section>
         </div>
         <aside>
           <div class="countdown" data-countdown data-source="matchsEspoirs"></div>
+          <p style="margin-bottom:28px"><a class="btn" href="effectif-espoirs.html">Voir l'effectif Espoirs</a></p>
           <div class="aside-block">
             <div class="section-title"><h2>Actualité des Espoirs</h2><a href="actualites.html">Toutes</a></div>
             <div data-newslist data-rubrique="Espoirs" data-limit="5"></div>
@@ -72,6 +68,7 @@
           <ul>
             <li><a href="actualites.html">Actualités</a></li>
             <li><a href="espoirs.html">Espoirs Élite</a></li>
+            <li><a href="effectif-espoirs.html">Effectif Espoirs</a></li>
             <li><a href="u18.html">U18</a></li>
             <li><a href="palmares.html">Palmarès</a></li>
             <li><a href="a-propos.html">À propos</a></li>
