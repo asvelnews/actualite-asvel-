@@ -79,6 +79,15 @@
     if (el.getAttribute('data-order') === 'desc') list.reverse();
     if (limit) list = list.slice(0, limit);
     if (!list.length) { el.innerHTML = '<p class="empty">' + esc(el.getAttribute('data-empty') || 'Aucun match.') + '</p>'; return; }
+    if (el.hasAttribute('data-compactgame')) {
+      el.innerHTML = list.map(function (m) {
+        var d = dt(m.date);
+        return '<div class="fixture"><time datetime="' + m.date + '">' + J[d.getDay()] + '<br>' + d.getDate() + ' ' + MC[d.getMonth()] +
+          '</time><div><strong>' + esc(matchup(m)) + ' <span class="res ' + (win(m) ? 'w' : 'l') + '">' + (win(m) ? 'V' : 'D') + '</span>' + score(m) +
+          '</strong><small>' + esc(m.competition) + ' · ' + esc(m.salle) + '</small></div></div>';
+      }).join('');
+      return;
+    }
     var rows = '', cur = '';
     list.forEach(function (m) {
       var d = dt(m.date), key = d.getFullYear() + '-' + d.getMonth();
