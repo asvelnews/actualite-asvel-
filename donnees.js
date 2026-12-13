@@ -37,7 +37,7 @@
 
 window.ASVEL = {
 
-  miseAJour: "2026-12-12",
+  miseAJour: "2026-12-13",
 
   /* MODE NOËL : neige, guirlande et bonnet sur le logo.
      Après les fêtes, remplace true par false. */
@@ -89,7 +89,7 @@ window.ASVEL = {
     { date: "2026-12-04", competition: "EuroLeague", domicile: false, adversaire: "Olympiacos", salle: "Le Pirée", asvel: 81, adverse: 97, journee: 15 },
     { date: "2026-12-06", competition: "Betclic ÉLITE", domicile: false, adversaire: "Strasbourg", salle: "Rhénus, Strasbourg", asvel: 90, adverse: 87, journee: 10 },
     { date: "2026-12-10", competition: "EuroLeague", domicile: false, adversaire: "Hapoel Tel Aviv", salle: "Sofia", asvel: 81, adverse: 110, journee: 16 },
-    { date: "2026-12-13", competition: "Betclic ÉLITE", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-13", competition: "Betclic ÉLITE", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", asvel: 89, adverse: 108, journee: 11 },
     { date: "2026-12-15", competition: "EuroLeague", domicile: false, adversaire: "Virtus Bologne", salle: "Bologne", asvel: null, adverse: null, journee: null },
     { date: "2026-12-17", competition: "EuroLeague", domicile: true, adversaire: "Dubai Basketball", salle: "Astroballe", asvel: null, adverse: null, journee: null },
     { date: "2026-12-20", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nanterre", salle: "Astroballe", asvel: null, adverse: null, journee: null },
@@ -256,6 +256,7 @@ window.ASVEL = {
     { date: "2026-11-28", competition: "Espoirs Élite", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Chalon", asvel: 65, adverse: 85, journee: 10 },
     { date: "2026-12-05", competition: "Espoirs Élite", domicile: false, adversaire: "Strasbourg", salle: "Strasbourg", asvel: 107, adverse: 68, journee: 11 },
     { date: "2026-12-12", competition: "Espoirs Élite", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", heure: "17h00", asvel: 96, adverse: 100, journee: 12, note: "a.p." },
+    { date: "2026-12-19", competition: "Espoirs Élite", domicile: true, adversaire: "Nanterre 92", salle: "Astroballe", asvel: null, adverse: null, journee: 13 },
   ],
 
   /* ---------- EFFECTIF ESPOIRS ----------
@@ -289,6 +290,9 @@ window.ASVEL = {
      rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
+    { date: "2026-12-12", rubrique: "Espoirs", titre: "Espoirs : l'ASVEL craque en prolongation face à Paris (96-100)", resume: "Les Espoirs menaient de 20 points à la pause mais se sont inclinés après prolongation. Benjamin Ruol (21 pts, 14 reb) et Noha Sylves (17 pts, 15 reb) signent un double-double.", fichier: "articles/espoirs-asvel-paris-96-100-prolongation.html" },
+    { date: "2026-12-13", rubrique: "Club", titre: "Vente de l'ASVEL : Tony Parker évoque une « excellente conversation » avec les frères Buss", resume: "Invité du podcast EurohooPOD, le président de l'ASVEL s'est montré positif au sujet des discussions avec Jesse et Joey Buss, alors que la vente du club approche.", fichier: "articles/tony-parker-excellente-conversation-freres-buss.html" },
+    { date: "2026-12-13", rubrique: "Match", titre: "Privée de cinq cadres, l'ASVEL coule face à Paris (89-108)", resume: "Sans Mills, Crowder, Massa, Pons et Begarin, l'ASVEL a lourdement chuté à l'Astroballe contre le leader parisien. Edwin Jackson refuse pourtant de parler des absences.", fichier: "articles/asvel-paris-89-108-defaite-jackson-recadre.html" },
     { date: "2026-12-12", rubrique: "Club", titre: "Rachat de l'ASVEL : qui sont Jesse et Joey Buss, les héritiers des Lakers ?", resume: "Selon L'Équipe, le fonds des frères Buss est tout proche d'acquérir la majorité de l'ASVEL. Parcours, fortune, projet : ce qu'il faut savoir sur les possibles futurs propriétaires du club.", fichier: "articles/rachat-asvel-qui-sont-les-freres-buss.html" },
     { date: "2026-12-12", rubrique: "Espoirs", titre: "Game Day Espoirs : l'ASVEL reçoit Paris Basketball (12ᵉ journée)", resume: "Les Espoirs de la LDLC ASVEL reçoivent Paris Basketball à l'Astroballe à 17h00 pour la 12ᵉ journée d'Espoirs Élite.", fichier: "articles/game-day-espoirs-asvel-paris-12e-journee.html" },
     { date: "2026-12-05", rubrique: "Espoirs", titre: "Les Espoirs de l'ASVEL écrasent Strasbourg (68-107)", resume: "Large victoire des Espoirs à Strasbourg pour la 11ᵉ journée d'Espoirs Élite. L'ASVEL remonte à 8 victoires pour 3 défaites.", fichier: "articles/espoirs-asvel-ecrasent-strasbourg-68-107.html" },
