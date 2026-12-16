@@ -37,7 +37,7 @@
 
 window.ASVEL = {
 
-  miseAJour: "2026-12-14",
+  miseAJour: "2026-12-16",
 
   /* MODE NOËL : neige, guirlande et bonnet sur le logo.
      Après les fêtes, remplace true par false. */
@@ -90,7 +90,7 @@ window.ASVEL = {
     { date: "2026-12-06", competition: "Betclic ÉLITE", domicile: false, adversaire: "Strasbourg", salle: "Rhénus, Strasbourg", asvel: 90, adverse: 87, journee: 10 },
     { date: "2026-12-10", competition: "EuroLeague", domicile: false, adversaire: "Hapoel Tel Aviv", salle: "Sofia", asvel: 81, adverse: 110, journee: 16 },
     { date: "2026-12-13", competition: "Betclic ÉLITE", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", asvel: 89, adverse: 108, journee: 11 },
-    { date: "2026-12-15", competition: "EuroLeague", domicile: false, adversaire: "Virtus Bologne", salle: "Unipol Hall (Bologne)", heure: "20h30", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-15", competition: "EuroLeague", domicile: false, adversaire: "Virtus Bologne", salle: "Unipol Hall (Bologne)", heure: "20h30", asvel: 83, adverse: 96, journee: 17 },
     { date: "2026-12-17", competition: "EuroLeague", domicile: true, adversaire: "Dubai Basketball", salle: "Astroballe", heure: "20h00", asvel: null, adverse: null, journee: null },
     { date: "2026-12-20", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nanterre 92", salle: "Astroballe", heure: "16h30", asvel: null, adverse: null, journee: null },
     { date: "2026-12-22", competition: "EuroLeague", domicile: true, adversaire: "FC Barcelone", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
@@ -290,6 +290,8 @@ window.ASVEL = {
      rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
+    { date: "2026-12-16", rubrique: "Analyse", titre: "Budget, départs, blessures : comment l'ASVEL en est arrivée là", resume: "Un budget passé de 59 à 24 millions, quatre recrues parties, une infirmerie pleine : retour sur six mois qui ont plongé l'ASVEL en bas de l'EuroLeague.", fichier: "articles/comment-asvel-en-est-arrivee-la-budget-departs-blessures.html" },
+    { date: "2026-12-16", rubrique: "Tribune", titre: "Crise à l'ASVEL : les supporters prennent la parole", resume: "Défense, recrutement, double casquette de Tony Parker, abonnés qui décrochent : après la défaite à Bologne, les supporters villeurbannais nous ont dit ce qu'ils ont sur le cœur.", fichier: "articles/crise-asvel-les-supporters-prennent-la-parole.html" },
     { date: "2026-12-14", rubrique: "Agenda", titre: "Bologne, Dubaï, Nanterre : le programme chargé de l'ASVEL cette semaine", resume: "Deux matchs d'EuroLeague, la réception de Nanterre en Betclic Élite et un rendez-vous des Espoirs : quatre rencontres en six jours pour réagir après la claque face à Paris.", fichier: "articles/programme-semaine-asvel-14-20-decembre.html" },
     { date: "2026-12-12", rubrique: "Espoirs", titre: "Espoirs : l'ASVEL craque en prolongation face à Paris (96-100)", resume: "Les Espoirs menaient de 20 points à la pause mais se sont inclinés après prolongation. Benjamin Ruol (21 pts, 14 reb) et Noha Sylves (17 pts, 15 reb) signent un double-double.", fichier: "articles/espoirs-asvel-paris-96-100-prolongation.html" },
     { date: "2026-12-13", rubrique: "Club", titre: "Vente de l'ASVEL : Tony Parker évoque une « excellente conversation » avec les frères Buss", resume: "Invité du podcast EurohooPOD, le président de l'ASVEL s'est montré positif au sujet des discussions avec Jesse et Joey Buss, alors que la vente du club approche.", fichier: "articles/tony-parker-excellente-conversation-freres-buss.html" },
