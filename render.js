@@ -130,9 +130,10 @@
     var which = el.getAttribute('data-standing');
     var limit = +el.getAttribute('data-limit') || 0;
     var compact = el.hasAttribute('data-compact');
-    var bet = which === 'betclic';
-    var list = bet ? D.classementBetclic : D.classementEuroLeague;
-    var cuts = bet ? [8] : [6, 10];
+    var esp = which === 'espoirs';
+    var bet = which === 'betclic' || esp;
+    var list = esp ? (D.classementEspoirs || []) : (which === 'betclic' ? D.classementBetclic : D.classementEuroLeague);
+    var cuts = esp ? [] : (bet ? [8] : [6, 10]);
     var rows = '';
     list.forEach(function (t, i) {
       var pos = i + 1, us = /ASVEL/.test(t.equipe);
@@ -356,6 +357,8 @@
     entraineur: function () { return D.entraineur; },
     dateBetclic: function () { return D.classementBetclicDate; },
     dateEuroLeague: function () { return D.classementEuroLeagueDate; },
+    dateClassementEspoirs: function () { return D.classementEspoirsDate; },
+    rangEspoirs: function () { return rank(D.classementEspoirs || []) + 'ᵉ'; },
     miseAJour: function () { return longDate(D.miseAJour); }
   };
 
