@@ -42,6 +42,10 @@ window.ASVEL = {
   /* MODE NOËL : neige, guirlande et bonnet sur le logo (true = activé). */
   modeNoel: false,
 
+  /* MODE NOUVEL AN : feux d'artifice en fond, bandeau compte à rebours vers 2027, sons (bouton 🔊).
+     Actif automatiquement entre « du » et « au » ; mets actif: false pour tout couper. */
+  modeNouvelAn: { actif: true, du: "2026-12-26", au: "2027-01-07", minuit: "2027-01-01T00:00:00+01:00" },
+
   /* MESSAGES DE FIN D'ANNÉE : ils défilent sur l'accueil et dans le bandeau du haut.
      « du » et « au » (facultatifs) = période d'affichage, au format "AAAA-MM-JJ".
      Ajoute, modifie ou supprime des lignes librement.                          */

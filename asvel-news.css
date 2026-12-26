@@ -292,3 +292,57 @@ html.an-intro, html.an-intro body { overflow: hidden; }
   html.an-intro::before, #an-intro { display: none !important; }
   .an-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ========== NOUVEL AN 2027 : feux d'artifice, bandeau, bouton son ========== */
+.ny-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
+.ny-band {
+  position: relative; z-index: 51; display: flex; align-items: center; justify-content: center; gap: 0.9rem; flex-wrap: wrap;
+  padding: 0.55rem 1rem; background: linear-gradient(90deg, #0a0a0a, #1c1405 50%, #0a0a0a); color: #fff;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: 0.95rem; border-bottom: 1px solid rgba(232,196,104,0.35); cursor: pointer; overflow: hidden;
+}
+.ny-band::before {
+  content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,230,160,0.25) 50%, transparent 70%);
+  transform: translateX(-100%); animation: ny-shine 4.5s ease-in-out infinite;
+}
+.ny-band b { color: var(--an-gold); font-weight: 800; }
+.ny-band .ny-cd { font-family: 'Anton', Impact, sans-serif; letter-spacing: 0.06em; font-size: 1.1rem; color: #fff; font-variant-numeric: tabular-nums; }
+.ny-band .ny-cd i { font-style: normal; color: var(--an-gold); font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; margin: 0 0.35em 0 0.1em; }
+.ny-band .ny-hint { color: rgba(255,255,255,0.55); font-size: 0.75rem; letter-spacing: 0.14em; }
+@keyframes ny-shine { 0%, 40% { transform: translateX(-100%); } 70%, 100% { transform: translateX(100%); } }
+@media (max-width: 700px) { .ny-band { font-size: 0.8rem; letter-spacing: 0.1em; gap: 0.5rem; } .ny-band .ny-hint { display: none; } }
+
+.ny-sound {
+  position: fixed; right: 16px; bottom: 16px; z-index: 90; display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.6rem 0.95rem; border: 1px solid rgba(232,196,104,0.6); border-radius: 999px; background: rgba(10,10,10,0.88); color: #fff;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,0.35); backdrop-filter: blur(6px);
+}
+.ny-sound:hover { border-color: var(--an-gold); }
+.ny-sound[aria-pressed="true"] { background: var(--an-gold); color: #0a0a0a; }
+.ny-sound svg { width: 18px; height: 18px; }
+
+.ny-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 46; overflow: hidden; }
+.ny-confetti i { position: absolute; top: -20px; width: 9px; height: 14px; opacity: 0.95; animation: ny-fall linear forwards; }
+@keyframes ny-fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--r)); } }
+
+@media (prefers-reduced-motion: reduce) { .ny-canvas, .ny-confetti { display: none; } .ny-band::before { animation: none; } }
+
+.ny-dock { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: flex; gap: 8px; align-items: center; }
+.ny-dock .ny-sound { position: static; }
+.ny-go { background: linear-gradient(135deg, #1a1206, #0a0a0a); }
+.ny-go:hover { background: var(--an-gold); color: #0a0a0a; }
+@media (max-width: 700px) { .ny-dock { right: 10px; bottom: 10px; } .ny-go { font-size: 0.82rem; padding: 0.55rem 0.8rem; } }
+html.ny-lock, html.ny-lock body { overflow: hidden; }
+.ny-show { position: fixed; inset: 0; z-index: 9000; background: radial-gradient(ellipse at 50% 120%, #1b1430 0%, #07070f 55%, #020208 100%); opacity: 0; transition: opacity 0.9s ease; }
+.ny-show.on { opacity: 1; }
+.ny-show canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ny-show::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85)), repeating-linear-gradient(90deg, #05050a 0 38px, #0b0b14 38px 64px, #05050a 64px 90px); clip-path: polygon(0 40%, 6% 40%, 6% 15%, 11% 15%, 11% 55%, 18% 55%, 18% 25%, 24% 25%, 24% 45%, 31% 45%, 31% 5%, 35% 5%, 35% 40%, 44% 40%, 44% 30%, 52% 30%, 52% 50%, 60% 50%, 60% 10%, 64% 10%, 64% 45%, 72% 45%, 72% 22%, 79% 22%, 79% 50%, 86% 50%, 86% 30%, 93% 30%, 93% 48%, 100% 48%, 100% 100%, 0 100%); }
+.ny-show-title { position: absolute; left: 0; right: 0; bottom: 21%; text-align: center; pointer-events: none; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,0.8); }
+.ny-show-title span { display: block; font-family: 'Anton', Impact, sans-serif; font-size: clamp(1.2rem, 3vw, 1.8rem); letter-spacing: 0.08em; opacity: 0.85; }
+.ny-show-title span em { font-style: normal; background: var(--an-red); padding: 0 0.3em; margin-left: 0.2em; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-style: italic; }
+.ny-show-title b { display: block; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(2.6rem, 9vw, 6.5rem); letter-spacing: 0.04em; color: var(--an-gold); line-height: 1.05; }
+.ny-close { position: absolute; top: 16px; right: 16px; z-index: 2; padding: 0.55rem 0.9rem; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; background: rgba(0,0,0,0.5); color: #fff;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.ny-close:hover { background: #fff; color: #000; }
