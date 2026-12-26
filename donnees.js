@@ -37,11 +37,10 @@
 
 window.ASVEL = {
 
-  miseAJour: "2026-12-20",
+  miseAJour: "2026-12-26",
 
-  /* MODE NOËL : neige, guirlande et bonnet sur le logo.
-     Après les fêtes, remplace true par false. */
-  modeNoel: true,
+  /* MODE NOËL : neige, guirlande et bonnet sur le logo (true = activé). */
+  modeNoel: false,
 
   /* MESSAGES DE FIN D'ANNÉE : ils défilent sur l'accueil et dans le bandeau du haut.
      « du » et « au » (facultatifs) = période d'affichage, au format "AAAA-MM-JJ".
@@ -93,11 +92,11 @@ window.ASVEL = {
     { date: "2026-12-15", competition: "EuroLeague", domicile: false, adversaire: "Virtus Bologne", salle: "Unipol Hall (Bologne)", heure: "20h30", asvel: 83, adverse: 96, journee: 17 },
     { date: "2026-12-17", competition: "EuroLeague", domicile: true, adversaire: "Dubai Basketball", salle: "Astroballe", heure: "20h00", asvel: 85, adverse: 101, journee: 18 },
     { date: "2026-12-20", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nanterre 92", salle: "Astroballe", heure: "16h30", asvel: 80, adverse: 74, journee: 13 },
-    { date: "2026-12-22", competition: "EuroLeague", domicile: true, adversaire: "FC Barcelone", salle: "LDLC Arena", heure: "20h00", asvel: null, adverse: null, journee: 19 },
+    { date: "2026-12-22", competition: "EuroLeague", domicile: true, adversaire: "FC Barcelone", salle: "LDLC Arena", heure: "20h00", asvel: 85, adverse: 93, journee: 19 },
     { date: "2026-12-26", competition: "Betclic ÉLITE", domicile: true, adversaire: "Dijon", salle: "Astroballe", heure: "20h30", asvel: null, adverse: null, journee: 14 },
-    { date: "2026-12-28", competition: "Betclic ÉLITE", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Le Colisée, Chalon", asvel: null, adverse: null, journee: null },
-    { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
-    { date: "2027-01-08", competition: "EuroLeague", domicile: false, adversaire: "Étoile Rouge Belgrade", salle: "Belgrade Arena", asvel: null, adverse: null, journee: null },
+    { date: "2026-12-28", competition: "Betclic ÉLITE", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Le Colisée, Chalon", heure: "18h30", asvel: null, adverse: null, journee: 15 },
+    { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", heure: "20h00", asvel: null, adverse: null, journee: 20 },
+    { date: "2027-01-08", competition: "EuroLeague", domicile: false, adversaire: "Étoile Rouge Belgrade", salle: "Štark Arena, Belgrade", heure: "20h00", asvel: null, adverse: null, journee: 21 },
     { date: "2027-01-10", competition: "Betclic ÉLITE", domicile: false, adversaire: "Boulazac", salle: "Le Palio, Boulazac", asvel: null, adverse: null, journee: null },
     { date: "2027-01-12", competition: "EuroLeague", domicile: true, adversaire: "Zalgiris Kaunas", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
     { date: "2027-01-14", competition: "EuroLeague", domicile: false, adversaire: "Olimpia Milan", salle: "Unipol Forum, Milan", asvel: null, adverse: null, journee: null },
@@ -156,28 +155,28 @@ window.ASVEL = {
   ],
 
   /* ---------- CLASSEMENT EUROLEAGUE ---------- */
-  classementEuroLeagueDate: "20 décembre 2026 (après la 18e journée)",
+  classementEuroLeagueDate: "23 décembre 2026 (après la 19e journée, mi-saison)",
   classementEuroLeague: [
-    { equipe: "Olympiacos", victoires: 14, defaites: 4 },
-    { equipe: "Fenerbahçe", victoires: 13, defaites: 5 },
-    { equipe: "Panathinaikos", victoires: 13, defaites: 5 },
-    { equipe: "Valence", victoires: 12, defaites: 6 },
-    { equipe: "Dubai Basketball", victoires: 12, defaites: 6 },
-    { equipe: "Étoile Rouge Belgrade", victoires: 11, defaites: 7 },
-    { equipe: "Real Madrid", victoires: 10, defaites: 8 },
-    { equipe: "Partizan Belgrade", victoires: 10, defaites: 8 },
-    { equipe: "Zalgiris Kaunas", victoires: 10, defaites: 8 },
-    { equipe: "Paris Basketball", victoires: 10, defaites: 8 },
-    { equipe: "Virtus Bologne", victoires: 9, defaites: 9 },
-    { equipe: "Hapoel Tel Aviv", victoires: 8, defaites: 10 },
-    { equipe: "FC Barcelone", victoires: 8, defaites: 10 },
-    { equipe: "Olimpia Milan", victoires: 8, defaites: 10 },
-    { equipe: "Anadolu Efes", victoires: 7, defaites: 11 },
-    { equipe: "Besiktas", victoires: 6, defaites: 12 },
-    { equipe: "Baskonia", victoires: 6, defaites: 12 },
-    { equipe: "Bayern Munich", victoires: 5, defaites: 13 },
-    { equipe: "Maccabi Tel Aviv", victoires: 4, defaites: 14 },
-    { equipe: "LDLC ASVEL", victoires: 4, defaites: 14 },
+    { equipe: "Olympiacos", victoires: 15, defaites: 4 },
+    { equipe: "Fenerbahçe", victoires: 14, defaites: 5 },
+    { equipe: "Panathinaikos", victoires: 13, defaites: 6 },
+    { equipe: "Valence", victoires: 13, defaites: 6 },
+    { equipe: "Dubai Basketball", victoires: 13, defaites: 6 },
+    { equipe: "Étoile Rouge Belgrade", victoires: 12, defaites: 7 },
+    { equipe: "Real Madrid", victoires: 10, defaites: 9 },
+    { equipe: "Virtus Bologne", victoires: 10, defaites: 9 },
+    { equipe: "Partizan Belgrade", victoires: 10, defaites: 9 },
+    { equipe: "Zalgiris Kaunas", victoires: 10, defaites: 9 },
+    { equipe: "Paris Basketball", victoires: 10, defaites: 9 },
+    { equipe: "Hapoel Tel Aviv", victoires: 9, defaites: 10 },
+    { equipe: "FC Barcelone", victoires: 9, defaites: 10 },
+    { equipe: "Olimpia Milan", victoires: 9, defaites: 10 },
+    { equipe: "Anadolu Efes", victoires: 7, defaites: 12 },
+    { equipe: "Baskonia", victoires: 6, defaites: 13 },
+    { equipe: "Besiktas", victoires: 6, defaites: 13 },
+    { equipe: "Maccabi Tel Aviv", victoires: 5, defaites: 14 },
+    { equipe: "Bayern Munich", victoires: 5, defaites: 14 },
+    { equipe: "LDLC ASVEL", victoires: 4, defaites: 15 },
   ],
 
   /* ---------- EFFECTIF ----------
@@ -318,6 +317,7 @@ window.ASVEL = {
      rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
+    { date: "2026-12-22", rubrique: "Match", titre: "L'ASVEL laisse filer le Barça (85-93), dixième revers de suite en EuroLeague", resume: "Devant une LDLC Arena pleine, les Villeurbannais ont mené de 16 points avant de s'écrouler en seconde période. Ils bouclent la phase aller à la dernière place (4-15).", fichier: "articles/asvel-barcelone-85-93-dixieme-defaite.html" },
     { date: "2026-12-20", rubrique: "Match", titre: "L'ASVEL fait tomber Nanterre (80-74), Fodzo Dada en patron", resume: "Après neuf revers de suite en EuroLeague, les Villeurbannais se relancent en Betclic ÉLITE face au dauphin du championnat. Marc-Owen Fodzo Dada signe 15 points et 21 d'évaluation.", fichier: "articles/asvel-nanterre-80-74-victoire-fodzo-dada-mvp.html" },
     { date: "2026-12-19", rubrique: "Espoirs", titre: "Espoirs : l'ASVEL cède face à Nanterre (70-78), Sanz et Sylves au niveau", resume: "Battus à l'Astroballe lors de la 13e journée, les Espoirs villeurbannais ont pu compter sur Lorenz Sanz (20 points) et un double-double de Noha Sylves.", fichier: "articles/espoirs-asvel-nanterre-70-78-sanz-sylves.html" },
     { date: "2026-12-16", rubrique: "Analyse", titre: "Budget, départs, blessures : comment l'ASVEL en est arrivée là", resume: "Un budget passé de 59 à 24 millions, quatre recrues parties, une infirmerie pleine : retour sur six mois qui ont plongé l'ASVEL en bas de l'EuroLeague.", fichier: "articles/comment-asvel-en-est-arrivee-la-budget-departs-blessures.html" },
