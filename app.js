@@ -133,3 +133,60 @@
     else if (navigator.clipboard) { navigator.clipboard.writeText(data.url); }
   };
 })();
+
+/* ---------- Animations : intro au chargement + apparition au défilement ---------- */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Intro : une seule fois par visite (session)
+  if (root.classList.contains('an-intro')) {
+    var box = document.createElement('div');
+    box.id = 'an-intro';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<div class="an-i-in"><div class="an-i-logo"><span>ASVEL</span><span class="an-i-news">NEWS</span></div>' +
+      '<div class="an-i-tag">L’actu de l’ASVEL, chaque jour</div></div>';
+    document.body.appendChild(box);
+    root.classList.remove('an-intro');
+    try { sessionStorage.setItem('an-intro', '1'); } catch (e) {}
+    var done = false;
+    var close = function () {
+      if (done) return; done = true;
+      box.classList.add('an-out');
+      startReveal(true);
+      setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 800);
+    };
+    box.addEventListener('click', close);
+    setTimeout(close, 1900);
+  } else {
+    startReveal(false);
+  }
+
+  function startReveal(afterIntro) {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var sel = 'main section, main article, main .aside-block, main .countdown, main .stories > *, main table, main figure, main .card, main .lead, footer';
+    var all = Array.prototype.slice.call(document.querySelectorAll(sel));
+    var targets = all.filter(function (el) {
+      if (el.matches('.stories > *')) return true;
+      for (var p = el.parentElement; p; p = p.parentElement) { if (all.indexOf(p) !== -1) return false; }
+      return true;
+    });
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('an-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    var i = 0;
+    targets.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var visible = r.top < vh && r.bottom > 0;
+      if (visible && !afterIntro) return; // déjà à l'écran : on n'y touche pas (pas de clignotement)
+      el.classList.add('an-reveal');
+      if (visible) { el.style.setProperty('--an-d', (0.15 + 0.08 * i++) + 's'); }
+      else if (el.matches('.stories > *')) { el.style.setProperty('--an-d', (0.08 * (Array.prototype.indexOf.call(el.parentNode.children, el) % 4)) + 's'); }
+      io.observe(el);
+    });
+  }
+})();

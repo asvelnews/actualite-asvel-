@@ -243,3 +243,52 @@ header:not(.header):not(.site-header):not(.masthead) .logo {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ========== ANIMATIONS (intro + apparition au défilement) ========== */
+/* Écran noir posé tout de suite, avant l'intro (sécurité : disparaît seul après 3 s) */
+html.an-intro::before {
+  content: ''; position: fixed; inset: 0; z-index: 99998; background: #0a0a0a;
+  animation: an-cover-off 0.01s linear 3s forwards;
+}
+html.an-intro, html.an-intro body { overflow: hidden; }
+@keyframes an-cover-off { to { opacity: 0; visibility: hidden; } }
+
+#an-intro {
+  position: fixed; inset: 0; z-index: 99999; background: #0a0a0a;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  cursor: pointer; transition: transform 0.75s cubic-bezier(.77,0,.18,1);
+}
+#an-intro.an-out { transform: translateY(-100%); }
+#an-intro::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--an-red);
+  transform: scaleX(0); transform-origin: left; animation: an-bar 1.5s cubic-bezier(.6,0,.2,1) 0.1s forwards;
+}
+.an-i-in { text-align: center; }
+.an-i-logo {
+  display: inline-flex; align-items: center; gap: 0.18em; overflow: hidden;
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; font-size: clamp(3.2rem, 11vw, 8rem);
+  line-height: 1.1; letter-spacing: 0.04em; color: #fff; text-transform: uppercase;
+}
+.an-i-logo > span { display: inline-block; transform: translateY(110%); animation: an-up 0.7s cubic-bezier(.2,.8,.2,1) forwards; }
+.an-i-logo .an-i-news {
+  background: var(--an-red); color: #fff; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-style: italic; font-weight: 800; font-size: 0.62em; letter-spacing: 0.14em; padding: 0.08em 0.28em 0.04em;
+  animation-delay: 0.25s;
+}
+.an-i-tag {
+  margin-top: 0.9rem; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700;
+  font-size: clamp(0.95rem, 2.6vw, 1.3rem); letter-spacing: 0.32em; text-transform: uppercase; color: var(--an-gold);
+  opacity: 0; animation: an-fade 0.6s ease 0.65s forwards;
+}
+@keyframes an-up { to { transform: translateY(0); } }
+@keyframes an-fade { to { opacity: 1; } }
+@keyframes an-bar { to { transform: scaleX(1); } }
+
+/* Apparition au défilement */
+.an-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--an-d, 0s); }
+.an-reveal.an-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.an-intro::before, #an-intro { display: none !important; }
+  .an-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
