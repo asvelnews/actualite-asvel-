@@ -37,7 +37,7 @@
 
 window.ASVEL = {
 
-  miseAJour: "2026-12-26",
+  miseAJour: "2026-12-27",
 
   /* MODE NOËL : neige, guirlande et bonnet sur le logo (true = activé). */
   modeNoel: false,
@@ -97,7 +97,7 @@ window.ASVEL = {
     { date: "2026-12-17", competition: "EuroLeague", domicile: true, adversaire: "Dubai Basketball", salle: "Astroballe", heure: "20h00", asvel: 85, adverse: 101, journee: 18 },
     { date: "2026-12-20", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nanterre 92", salle: "Astroballe", heure: "16h30", asvel: 80, adverse: 74, journee: 13 },
     { date: "2026-12-22", competition: "EuroLeague", domicile: true, adversaire: "FC Barcelone", salle: "LDLC Arena", heure: "20h00", asvel: 85, adverse: 93, journee: 19 },
-    { date: "2026-12-26", competition: "Betclic ÉLITE", domicile: true, adversaire: "Dijon", salle: "Astroballe", heure: "20h30", asvel: null, adverse: null, journee: 14 },
+    { date: "2026-12-26", competition: "Betclic ÉLITE", domicile: true, adversaire: "Dijon", salle: "Astroballe", heure: "20h30", asvel: 77, adverse: 86, journee: 14 },
     { date: "2026-12-28", competition: "Betclic ÉLITE", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Le Colisée, Chalon", heure: "18h30", asvel: null, adverse: null, journee: 15 },
     { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", heure: "20h00", asvel: null, adverse: null, journee: 20 },
     { date: "2027-01-08", competition: "EuroLeague", domicile: false, adversaire: "Étoile Rouge Belgrade", salle: "Štark Arena, Belgrade", heure: "20h00", asvel: null, adverse: null, journee: 21 },
@@ -138,25 +138,26 @@ window.ASVEL = {
   ],
 
   /* ---------- CLASSEMENT BETCLIC ÉLITE ---------- */
-  classementBetclicDate: "20 décembre 2026 (13e journée, après ASVEL – Nanterre)",
+  classementBetclicDate: "26 décembre 2026 (14e journée en cours, après ASVEL – Dijon)",
   classementBetclic: [
-    { equipe: "Paris Basketball", joues: 12, victoires: 11, defaites: 1, pointsPour: 1183, pointsContre: 1031 },
+    { equipe: "Paris Basketball", joues: 14, victoires: 13, defaites: 1, pointsPour: 1400, pointsContre: 1191 },
     { equipe: "Le Mans", joues: 13, victoires: 10, defaites: 3, pointsPour: 1275, pointsContre: 1157 },
-    { equipe: "Dijon", joues: 11, victoires: 8, defaites: 3, pointsPour: 1022, pointsContre: 935 },
+    { equipe: "Dijon", joues: 14, victoires: 10, defaites: 4, pointsPour: 1276, pointsContre: 1181 },
     { equipe: "Nanterre", joues: 13, victoires: 9, defaites: 4, pointsPour: 1157, pointsContre: 1053 },
-    { equipe: "LDLC ASVEL", joues: 12, victoires: 8, defaites: 4, pointsPour: 1081, pointsContre: 1070 },
-    { equipe: "Roanne", joues: 12, victoires: 8, defaites: 4, pointsPour: 989, pointsContre: 965 },
-    { equipe: "Strasbourg", joues: 13, victoires: 7, defaites: 6, pointsPour: 1096, pointsContre: 1138 },
+    { equipe: "Roanne", joues: 14, victoires: 9, defaites: 5, pointsPour: 1150, pointsContre: 1150 },
+    { equipe: "LDLC ASVEL", joues: 13, victoires: 8, defaites: 5, pointsPour: 1158, pointsContre: 1156 },
+    { equipe: "Strasbourg", joues: 14, victoires: 8, defaites: 6, pointsPour: 1176, pointsContre: 1210 },
     { equipe: "Cholet", joues: 13, victoires: 7, defaites: 6, pointsPour: 1070, pointsContre: 1113 },
-    { equipe: "Chalon-sur-Saône", joues: 12, victoires: 6, defaites: 6, pointsPour: 1117, pointsContre: 1054 },
-    { equipe: "Nancy", joues: 12, victoires: 4, defaites: 8, pointsPour: 991, pointsContre: 1013 },
-    { equipe: "Boulazac", joues: 12, victoires: 4, defaites: 8, pointsPour: 988, pointsContre: 1044 },
+    { equipe: "Chalon-sur-Saône", joues: 13, victoires: 6, defaites: 7, pointsPour: 1202, pointsContre: 1143 },
     { equipe: "Bourg-en-Bresse", joues: 12, victoires: 4, defaites: 8, pointsPour: 1055, pointsContre: 1092 },
-    { equipe: "Pau-Lacq-Orthez", joues: 12, victoires: 3, defaites: 9, pointsPour: 982, pointsContre: 1058 },
-    { equipe: "Limoges", joues: 12, victoires: 3, defaites: 9, pointsPour: 1025, pointsContre: 1078 },
-    { equipe: "Gravelines-Dunkerque", joues: 12, victoires: 3, defaites: 9, pointsPour: 993, pointsContre: 1103 },
-    { equipe: "Saint-Quentin", joues: 13, victoires: 3, defaites: 10, pointsPour: 1129, pointsContre: 1249 },
+    { equipe: "Nancy", joues: 13, victoires: 4, defaites: 9, pointsPour: 1063, pointsContre: 1093 },
+    { equipe: "Limoges", joues: 13, victoires: 4, defaites: 9, pointsPour: 1112, pointsContre: 1155 },
+    { equipe: "Pau-Lacq-Orthez", joues: 13, victoires: 4, defaites: 9, pointsPour: 1060, pointsContre: 1117 },
+    { equipe: "Boulazac", joues: 13, victoires: 4, defaites: 9, pointsPour: 1047, pointsContre: 1122 },
+    { equipe: "Gravelines-Dunkerque", joues: 13, victoires: 3, defaites: 10, pointsPour: 1070, pointsContre: 1190 },
+    { equipe: "Saint-Quentin", joues: 14, victoires: 3, defaites: 11, pointsPour: 1221, pointsContre: 1369 },
   ],
+
 
   /* ---------- CLASSEMENT EUROLEAGUE ---------- */
   classementEuroLeagueDate: "23 décembre 2026 (après la 19e journée, mi-saison)",

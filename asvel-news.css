@@ -346,3 +346,13 @@ html.ny-lock, html.ny-lock body { overflow: hidden; }
 .ny-close { position: absolute; top: 16px; right: 16px; z-index: 2; padding: 0.55rem 0.9rem; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; background: rgba(0,0,0,0.5); color: #fff;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .ny-close:hover { background: #fff; color: #000; }
+
+/* Feu d'artifice : décor dessiné dans le canvas, compte à rebours */
+.ny-show::after { display: none; }
+.ny-show .ny-scene { pointer-events: none; }
+.ny-count { position: absolute; left: 0; right: 0; top: 34%; transform: translateY(-50%); text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s; z-index: 1; }
+.ny-count.on { opacity: 1; }
+.ny-count b { display: inline-block; font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(6rem, 26vw, 16rem); line-height: 1; color: #fff; text-shadow: 0 0 40px rgba(43,194,107,.9), 0 0 90px rgba(43,194,107,.5); }
+.ny-count b.go { font-size: clamp(2.6rem, 9vw, 7rem); color: #ffd56b; text-shadow: 0 0 40px rgba(255,190,80,.9); letter-spacing: .03em; }
+.ny-count.pop b { animation: nyPop .9s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes nyPop { 0% { transform: scale(2.2); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1); opacity: .95; } }
