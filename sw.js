@@ -5,7 +5,7 @@
    Contrôle de version : incrémenter SW_VERSION à chaque déploiement. */
 'use strict';
 
-var SW_VERSION = 2;
+var SW_VERSION = 3;
 
 try { importScripts('data.js'); } catch (e) {}
 
