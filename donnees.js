@@ -95,19 +95,19 @@ window.ASVEL = {
     { date: "2026-12-13", competition: "Betclic ÉLITE", domicile: true, adversaire: "Paris Basketball", salle: "Astroballe", asvel: 89, adverse: 108, journee: 11 },
     { date: "2026-12-15", competition: "EuroLeague", domicile: false, adversaire: "Virtus Bologne", salle: "Unipol Hall (Bologne)", heure: "20h30", asvel: 83, adverse: 96, journee: 17 },
     { date: "2026-12-17", competition: "EuroLeague", domicile: true, adversaire: "Dubai Basketball", salle: "Astroballe", heure: "20h00", asvel: 85, adverse: 101, journee: 18 },
-    { date: "2026-12-20", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nanterre 92", salle: "Astroballe", heure: "16h30", asvel: 80, adverse: 74, journee: 12 },
+    { date: "2026-12-20", competition: "Betclic ÉLITE", domicile: true, adversaire: "Nanterre 92", salle: "Astroballe", heure: "16h30", asvel: 80, adverse: 74, journee: 13 },
     { date: "2026-12-22", competition: "EuroLeague", domicile: true, adversaire: "FC Barcelone", salle: "LDLC Arena", heure: "20h00", asvel: 85, adverse: 93, journee: 19 },
     { date: "2026-12-26", competition: "Betclic ÉLITE", domicile: true, adversaire: "Dijon", salle: "Astroballe", heure: "20h30", asvel: 77, adverse: 86, journee: 14 },
     { date: "2026-12-28", competition: "Betclic ÉLITE", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Le Colisée, Chalon", heure: "18h30", asvel: 80, adverse: 87, journee: 13, note: "a.p." },
     { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", heure: "20h00", asvel: null, adverse: null, journee: 20 },
     { date: "2027-01-08", competition: "EuroLeague", domicile: false, adversaire: "Étoile Rouge Belgrade", salle: "Štark Arena, Belgrade", heure: "20h00", asvel: null, adverse: null, journee: 21 },
-    { date: "2027-01-10", competition: "Betclic ÉLITE", domicile: false, adversaire: "Boulazac", salle: "Le Palio, Boulazac", heure: "16h30", asvel: null, adverse: null, journee: 15 },
-    { date: "2027-01-12", competition: "EuroLeague", domicile: true, adversaire: "Zalgiris Kaunas", salle: "LDLC Arena", heure: "20h00", asvel: null, adverse: null, journee: 22 },
-    { date: "2027-01-14", competition: "EuroLeague", domicile: false, adversaire: "Olimpia Milan", salle: "Unipol Forum, Milan", heure: "20h30", asvel: null, adverse: null, journee: 23 },
-    { date: "2027-01-16", competition: "Betclic ÉLITE", domicile: false, adversaire: "Paris Basketball", salle: "Accor Arena, Paris", heure: "20h30", asvel: null, adverse: null, journee: 16 },
-    { date: "2027-01-21", competition: "EuroLeague", domicile: false, adversaire: "Valence", salle: "Roig Arena, Valence", heure: "20h00", asvel: null, adverse: null, journee: 24 },
-    { date: "2027-01-23", competition: "Betclic ÉLITE", domicile: true, adversaire: "Strasbourg", salle: "Astroballe", heure: "20h30", asvel: null, adverse: null, journee: 17 },
-    { date: "2027-01-29", competition: "EuroLeague", domicile: true, adversaire: "Hapoel Tel Aviv", salle: "Astroballe", heure: "20h00", asvel: null, adverse: null, journee: 25 },
+    { date: "2027-01-10", competition: "Betclic ÉLITE", domicile: false, adversaire: "Boulazac", salle: "Le Palio, Boulazac", asvel: null, adverse: null, journee: 15 },
+    { date: "2027-01-12", competition: "EuroLeague", domicile: true, adversaire: "Zalgiris Kaunas", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-14", competition: "EuroLeague", domicile: false, adversaire: "Olimpia Milan", salle: "Unipol Forum, Milan", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-16", competition: "Betclic ÉLITE", domicile: false, adversaire: "Paris Basketball", salle: "Halle Georges-Carpentier, Paris", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-22", competition: "EuroLeague", domicile: false, adversaire: "Valence", salle: "Roig Arena, Valence", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-23", competition: "Betclic ÉLITE", domicile: true, adversaire: "Strasbourg", salle: "Astroballe", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-29", competition: "EuroLeague", domicile: true, adversaire: "Hapoel Tel Aviv", salle: "Astroballe", asvel: null, adverse: null, journee: null },
     { date: "2027-01-31", competition: "Betclic ÉLITE", domicile: false, adversaire: "Bourg-en-Bresse", salle: "Ekinox, Bourg", asvel: null, adverse: null, journee: null },
     { date: "2027-02-03", competition: "EuroLeague", domicile: false, adversaire: "FC Barcelone", salle: "Palau Blaugrana, Barcelone", asvel: null, adverse: null, journee: null },
     { date: "2027-02-05", competition: "EuroLeague", domicile: true, adversaire: "Fenerbahçe", salle: "Astroballe", asvel: null, adverse: null, journee: null },
@@ -138,7 +138,7 @@ window.ASVEL = {
   ],
 
   /* ---------- CLASSEMENT BETCLIC ÉLITE ---------- */
-  classementBetclicDate: "29 décembre 2026 (après la 14e journée et Chalon – ASVEL)",
+  classementBetclicDate: "28 décembre 2026 (après Chalon – ASVEL, match en retard de la 13e journée)",
   classementBetclic: [
     { equipe: "Paris Basketball", joues: 14, victoires: 13, defaites: 1, pointsPour: 1400, pointsContre: 1191 },
     { equipe: "Le Mans", joues: 14, victoires: 11, defaites: 3, pointsPour: 1360, pointsContre: 1237 },
@@ -271,7 +271,7 @@ window.ASVEL = {
   ],
 
   /* ---------- CLASSEMENT ESPOIRS ÉLITE ---------- */
-  classementEspoirsDate: "29 décembre 2026 (13 journées jouées, reprise le 9 janvier)",
+  classementEspoirsDate: "20 décembre 2026 (après la 13e journée)",
   classementEspoirs: [
     { equipe: "Le Mans", joues: 13, victoires: 12, defaites: 1, pointsPour: 1127, pointsContre: 919 },
     { equipe: "Cholet", joues: 13, victoires: 11, defaites: 2, pointsPour: 1151, pointsContre: 891 },
