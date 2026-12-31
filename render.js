@@ -9,6 +9,9 @@
   var MC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var J = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
   var BASE = document.documentElement.getAttribute('data-base') || '';
+  // liens propres, sans « .html » (le site en ligne les comprend ; en local on garde .html)
+  var LOCAL = location.protocol === 'file:';
+  function clean(p) { p = String(p || ''); return LOCAL ? p : p.replace(/(^|\/)index\.html(?=$|[#?])/, '$1').replace(/\.html(?=$|[#?])/, ''); }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -50,7 +53,7 @@
     var h = '';
     if (UPCOMING[0]) {
       var n = UPCOMING[0];
-      h += '<a class="score" href="' + BASE + 'calendrier.html"><small>Prochain · ' + shortDate(n.date) + '</small><span>' +
+      h += '<a class="score" href="' + BASE + clean('calendrier.html') + '"><small>Prochain · ' + shortDate(n.date) + '</small><span>' +
         esc(matchup(n)) + ' · <b>' + esc(n.competition) + '</b></span></a>';
     }
     PLAYED.slice(-8).reverse().forEach(function (m) {
@@ -160,7 +163,7 @@
     var list = (D.effectif || []).slice().sort(function (a, b) {
       var pa = POSTES.indexOf(a.poste), pb = POSTES.indexOf(b.poste);
       if (pa < 0) pa = 99; if (pb < 0) pb = 99;
-      return pa - pb || a.numero - b.numero;
+      return pa - pb || (a.numero == null ? 999 : a.numero) - (b.numero == null ? 999 : b.numero);
     });
     function taille(p) { return p.taille ? (p.taille / 100).toFixed(2).replace('.', ',') + ' m' : '—'; }
     var GROUPES = [['Meneurs', ['Meneur']], ['Arrières', ['Arrière']], ['Ailiers', ['Ailier']],
@@ -182,7 +185,7 @@
     function draw() {
       var arr = list.map(function (p, i) { return { p: p, i: i }; }).filter(function (o) { return filt === 'all' || groupe(o.p) === filt; });
       if (mode === 'taille') arr.sort(function (a, b) { return (b.p.taille || 0) - (a.p.taille || 0); });
-      if (mode === 'numero') arr.sort(function (a, b) { return a.p.numero - b.p.numero; });
+      if (mode === 'numero') arr.sort(function (a, b) { return (a.p.numero == null ? 999 : a.p.numero) - (b.p.numero == null ? 999 : b.p.numero); });
       if (mode === 'nom') arr.sort(function (a, b) { return a.p.nom.localeCompare(b.p.nom, 'fr'); });
       var rows = '', cur = '';
       arr.forEach(function (o) {
@@ -192,7 +195,7 @@
           var n = arr.filter(function (x) { return groupe(x.p) === g; }).length;
           rows += '<tr class="month-row"><td colspan="5">' + g + ' <span class="comp">(' + n + ')</span></td></tr>';
         }
-        rows += '<tr><td class="num"><b>' + esc(p.numero) + '</b></td><td class="team"><button type="button" class="player-link" data-i="' + o.i + '">' + esc(p.nom) +
+        rows += '<tr><td class="num"><b>' + esc(p.numero == null ? '–' : p.numero) + '</b></td><td class="team"><button type="button" class="player-link" data-i="' + o.i + '">' + esc(p.nom) +
           '</button></td><td>' + esc(p.poste) + '</td><td class="num">' + taille(p) + '</td><td class="hide-sm">' + (esc(p.nationalite) || '—') + '</td></tr>';
       });
       tbody.innerHTML = rows;
@@ -235,7 +238,7 @@
     if (!list.length) { el.innerHTML = '<p class="empty">Aucun départ en cours de saison.</p>'; return; }
     el.innerHTML = '<ul class="list-plain">' + list.map(function (x) {
       return '<li><b>' + shortDate(x.date) + '</b><span><strong>' + esc(x.nom) + '</strong> · ' + esc(x.texte) +
-        (x.lien ? ' <a href="' + BASE + esc(x.lien) + '">Lire</a>' : '') + '</span></li>';
+        (x.lien ? ' <a href="' + BASE + esc(clean(x.lien)) + '">Lire</a>' : '') + '</span></li>';
     }).join('') + '</ul>';
   }
 
@@ -319,13 +322,13 @@
   var ARTS = (D.articles || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   function lead(el) {
     var a = ARTS[0]; if (!a) return;
-    el.innerHTML = '<span class="kicker">À la une · ' + esc(a.rubrique) + '</span><h2><a href="' + BASE + esc(a.fichier) + '">' + esc(a.titre) +
+    el.innerHTML = (a.image ? '<a class="lead-img" href="' + BASE + esc(clean(a.fichier)) + '"><img src="' + BASE + esc(a.image) + '" alt="" width="1600" height="900"></a>' : '') + '<span class="kicker">À la une · ' + esc(a.rubrique) + '</span><h2><a href="' + BASE + esc(clean(a.fichier)) + '">' + esc(a.titre) +
       '</a></h2><p>' + esc(a.resume) + '</p><span class="byline">' + longDate(a.date) + '</span>';
   }
   function stories(el) {
     var n = +el.getAttribute('data-limit') || 8;
     el.innerHTML = ARTS.slice(1, n + 1).map(function (a) {
-      return '<article class="story"><span class="kicker">' + esc(a.rubrique) + '</span><h3><a href="' + BASE + esc(a.fichier) + '">' + esc(a.titre) +
+      return '<article class="story"><span class="kicker">' + esc(a.rubrique) + '</span><h3><a href="' + BASE + esc(clean(a.fichier)) + '">' + esc(a.titre) +
         '</a></h3><p>' + esc(a.resume) + '</p><span class="byline">' + longDate(a.date) + '</span></article>';
     }).join('');
   }
@@ -337,7 +340,7 @@
     if (!list.length) { el.innerHTML = '<p class="empty">Pas encore d’article dans cette rubrique.</p>'; return; }
     el.innerHTML = list.map(function (a) {
       return '<article class="newsrow" data-cat="' + esc(a.rubrique) + '" data-text="' + esc((a.titre + ' ' + a.resume).toLowerCase()) + '"><time>' +
-        longDate(a.date) + '</time><div><span class="kicker">' + esc(a.rubrique) + '</span><h3><a href="' + BASE + esc(a.fichier) + '">' + esc(a.titre) +
+        longDate(a.date) + '</time><div><span class="kicker">' + esc(a.rubrique) + '</span><h3><a href="' + BASE + esc(clean(a.fichier)) + '">' + esc(a.titre) +
         '</a></h3><p>' + esc(a.resume) + '</p></div></article>';
     }).join('');
   }

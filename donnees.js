@@ -188,6 +188,9 @@ window.ASVEL = {
      taille en cm ; parcours et palmares = listes de lignes entre [ ]
      (clic sur un joueur = fiche détaillée)                              */
   effectif: [
+    { numero: null, nom: "Patrick Baldwin Jr", poste: "Ailier / Ailier fort", taille: 208, nationalite: "États-Unis", naissance: "18 novembre 2002",
+      parcours: ["Université : Milwaukee (2021-2022)", "2022-2023 : Golden State Warriors (NBA)", "2023-2025 : Washington Wizards (NBA)", "2025-2026 : Los Angeles Clippers, Philadelphia 76ers, Sacramento Kings (NBA)", "2026 : Étoile Rouge de Belgrade", "Depuis décembre 2026 : ASVEL (pige de 2 mois)"],
+      palmares: ["Champion du monde U19 avec les États-Unis (2021)", "28e choix de la Draft NBA 2022"] },
     { numero: 1, nom: "Marc-Owen Fodzo Dada", poste: "Meneur", taille: 187, nationalite: "France",
       parcours: ["Depuis 2026 : ASVEL"],
       palmares: [] },
@@ -322,7 +325,8 @@ window.ASVEL = {
      rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
-    { date: "2026-12-31", rubrique: "Bilan", titre: "Bilan 2026 : l'année folle de l'ASVEL, de Cholet à Patrick Baldwin Jr", resume: "Élimination en quarts face à Cholet, Tony Parker sur le banc, budget divisé par deux, mercato XXL, crise en EuroLeague et frères Buss : retour sur l'année 2026 de la LDLC ASVEL.", fichier: "articles/bilan-2026-asvel-annee-saison.html" },
+    { date: "2026-12-31", rubrique: "Mercato", titre: "Officiel : Patrick Baldwin Jr rejoint l'ASVEL pour deux mois", resume: "Ancien premier tour de Draft NBA, l'ailier américain de 24 ans arrive de l'Étoile Rouge de Belgrade pour une pige de deux mois. Il doit apporter le tir extérieur qui manque à Villeurbanne.", fichier: "articles/patrick-baldwin-jr-officiel-asvel.html", image: "img/covers/patrick-baldwin-jr-officiel-asvel.jpg" },
+    { date: "2026-12-31", rubrique: "Bilan", titre: "Bilan 2026 : l'année folle de l'ASVEL, de Cholet à Patrick Baldwin Jr", resume: "Élimination en quarts face à Cholet, Tony Parker sur le banc, budget divisé par deux, mercato XXL, crise en EuroLeague et frères Buss : retour sur l'année 2026 de la LDLC ASVEL.", fichier: "articles/bilan-2026-asvel-annee-saison.html", image: "img/covers/bilan-2026-asvel-annee-saison.jpg" },
     { date: "2026-12-22", rubrique: "Match", titre: "L'ASVEL laisse filer le Barça (85-93), dixième revers de suite en EuroLeague", resume: "Devant une LDLC Arena pleine, les Villeurbannais ont mené de 16 points avant de s'écrouler en seconde période. Ils bouclent la phase aller à la dernière place (4-15).", fichier: "articles/asvel-barcelone-85-93-dixieme-defaite.html" },
     { date: "2026-12-20", rubrique: "Match", titre: "L'ASVEL fait tomber Nanterre (80-74), Fodzo Dada en patron", resume: "Après neuf revers de suite en EuroLeague, les Villeurbannais se relancent en Betclic ÉLITE face au dauphin du championnat. Marc-Owen Fodzo Dada signe 15 points et 21 d'évaluation.", fichier: "articles/asvel-nanterre-80-74-victoire-fodzo-dada-mvp.html" },
     { date: "2026-12-19", rubrique: "Espoirs", titre: "Espoirs : l'ASVEL cède face à Nanterre (70-78), Sanz et Sylves au niveau", resume: "Battus à l'Astroballe lors de la 13e journée, les Espoirs villeurbannais ont pu compter sur Lorenz Sanz (20 points) et un double-double de Noha Sylves.", fichier: "articles/espoirs-asvel-nanterre-70-78-sanz-sylves.html" },
