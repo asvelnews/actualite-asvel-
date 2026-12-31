@@ -356,3 +356,37 @@ html.ny-lock, html.ny-lock body { overflow: hidden; }
 .ny-count b.go { font-size: clamp(2.6rem, 9vw, 7rem); color: #ffd56b; text-shadow: 0 0 40px rgba(255,190,80,.9); letter-spacing: .03em; }
 .ny-count.pop b { animation: nyPop .9s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes nyPop { 0% { transform: scale(2.2); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1); opacity: .95; } }
+
+/* ========== Articles : partage, suivre, à lire aussi ========== */
+.xt-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 26px; }
+.xt-share[data-where="bas"] { margin: 34px 0 18px; padding-top: 20px; border-top: 1px solid var(--line, #ddd); }
+.xt-lab { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: #666; margin-right: 4px; }
+.article .xt-btn, .xt-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; min-width: 38px; padding: 0 10px; justify-content: center; border: 1px solid #111; background: #fff; color: #111; text-decoration: none; cursor: pointer; font: inherit; transition: background .15s, color .15s; }
+.xt-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.xt-btn:hover, .xt-btn:focus-visible { background: #111; color: #fff; }
+.xt-copy span { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.xt-follow { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; background: #0a0a0a; color: #fff; padding: 22px 24px; border-left: 6px solid var(--an-red, #B5121B); margin: 10px 0 40px; }
+.xt-follow b { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 1.45rem; text-transform: uppercase; letter-spacing: 0.01em; }
+.article .xt-follow p { margin: 4px 0 0; font-size: 1rem; color: #ccc; line-height: 1.4; }
+.xt-follow strong { color: var(--an-gold, #E8C468); }
+.xt-soc { display: flex; flex-wrap: wrap; gap: 8px; }
+.article .xt-soc a, .xt-soc a { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; background: #fff; color: #111; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.95rem; }
+.xt-soc a svg { width: 17px; height: 17px; fill: currentColor; }
+.xt-soc a:hover { background: var(--an-red, #B5121B); color: #fff; }
+.xt-related { margin: 0 0 20px; }
+.article .xt-related h2 { margin: 0 0 14px; padding-top: 14px; border-top: 4px solid #111; }
+.xt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; }
+.article .xt-card, .xt-card { display: block; padding: 14px 0; border-bottom: 1px solid var(--line, #ddd); color: #111; text-decoration: none; }
+.xt-card .kicker { display: block; font-size: 12px; margin-bottom: 4px; }
+.xt-card b { display: block; font-size: 1.15rem; line-height: 1.25; }
+.xt-card:hover b { color: var(--an-red, #B5121B); }
+.xt-card small { display: block; margin-top: 6px; color: #777; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.article .xt-all { margin-top: 14px; font-size: 1rem; }
+.article .xt-all a { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
+@media (max-width: 700px) { .xt-grid { grid-template-columns: 1fr; } .xt-follow { padding: 18px; } }
+
+/* ========== Images de couverture ========== */
+.article .cover img { display: block; }
+.lead-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0a0a0a; }
+.lead-img { display: block; margin-bottom: 16px; }
+.lead-img:hover img { opacity: .92; }

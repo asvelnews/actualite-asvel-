@@ -1,3 +1,12 @@
+/* ---------- Adresse propre : jamais de « index » ni de « .html » dans la barre d'adresse ---------- */
+(function () {
+  try {
+    if (location.protocol === 'file:' || !window.history || !history.replaceState) return;
+    var p = location.pathname, q = p.replace(/\/index\.html$/, '/').replace(/\/index$/, '/').replace(/\.html$/, '');
+    if (q !== p) history.replaceState(history.state, '', q + location.search + location.hash);
+  } catch (e) {}
+})();
+
 /* ASVEL NEWS — scripts du site */
 (function () {
   'use strict';
@@ -1006,4 +1015,93 @@
     ov.querySelector('.ny-close').addEventListener('click', close);
     document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
   }
+})();
+
+/* ---------- Articles : partage, à lire aussi, suivre ASVEL NEWS ---------- */
+(function () {
+  'use strict';
+  var art = document.querySelector('main article.article');
+  if (!art || art.getAttribute('data-extras') === 'off') return;
+  var D = window.ASVEL || {}, BASE = document.documentElement.getAttribute('data-base') || '';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var canon = document.querySelector('link[rel="canonical"]');
+  var url = canon ? canon.href : location.href.split('#')[0];
+  var h1 = art.querySelector('h1'), title = h1 ? h1.textContent.trim() : document.title;
+  var file = 'articles/' + location.pathname.split('/').pop().replace(/\.html$/, '') + '.html';
+  var M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var longDate = function (d) { var q = String(d).split('-'); return q.length === 3 ? (+q[2]) + ' ' + M[+q[1] - 1] + ' ' + q[0] : M[+q[1] - 1] + ' ' + q[0]; };
+  var ICON = {
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.6 22H3.5l7.3-8.3L1 2h6.2l4.3 5.7L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>',
+    ln: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3 1.4 1.4 1.3-1.3a2 2 0 1 1 2.9 2.9l-3 3a2 2 0 0 1-2.9 0l-1.4 1.4zm2.8-2.8a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3-1.4-1.4-1.3 1.3a2 2 0 1 1-2.9-2.9l3-3a2 2 0 0 1 2.9 0l1.4-1.4z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1zM12 2c-2.7 0-3.1 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg>',
+    tk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7z"/></svg>'
+  };
+  function shareBar(where) {
+    var t = encodeURIComponent(title), u = encodeURIComponent(url);
+    var bar = document.createElement('div'); bar.className = 'xt-share'; bar.setAttribute('data-where', where);
+    bar.innerHTML = '<span class="xt-lab">Partager</span>' +
+      '<a class="xt-btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + t + '&url=' + u + '&via=asvel_news" aria-label="Partager sur X">' + ICON.x + '</a>' +
+      '<a class="xt-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + t + '%20' + u + '" aria-label="Partager sur WhatsApp">' + ICON.wa + '</a>' +
+      '<a class="xt-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" aria-label="Partager sur Facebook">' + ICON.fb + '</a>' +
+      '<button class="xt-btn xt-copy" type="button" aria-label="Copier le lien">' + ICON.ln + '<span>Copier le lien</span></button>';
+    var cp = bar.querySelector('.xt-copy');
+    cp.addEventListener('click', function () {
+      if (navigator.share && matchMedia('(max-width: 700px)').matches) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      var done = function () { cp.querySelector('span').textContent = 'Lien copié !'; setTimeout(function () { cp.querySelector('span').textContent = 'Copier le lien'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () {}); else { window.prompt('Copiez le lien :', url); }
+    });
+    return bar;
+  }
+  var meta = art.querySelector('.cover') || art.querySelector('.meta');
+  if (meta) meta.parentNode.insertBefore(shareBar('haut'), meta.nextSibling);
+
+  var end = document.createDocumentFragment();
+  end.appendChild(shareBar('bas'));
+  var follow = document.createElement('aside'); follow.className = 'xt-follow';
+  follow.innerHTML = '<div><b>Ne ratez plus rien de l’ASVEL</b><p>Résultats, stats, mercato et Espoirs : suivez <strong>@asvel_news</strong> au quotidien.</p></div>' +
+    '<div class="xt-soc"><a target="_blank" rel="noopener" href="https://www.instagram.com/asvel_news/">' + ICON.ig + 'Instagram</a>' +
+    '<a target="_blank" rel="noopener" href="https://x.com/asvel_news">' + ICON.x + 'X</a>' +
+    '<a target="_blank" rel="noopener" href="https://www.tiktok.com/@asvel_news">' + ICON.tk + 'TikTok</a></div>';
+  end.appendChild(follow);
+
+  var arts = (D.articles || []).filter(function (a) { return a.fichier !== file; });
+  var me = (D.articles || []).filter(function (a) { return a.fichier === file; })[0];
+  var stop = /^(asvel|ldlc|apres|avec|pour|dans|leur|cette|contre|face|sous|plus|tout|toute|saison|officiel|officielle|villeurbanne|villeurbannais)$/;
+  var words = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3 && !stop.test(w); }); };
+  var mine = words((me ? me.titre + ' ' + me.resume : title));
+  var scored = arts.map(function (a, i) {
+    var w = words(a.titre + ' ' + a.resume), s = 0;
+    mine.forEach(function (x) { if (w.indexOf(x) > -1) s += 2; });
+    if (me && a.rubrique === me.rubrique) s += 1;
+    return { a: a, s: s, d: a.date };
+  }).sort(function (x, y) { return y.s - x.s || (x.d < y.d ? 1 : -1); });
+  var pick = scored.slice(0, 2).map(function (x) { return x.a; });
+  var recent = arts.slice().sort(function (x, y) { return x.date < y.date ? 1 : -1; });
+  for (var i = 0; pick.length < 4 && i < recent.length; i++) if (pick.indexOf(recent[i]) < 0) pick.push(recent[i]);
+  if (pick.length) {
+    var rel = document.createElement('section'); rel.className = 'xt-related';
+    rel.innerHTML = '<h2>À lire aussi</h2><div class="xt-grid">' + pick.map(function (a) {
+      return '<a class="xt-card" href="' + BASE + esc(location.protocol === 'file:' ? a.fichier : a.fichier.replace(/\.html$/, '')) + '"><span class="kicker">' + esc(a.rubrique) + '</span><b>' + esc(a.titre) + '</b><small>' + longDate(a.date) + '</small></a>';
+    }).join('') + '</div><p class="xt-all"><a href="' + BASE + (location.protocol === 'file:' ? 'actualites.html' : 'actualites') + '">Toutes les actualités →</a></p>';
+    end.appendChild(rel);
+  }
+  var old = art.querySelector('.share'); if (old && old.querySelector('[data-share]')) old.style.display = 'none';
+  art.appendChild(end);
+})();
+
+/* ---------- En local (fichier ouvert sur le PC) : remettre .html aux liens propres ---------- */
+(function () {
+  if (location.protocol !== 'file:') return;
+  var fix = function () {
+    [].forEach.call(document.querySelectorAll('a[href]'), function (el) {
+      var h = el.getAttribute('href');
+      if (!h || /^(https?:|mailto:|tel:|#|data:|\/\/)/.test(h)) return;
+      var m = h.match(/^([^#?]*)(.*)$/), p = m[1];
+      if (p === '' || /\/$/.test(p)) p += 'index.html'; else if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
+      el.setAttribute('href', p + m[2]);
+    });
+  };
+  fix(); setTimeout(fix, 600);
 })();
