@@ -37,14 +37,14 @@
 
 window.ASVEL = {
 
-  miseAJour: "2026-12-30",
+  miseAJour: "2026-12-31",
 
   /* MODE NOËL : neige, guirlande et bonnet sur le logo (true = activé). */
   modeNoel: false,
 
   /* MODE NOUVEL AN : feux d'artifice en fond, bandeau compte à rebours vers 2027, sons (bouton 🔊).
      Actif automatiquement entre « du » et « au » ; mets actif: false pour tout couper. */
-  modeNouvelAn: { actif: true, du: "2026-12-26", au: "2027-01-07", minuit: "2027-01-01T00:00:00+01:00" },
+  modeNouvelAn: { actif: false, du: "2026-12-26", au: "2027-01-07", minuit: "2027-01-01T00:00:00+01:00" },
 
   /* MESSAGES DE FIN D'ANNÉE : ils défilent sur l'accueil et dans le bandeau du haut.
      « du » et « au » (facultatifs) = période d'affichage, au format "AAAA-MM-JJ".
@@ -322,6 +322,7 @@ window.ASVEL = {
      rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
+    { date: "2026-12-31", rubrique: "Bilan", titre: "Bilan 2026 : l'année folle de l'ASVEL, de Cholet à Patrick Baldwin Jr", resume: "Élimination en quarts face à Cholet, Tony Parker sur le banc, budget divisé par deux, mercato XXL, crise en EuroLeague et frères Buss : retour sur l'année 2026 de la LDLC ASVEL.", fichier: "articles/bilan-2026-asvel-annee-saison.html" },
     { date: "2026-12-22", rubrique: "Match", titre: "L'ASVEL laisse filer le Barça (85-93), dixième revers de suite en EuroLeague", resume: "Devant une LDLC Arena pleine, les Villeurbannais ont mené de 16 points avant de s'écrouler en seconde période. Ils bouclent la phase aller à la dernière place (4-15).", fichier: "articles/asvel-barcelone-85-93-dixieme-defaite.html" },
     { date: "2026-12-20", rubrique: "Match", titre: "L'ASVEL fait tomber Nanterre (80-74), Fodzo Dada en patron", resume: "Après neuf revers de suite en EuroLeague, les Villeurbannais se relancent en Betclic ÉLITE face au dauphin du championnat. Marc-Owen Fodzo Dada signe 15 points et 21 d'évaluation.", fichier: "articles/asvel-nanterre-80-74-victoire-fodzo-dada-mvp.html" },
     { date: "2026-12-19", rubrique: "Espoirs", titre: "Espoirs : l'ASVEL cède face à Nanterre (70-78), Sanz et Sylves au niveau", resume: "Battus à l'Astroballe lors de la 13e journée, les Espoirs villeurbannais ont pu compter sur Lorenz Sanz (20 points) et un double-double de Noha Sylves.", fichier: "articles/espoirs-asvel-nanterre-70-78-sanz-sylves.html" },
