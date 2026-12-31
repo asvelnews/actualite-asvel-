@@ -37,7 +37,7 @@
 
 window.ASVEL = {
 
-  miseAJour: "2026-12-29",
+  miseAJour: "2026-12-30",
 
   /* MODE NOËL : neige, guirlande et bonnet sur le logo (true = activé). */
   modeNoel: false,
@@ -99,7 +99,7 @@ window.ASVEL = {
     { date: "2026-12-22", competition: "EuroLeague", domicile: true, adversaire: "FC Barcelone", salle: "LDLC Arena", heure: "20h00", asvel: 85, adverse: 93, journee: 19 },
     { date: "2026-12-26", competition: "Betclic ÉLITE", domicile: true, adversaire: "Dijon", salle: "Astroballe", heure: "20h30", asvel: 77, adverse: 86, journee: 14 },
     { date: "2026-12-28", competition: "Betclic ÉLITE", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Le Colisée, Chalon", heure: "18h30", asvel: 80, adverse: 87, journee: 13, note: "a.p." },
-    { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", heure: "20h00", asvel: null, adverse: null, journee: 20 },
+    { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", heure: "20h00", asvel: 83, adverse: 109, journee: 20 },
     { date: "2027-01-08", competition: "EuroLeague", domicile: false, adversaire: "Étoile Rouge Belgrade", salle: "Štark Arena, Belgrade", heure: "20h00", asvel: null, adverse: null, journee: 21 },
     { date: "2027-01-10", competition: "Betclic ÉLITE", domicile: false, adversaire: "Boulazac", salle: "Le Palio, Boulazac", asvel: null, adverse: null, journee: 15 },
     { date: "2027-01-12", competition: "EuroLeague", domicile: true, adversaire: "Zalgiris Kaunas", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
@@ -160,28 +160,28 @@ window.ASVEL = {
 
 
   /* ---------- CLASSEMENT EUROLEAGUE ---------- */
-  classementEuroLeagueDate: "23 décembre 2026 (après la 19e journée, mi-saison)",
+  classementEuroLeagueDate: "30 décembre 2026 (20e journée, 3 matchs du 30 décembre pas encore pris en compte)",
   classementEuroLeague: [
-    { equipe: "Olympiacos", victoires: 15, defaites: 4 },
-    { equipe: "Fenerbahçe", victoires: 14, defaites: 5 },
-    { equipe: "Panathinaikos", victoires: 13, defaites: 6 },
-    { equipe: "Valence", victoires: 13, defaites: 6 },
-    { equipe: "Dubai Basketball", victoires: 13, defaites: 6 },
-    { equipe: "Étoile Rouge Belgrade", victoires: 12, defaites: 7 },
-    { equipe: "Real Madrid", victoires: 10, defaites: 9 },
+    { equipe: "Olympiacos", victoires: 16, defaites: 4 },
+    { equipe: "Fenerbahçe", victoires: 15, defaites: 5 },
+    { equipe: "Valence", victoires: 14, defaites: 6 },
+    { equipe: "Dubai Basketball", victoires: 14, defaites: 6 },
+    { equipe: "Panathinaikos", victoires: 13, defaites: 7 },
+    { equipe: "Étoile Rouge Belgrade", victoires: 13, defaites: 7 },
+    { equipe: "Partizan Belgrade", victoires: 11, defaites: 9 },
     { equipe: "Virtus Bologne", victoires: 10, defaites: 9 },
-    { equipe: "Partizan Belgrade", victoires: 10, defaites: 9 },
-    { equipe: "Zalgiris Kaunas", victoires: 10, defaites: 9 },
-    { equipe: "Paris Basketball", victoires: 10, defaites: 9 },
-    { equipe: "Hapoel Tel Aviv", victoires: 9, defaites: 10 },
+    { equipe: "Paris Basketball", victoires: 10, defaites: 10 },
+    { equipe: "Real Madrid", victoires: 10, defaites: 10 },
+    { equipe: "Hapoel Tel Aviv", victoires: 10, defaites: 10 },
+    { equipe: "Zalgiris Kaunas", victoires: 10, defaites: 10 },
     { equipe: "FC Barcelone", victoires: 9, defaites: 10 },
     { equipe: "Olimpia Milan", victoires: 9, defaites: 10 },
     { equipe: "Anadolu Efes", victoires: 7, defaites: 12 },
-    { equipe: "Baskonia", victoires: 6, defaites: 13 },
     { equipe: "Besiktas", victoires: 6, defaites: 13 },
-    { equipe: "Maccabi Tel Aviv", victoires: 5, defaites: 14 },
+    { equipe: "Baskonia", victoires: 6, defaites: 14 },
     { equipe: "Bayern Munich", victoires: 5, defaites: 14 },
-    { equipe: "LDLC ASVEL", victoires: 4, defaites: 15 },
+    { equipe: "Maccabi Tel Aviv", victoires: 5, defaites: 15 },
+    { equipe: "LDLC ASVEL", victoires: 4, defaites: 16 },
   ],
 
   /* ---------- EFFECTIF ----------
