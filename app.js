@@ -1042,7 +1042,7 @@
     var t = encodeURIComponent(title), u = encodeURIComponent(url);
     var bar = document.createElement('div'); bar.className = 'xt-share'; bar.setAttribute('data-where', where);
     bar.innerHTML = '<span class="xt-lab">Partager</span>' +
-      '<a class="xt-btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + t + '&url=' + u + '&via=asvel_news" aria-label="Partager sur X">' + ICON.x + '</a>' +
+      '<a class="xt-btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + t + '&url=' + u + '&via=asvel_actu" aria-label="Partager sur X">' + ICON.x + '</a>' +
       '<a class="xt-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + t + '%20' + u + '" aria-label="Partager sur WhatsApp">' + ICON.wa + '</a>' +
       '<a class="xt-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" aria-label="Partager sur Facebook">' + ICON.fb + '</a>' +
       '<button class="xt-btn xt-copy" type="button" aria-label="Copier le lien">' + ICON.ln + '<span>Copier le lien</span></button>';
@@ -1060,10 +1060,9 @@
   var end = document.createDocumentFragment();
   end.appendChild(shareBar('bas'));
   var follow = document.createElement('aside'); follow.className = 'xt-follow';
-  follow.innerHTML = '<div><b>Ne ratez plus rien de l’ASVEL</b><p>Résultats, stats, mercato et Espoirs : suivez <strong>@asvel_news</strong> au quotidien.</p></div>' +
+  follow.innerHTML = '<div><b>Ne ratez plus rien de l’ASVEL</b><p>Résultats, stats, mercato et Espoirs : suivez-nous au quotidien sur Instagram et X.</p></div>' +
     '<div class="xt-soc"><a target="_blank" rel="noopener" href="https://www.instagram.com/asvel_news/">' + ICON.ig + 'Instagram</a>' +
-    '<a target="_blank" rel="noopener" href="https://x.com/asvel_news">' + ICON.x + 'X</a>' +
-    '<a target="_blank" rel="noopener" href="https://www.tiktok.com/@asvel_news">' + ICON.tk + 'TikTok</a></div>';
+    '<a target="_blank" rel="noopener" href="https://x.com/asvel_actu">' + ICON.x + 'X</a></div>';
   end.appendChild(follow);
 
   var arts = (D.articles || []).filter(function (a) { return a.fichier !== file; });
