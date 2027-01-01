@@ -6,7 +6,7 @@
 
    Puis envoyer seulement ce fichier (pause.js) sur GitHub.
    ===================================================================== */
-var PAUSE = true;
+var PAUSE = false;
 
 var PAUSE_TITRE = "SITE EN PAUSE";
 var PAUSE_TEXTE = "ASVEL NEWS fait une petite pause. On revient très vite avec toute l'actu de l'ASVEL.";
