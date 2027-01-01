@@ -3,11 +3,11 @@
   var d=document, root=d.documentElement;
 
   /* Thème clair / sombre */
-  function setTheme(t){root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}
+  function setTheme(t,save){root.setAttribute('data-theme',t);if(save){try{localStorage.setItem('theme',t)}catch(e){}}
     var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#050506':'#0b0b0c');
     var b=d.querySelector('.theme-btn');if(b)b.setAttribute('aria-label',t==='dark'?'Passer en mode clair':'Passer en mode sombre');}
   var tb=d.querySelector('.theme-btn');
-  if(tb){setTheme(root.getAttribute('data-theme')||'light');tb.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});}
+  if(tb){setTheme(root.getAttribute('data-theme')||'light');tb.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true)});}
 
   /* Menu mobile */
   var mb=d.querySelector('.menu-btn'),nav=d.getElementById('nav');
