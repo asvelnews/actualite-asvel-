@@ -354,3 +354,7 @@ a.chip.on:hover{color:var(--bg)}
 .totop.on{opacity:1;pointer-events:auto}
 .totop:hover{color:#fff;background:var(--red-2)}
 .pnav span{flex:1}
+.pcard.epc{min-height:0}
+.eparc{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line,rgba(127,127,127,.25));font-size:13px;line-height:1.45;opacity:.85}
+.eparc li{padding:2px 0 2px 12px;position:relative}
+.eparc li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red)}
