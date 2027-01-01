@@ -380,4 +380,29 @@ window.ASVEL = {
     { date: "2026-08", rubrique: "Mercato", titre: "Nate Sestina s’engage pour une saison à Villeurbanne", resume: "L’ailier-fort américain, passé par Fenerbahçe, Valence et Milan, vient renforcer la raquette et apporter son adresse extérieure.", fichier: "articles/nate-sestina-asvel.html" },
     { date: "2026-07-07", rubrique: "Mercato", titre: "Joel Bolomboy rejoint l’ASVEL pour deux saisons", resume: "Le pivot expérimenté, champion d’EuroLeague avec le CSKA Moscou, est lié au club villeurbannais jusqu’en 2028.", fichier: "articles/joel-bolomboy-asvel.html" },
   ],
+
+  /* STATS DES JOUEURS (fiches joueurs) : TOTAUX de la saison par compétition.
+     mj = matchs joués, min = minutes, pts = points, reb = rebonds, pd = passes, eval = évaluation.
+     Les moyennes par match sont calculées automatiquement. */
+  statsJoueursDate: "30 décembre 2026 (avant ASVEL – Olympiacos)",
+  statsJoueurs: {
+    "Patty Mills": { "Betclic ÉLITE": { mj: 10, min: 235, pts: 153, reb: 24, pd: 24, eval: 150 }, "EuroLeague": { mj: 13, min: 286, pts: 196, reb: 10, pd: 27, eval: 153 } },
+    "Tremont Waters": { "Betclic ÉLITE": { mj: 12, min: 257, pts: 159, reb: 12, pd: 59, eval: 164 }, "EuroLeague": { mj: 18, min: 341, pts: 165, reb: 17, pd: 71, eval: 145 }, "Coupe de France": { mj: 1, min: 21, pts: 15, reb: 2, pd: 4, eval: 15 } },
+    "Jae Crowder": { "Betclic ÉLITE": { mj: 11, min: 280, pts: 144, reb: 56, pd: 37, eval: 151 }, "EuroLeague": { mj: 13, min: 301, pts: 142, reb: 48, pd: 46, eval: 136 }, "Coupe de France": { mj: 1, min: 19, pts: 11, reb: 4, pd: 1, eval: 6 } },
+    "Both Gach": { "Betclic ÉLITE": { mj: 13, min: 321, pts: 135, reb: 53, pd: 18, eval: 149 }, "EuroLeague": { mj: 19, min: 421, pts: 183, reb: 52, pd: 37, eval: 199 }, "Coupe de France": { mj: 1, min: 27, pts: 14, reb: 3, pd: 2, eval: 12 } },
+    "Hugo Besson": { "Betclic ÉLITE": { mj: 14, min: 287, pts: 125, reb: 32, pd: 28, eval: 97 }, "EuroLeague": { mj: 18, min: 339, pts: 189, reb: 51, pd: 38, eval: 185 }, "Coupe de France": { mj: 1, min: 14, pts: 8, reb: 1, pd: 0, eval: 5 } },
+    "Marc-Owen Fodzo Dada": { "Betclic ÉLITE": { mj: 14, min: 231, pts: 124, reb: 29, pd: 33, eval: 114 }, "EuroLeague": { mj: 18, min: 257, pts: 106, reb: 24, pd: 36, eval: 94 }, "Coupe de France": { mj: 1, min: 21, pts: 11, reb: 3, pd: 4, eval: 17 } },
+    "TyTy Washington Jr.": { "Betclic ÉLITE": { mj: 7, min: 179, pts: 55, reb: 18, pd: 34, eval: 76 }, "EuroLeague": { mj: 15, min: 326, pts: 155, reb: 45, pd: 47, eval: 174 }, "Coupe de France": { mj: 1, min: 24, pts: 11, reb: 2, pd: 2, eval: 7 } },
+    "Mathis Dossou-Yovo": { "Betclic ÉLITE": { mj: 3, min: 63, pts: 22, reb: 18, pd: 3, eval: 29 }, "EuroLeague": { mj: 6, min: 92, pts: 47, reb: 20, pd: 5, eval: 47 } },
+    "Joel Bolomboy": { "Betclic ÉLITE": { mj: 12, min: 297, pts: 85, reb: 85, pd: 21, eval: 162 }, "EuroLeague": { mj: 17, min: 340, pts: 115, reb: 72, pd: 13, eval: 172 }, "Coupe de France": { mj: 1, min: 25, pts: 6, reb: 8, pd: 3, eval: 15 } },
+    "Nate Sestina": { "Betclic ÉLITE": { mj: 13, min: 212, pts: 85, reb: 32, pd: 9, eval: 76 }, "EuroLeague": { mj: 19, min: 308, pts: 121, reb: 49, pd: 22, eval: 145 }, "Coupe de France": { mj: 1, min: 20, pts: 11, reb: 3, pd: 3, eval: 13 } },
+    "Yves Pons": { "Betclic ÉLITE": { mj: 8, min: 98, pts: 42, reb: 16, pd: 3, eval: 49 }, "EuroLeague": { mj: 10, min: 133, pts: 41, reb: 22, pd: 2, eval: 56 }, "Coupe de France": { mj: 1, min: 4, pts: 3, reb: 1, pd: 1, eval: 3 } },
+    "Juhann Begarin": { "Betclic ÉLITE": { mj: 2, min: 41, pts: 10, reb: 9, pd: 4, eval: 19 } },
+    "Yohan Bassoumba": { "Betclic ÉLITE": { mj: 5, min: 39, pts: 17, reb: 6, pd: 0, eval: 13 }, "EuroLeague": { mj: 7, min: 38, pts: 5, reb: 7, pd: 2, eval: 5 } },
+    "Edwin Jackson": { "Betclic ÉLITE": { mj: 12, min: 140, pts: 38, reb: 18, pd: 13, eval: 39 }, "EuroLeague": { mj: 6, min: 97, pts: 41, reb: 7, pd: 12, eval: 30 }, "Coupe de France": { mj: 1, min: 13, pts: 2, reb: 0, pd: 2, eval: 5 } },
+    "Bodian Massa": { "Betclic ÉLITE": { mj: 13, min: 140, pts: 30, reb: 42, pd: 3, eval: 52 }, "EuroLeague": { mj: 19, min: 272, pts: 60, reb: 50, pd: 14, eval: 95 }, "Coupe de France": { mj: 1, min: 12, pts: 3, reb: 7, pd: 0, eval: 10 } },
+    "David Lighty": { "Betclic ÉLITE": { mj: 4, min: 26, pts: 6, reb: 2, pd: 2, eval: 7 }, "EuroLeague": { mj: 16, min: 179, pts: 53, reb: 19, pd: 10, eval: 62 } },
+    "Lorenz Sanz": { "Betclic ÉLITE": { mj: 3, min: 10, pts: 4, reb: 2, pd: 1, eval: 3 }, "EuroLeague": { mj: 1, min: 1, pts: 0, reb: 1, pd: 0, eval: 1 } },
+  },
+
 };
