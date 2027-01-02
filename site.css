@@ -400,3 +400,4 @@ a.tag{min-height:24px;display:inline-flex;align-items:center}
 .csec .sec-h .note{margin:0}
 .month.sub{font-size:15px;opacity:.75}
 .rt{font:800 20px/1 var(--f-head);text-transform:uppercase;margin:18px 0 10px;color:var(--ink)}
+@media (max-width:640px){.abody table.data{font-size:13.5px}.abody table.data th,.abody table.data td{white-space:normal;padding:8px 6px}.abody .tbl-wrap,.abody .table-wrap{overflow-x:auto}}
