@@ -394,3 +394,9 @@ a.tag{min-height:24px;display:inline-flex;align-items:center}
 .tbl-wrap:has(.t.mk){overflow:visible}
 .t.mk{min-width:0!important}
 }
+
+.csec{margin-top:34px;padding-top:6px}
+.csec .sec-h{align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.csec .sec-h .note{margin:0}
+.month.sub{font-size:15px;opacity:.75}
+.rt{font:800 20px/1 var(--f-head);text-transform:uppercase;margin:18px 0 10px;color:var(--ink)}

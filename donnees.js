@@ -242,7 +242,7 @@ window.ASVEL = {
       { date: "2026-07", nom: "Sylvain Francisco", poste: "Meneur", vers: "Panathinaikos (Grèce)", info: "Recruté au printemps, parti sans avoir joué" },
       { date: "2026-07", nom: "Melvin Ajinça", poste: "Ailier", vers: "Le Mans", info: "" },
       { date: "2026-07", nom: "Glynn Watson Jr.", poste: "Meneur", vers: "", info: "" },
-      { date: "2026-08", nom: "Nick Weiler-Babb", poste: "Arrière", vers: "Étoile Rouge Belgrade (Serbie)", info: "Parti sans avoir joué" },
+      { date: "2026-08", nom: "Nick Weiler-Babb", poste: "Arrière", vers: "Étoile Rouge Belgrade (Serbie), en prêt", info: "Prêté sans avoir joué" },
       { date: "2026-08", nom: "Armoni Brooks", poste: "Arrière", vers: "Valence (Espagne), en prêt", info: "Arrivé de Milan en juillet, prêté sans avoir joué" },
       { date: "2026-08-13", nom: "Mbaye Ndiaye", poste: "Ailier fort", vers: "Olympiacos (Grèce)", info: "Après trois saisons" },
       { date: "2026-08", nom: "Braian Angola", poste: "Arrière / Ailier", vers: "", info: "" },
