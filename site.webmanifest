@@ -1,1 +1,1 @@
-{"name": "ASVEL NEWS", "short_name": "ASVEL NEWS", "start_url": "/", "display": "standalone", "background_color": "#0b0b0c", "theme_color": "#0b0b0c", "icons": [{"src": "/img/logo-asvel-news.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "ASVEL NEWS", "short_name": "ASVEL NEWS", "start_url": "/", "display": "standalone", "background_color": "#0b0b0c", "theme_color": "#0b0b0c", "icons": [{"src": "/favicon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/img/logo-asvel-news.png", "sizes": "512x512", "type": "image/png"}]}

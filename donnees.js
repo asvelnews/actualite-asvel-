@@ -37,7 +37,7 @@
 
 window.ASVEL = {
 
-  miseAJour: "2026-12-31",
+  miseAJour: "2027-01-02",
 
   /* MODE NOËL : neige, guirlande et bonnet sur le logo (true = activé). */
   modeNoel: false,
@@ -101,10 +101,10 @@ window.ASVEL = {
     { date: "2026-12-28", competition: "Betclic ÉLITE", domicile: false, adversaire: "Chalon-sur-Saône", salle: "Le Colisée, Chalon", heure: "18h30", asvel: 80, adverse: 87, journee: 13, note: "a.p." },
     { date: "2026-12-30", competition: "EuroLeague", domicile: true, adversaire: "Olympiacos", salle: "LDLC Arena", heure: "20h00", asvel: 83, adverse: 109, journee: 20 },
     { date: "2027-01-08", competition: "EuroLeague", domicile: false, adversaire: "Étoile Rouge Belgrade", salle: "Štark Arena, Belgrade", heure: "20h00", asvel: null, adverse: null, journee: 21 },
-    { date: "2027-01-10", competition: "Betclic ÉLITE", domicile: false, adversaire: "Boulazac", salle: "Le Palio, Boulazac", asvel: null, adverse: null, journee: 15 },
-    { date: "2027-01-12", competition: "EuroLeague", domicile: true, adversaire: "Zalgiris Kaunas", salle: "LDLC Arena", asvel: null, adverse: null, journee: null },
-    { date: "2027-01-14", competition: "EuroLeague", domicile: false, adversaire: "Olimpia Milan", salle: "Unipol Forum, Milan", asvel: null, adverse: null, journee: null },
-    { date: "2027-01-16", competition: "Betclic ÉLITE", domicile: false, adversaire: "Paris Basketball", salle: "Halle Georges-Carpentier, Paris", asvel: null, adverse: null, journee: null },
+    { date: "2027-01-10", competition: "Betclic ÉLITE", domicile: false, adversaire: "Boulazac", salle: "Le Palio, Boulazac", tv: "DAZN", asvel: null, adverse: null, journee: 15 },
+    { date: "2027-01-12", competition: "EuroLeague", domicile: true, adversaire: "Zalgiris Kaunas", salle: "LDLC Arena", heure: "20h00", asvel: null, adverse: null, journee: 22 },
+    { date: "2027-01-14", competition: "EuroLeague", domicile: false, adversaire: "Olimpia Milan", salle: "Unipol Forum, Milan", heure: "20h30", asvel: null, adverse: null, journee: 23 },
+    { date: "2027-01-16", competition: "Betclic ÉLITE", domicile: false, adversaire: "Paris Basketball", salle: "Adidas Arena, Paris", tv: "DAZN", asvel: null, adverse: null, journee: null },
     { date: "2027-01-22", competition: "EuroLeague", domicile: false, adversaire: "Valence", salle: "Roig Arena, Valence", asvel: null, adverse: null, journee: null },
     { date: "2027-01-23", competition: "Betclic ÉLITE", domicile: true, adversaire: "Strasbourg", salle: "Astroballe", asvel: null, adverse: null, journee: null },
     { date: "2027-01-29", competition: "EuroLeague", domicile: true, adversaire: "Hapoel Tel Aviv", salle: "Astroballe", asvel: null, adverse: null, journee: null },
@@ -160,7 +160,7 @@ window.ASVEL = {
 
 
   /* ---------- CLASSEMENT EUROLEAGUE ---------- */
-  classementEuroLeagueDate: "30 décembre 2026 (20e journée, 3 matchs du 30 décembre pas encore pris en compte)",
+  classementEuroLeagueDate: "31 décembre 2026 (après la 20e journée complète ; à égalité de victoires, ordre indicatif)",
   classementEuroLeague: [
     { equipe: "Olympiacos", victoires: 16, defaites: 4 },
     { equipe: "Fenerbahçe", victoires: 15, defaites: 5 },
@@ -169,26 +169,26 @@ window.ASVEL = {
     { equipe: "Panathinaikos", victoires: 13, defaites: 7 },
     { equipe: "Étoile Rouge Belgrade", victoires: 13, defaites: 7 },
     { equipe: "Partizan Belgrade", victoires: 11, defaites: 9 },
-    { equipe: "Virtus Bologne", victoires: 10, defaites: 9 },
+    { equipe: "Virtus Bologne", victoires: 10, defaites: 10 },
     { equipe: "Paris Basketball", victoires: 10, defaites: 10 },
     { equipe: "Real Madrid", victoires: 10, defaites: 10 },
     { equipe: "Hapoel Tel Aviv", victoires: 10, defaites: 10 },
     { equipe: "Zalgiris Kaunas", victoires: 10, defaites: 10 },
-    { equipe: "FC Barcelone", victoires: 9, defaites: 10 },
-    { equipe: "Olimpia Milan", victoires: 9, defaites: 10 },
-    { equipe: "Anadolu Efes", victoires: 7, defaites: 12 },
-    { equipe: "Besiktas", victoires: 6, defaites: 13 },
+    { equipe: "Olimpia Milan", victoires: 10, defaites: 10 },
+    { equipe: "FC Barcelone", victoires: 9, defaites: 11 },
+    { equipe: "Anadolu Efes", victoires: 8, defaites: 12 },
+    { equipe: "Besiktas", victoires: 7, defaites: 13 },
     { equipe: "Baskonia", victoires: 6, defaites: 14 },
-    { equipe: "Bayern Munich", victoires: 5, defaites: 14 },
+    { equipe: "Bayern Munich", victoires: 5, defaites: 15 },
     { equipe: "Maccabi Tel Aviv", victoires: 5, defaites: 15 },
-    { equipe: "LDLC ASVEL", victoires: 4, defaites: 16 },
+    { equipe: "LDLC ASVEL", victoires: 4, defaites: 16 }
   ],
 
   /* ---------- EFFECTIF ----------
      taille en cm ; parcours et palmares = listes de lignes entre [ ]
      (clic sur un joueur = fiche détaillée)                              */
   effectif: [
-    {"numero":null,"nom":"Patrick Baldwin Jr","poste":"Ailier","parcours":["Université : Milwaukee (2021-2022)","Draft NBA 2022 : 28e choix (Golden State Warriors)","2022-2023 : Golden State Warriors (NBA)","2023-2025 : Washington Wizards (NBA)","2025 : Los Angeles Clippers (NBA)","2025-2026 : Los Angeles Clippers, Philadelphia 76ers et Sacramento Kings (NBA)","2026 : Étoile Rouge de Belgrade","Depuis décembre 2026 : ASVEL (pige)"],"palmares":["Champion du monde U19 avec les États-Unis (2021)","McDonald’s All-American (2021)"]},
+    {"numero":null,"nom":"Patrick Baldwin Jr","poste":"Ailier","parcours":["Université : Milwaukee (2021-2022)","Draft NBA 2022 : 28e choix (Golden State Warriors)","2022-2023 : Golden State Warriors (NBA)","2023-2025 : Washington Wizards (NBA)","2025 : Los Angeles Clippers (NBA)","2025-2026 : Los Angeles Clippers, Philadelphia 76ers et Sacramento Kings (NBA)","2026 : Étoile Rouge de Belgrade","Depuis décembre 2026 : ASVEL (prêt de l’Étoile Rouge jusqu’à la fin de la saison)"],"palmares":["Champion du monde U19 avec les États-Unis (2021)","McDonald’s All-American (2021)"]},
     {"numero":1,"nom":"Marc-Owen Fodzo Dada","poste":"Meneur / Arrière","parcours":["Basket Club Courneuvien (jeunes, jusqu’en U17)","2022-2023 : Vendée Challans Basket (U18)","2023-2025 : SLUC Nancy (centre de formation, Espoirs)","Janvier 2025 : premier contrat professionnel avec Nancy","2025-2026 : SLUC Nancy (Betclic ÉLITE)","Depuis 2026 : ASVEL"],"palmares":["Champion de France Espoirs (2024)","Meilleur joueur à l’évaluation du championnat Espoirs (2024)","Équipe de France U19 (Coupe du monde U19 2025)"]},
     {"numero":3,"nom":"TyTy Washington Jr.","poste":"Meneur / Arrière","parcours":["Université : Kentucky (2021-2022)","Draft NBA 2022 : 29e choix (Memphis), échangé le soir même puis envoyé à Houston","2022-2023 : Houston Rockets (NBA)","2023-2024 : Milwaukee Bucks (NBA)","2024-2025 : Phoenix Suns (NBA)","2025-2026 : Los Angeles Clippers (NBA) et San Diego Clippers (G League)","Depuis 2026 : ASVEL"],"palmares":["Second cinq de la SEC (2022)","Sélectionné au Next Up Game de G League (2025)"]},
     {"numero":7,"nom":"Lorenz Sanz","poste":"Meneur / Arrière","parcours":["2025-2026 : JDA Dijon (Espoirs Élite)","Depuis 2026 : ASVEL (Espoirs et équipe pro)"],"palmares":["Équipe de France U16 (EuroBasket U16 2025)"]},
@@ -207,6 +207,56 @@ window.ASVEL = {
     {"numero":12,"nom":"Mathis Dossou-Yovo","poste":"Pivot","parcours":["Centre fédéral (CFBB, 2015-2018)","2018-2020 : Élan Chalon","2020 : Évreux (Pro B)","2020-2021 : Blois (Pro B)","2021-2022 : Élan Chalon","2022-2024 : Saint-Quentin","2024-2025 : EWE Baskets Oldenburg (Allemagne)","2025 : Paris Basketball","2025-2026 : Nanterre 92","Depuis 2026 : ASVEL"],"palmares":["Champion de France avec Paris (2025)","MVP de Pro B (2023)","Cinq majeur de Betclic ÉLITE (2026)","International français"]},
     {"numero":21,"nom":"Joel Bolomboy","poste":"Pivot","parcours":["Université : Weber State (2012-2016)","Draft NBA 2016 : 52e choix (Utah)","2016-2017 : Utah Jazz (NBA)","2017-2018 : Milwaukee Bucks (NBA)","2018-2022 : CSKA Moscou (Russie)","2022-2023 : Olympiacos (Grèce)","2023-2026 : Étoile Rouge de Belgrade (Serbie)","Depuis 2026 : ASVEL"],"palmares":["Vainqueur de l’EuroLeague avec le CSKA (2019)","2 fois champion de VTB League (2019, 2021)","Champion, Coupe et Supercoupe de Grèce avec l’Olympiacos (2022-2023)","Champion de Serbie et de Ligue adriatique (2024)","2 Coupes de Serbie (2024, 2025)"]}
   ],
+
+  /* ---------- MERCATO 2026-2027 (page /mercato) ----------
+     date : "2026-08-22" (jour connu) ou "2026-08" (mois seulement).
+     Pour ajouter un mouvement, copie une ligne dans la bonne liste. */
+  mercato: {
+    arrivees: [
+      { date: "2026-07-07", nom: "Yves Pons", poste: "Ailier", de: "MoraBanc Andorre (Espagne)", info: "Retour au club (déjà à l’ASVEL en 2022-2023)" },
+      { date: "2026-07-07", nom: "Joel Bolomboy", poste: "Pivot", de: "Étoile Rouge Belgrade (Serbie)", info: "Contrat de deux saisons" },
+      { date: "2026-07", nom: "Both Gach", poste: "Ailier", de: "JL Bourg", info: "" },
+      { date: "2026-08-10", nom: "Patty Mills", poste: "Meneur", de: "La Laguna Tenerife (Espagne)", info: "Contrat d’une saison" },
+      { date: "2026-08-18", nom: "Marc-Owen Fodzo Dada", poste: "Meneur", de: "SLUC Nancy", info: "" },
+      { date: "2026-08", nom: "Nate Sestina", poste: "Ailier fort", de: "Olimpia Milan (Italie)", info: "Contrat d’une saison" },
+      { date: "2026-08-19", nom: "Jae Crowder", poste: "Ailier", de: "Vaqueros de Bayamón (Porto Rico)", info: "14 saisons en NBA" },
+      { date: "2026-08-19", nom: "Myles Cale", poste: "Arrière / Ailier", de: "FC Barcelone", info: "Parti le 23 novembre" },
+      { date: "2026-08-22", nom: "Hugo Besson", poste: "Arrière", de: "Tofaş (Turquie)", info: "" },
+      { date: "2026-08-22", nom: "Mathis Dossou-Yovo", poste: "Pivot", de: "Nanterre 92", info: "" },
+      { date: "2026-08-22", nom: "Tremont Waters", poste: "Meneur", de: "Gigantes de Carolina (Porto Rico)", info: "" },
+      { date: "2026-08-22", nom: "TyTy Washington Jr.", poste: "Meneur", de: "Los Angeles Clippers (NBA)", info: "" },
+      { date: "2026", nom: "Lorenz Sanz", poste: "Meneur / Arrière", de: "JDA Dijon (Espoirs)", info: "Espoirs et équipe pro" },
+      { date: "2026", nom: "Yohan Bassoumba", poste: "Ailier", de: "Caen (Espoirs Élite 2)", info: "Espoirs et équipe pro" },
+      { date: "2026-10-07", nom: "Juhann Begarin", poste: "Arrière / Ailier", de: "AS Monaco", info: "Pigiste médical, puis prolongé" },
+      { date: "2026-12-31", nom: "Patrick Baldwin Jr", poste: "Ailier", de: "Étoile Rouge Belgrade (Serbie)", info: "Prêt jusqu’à la fin de la saison" },
+    ],
+    departs: [
+      { date: "2026-06", nom: "Thomas Heurtel", poste: "Meneur", vers: "", info: "Écarté depuis mai" },
+      { date: "2026-06", nom: "Shaquille Harrison", poste: "Meneur", vers: "", info: "" },
+      { date: "2026-06", nom: "Adam Atamna", poste: "Meneur", vers: "", info: "" },
+      { date: "2026-06", nom: "Zac Seljaas", poste: "Ailier", vers: "", info: "" },
+      { date: "2026-06", nom: "Paul Eboua", poste: "Ailier fort", vers: "", info: "" },
+      { date: "2026-06", nom: "Armel Traoré", poste: "Ailier fort", vers: "", info: "" },
+      { date: "2026-06", nom: "Amadou Sow", poste: "Pivot", vers: "", info: "" },
+      { date: "2026-06", nom: "Bastien Vautier", poste: "Pivot", vers: "", info: "" },
+      { date: "2026-07", nom: "Sylvain Francisco", poste: "Meneur", vers: "Panathinaikos (Grèce)", info: "Recruté au printemps, parti sans avoir joué" },
+      { date: "2026-07", nom: "Melvin Ajinça", poste: "Ailier", vers: "Le Mans", info: "" },
+      { date: "2026-07", nom: "Glynn Watson Jr.", poste: "Meneur", vers: "", info: "" },
+      { date: "2026-08", nom: "Nick Weiler-Babb", poste: "Arrière", vers: "Étoile Rouge Belgrade (Serbie)", info: "Parti sans avoir joué" },
+      { date: "2026-08", nom: "Armoni Brooks", poste: "Arrière", vers: "Valence (Espagne), en prêt", info: "Arrivé de Milan en juillet, prêté sans avoir joué" },
+      { date: "2026-08-13", nom: "Mbaye Ndiaye", poste: "Ailier fort", vers: "Olympiacos (Grèce)", info: "Après trois saisons" },
+      { date: "2026-08", nom: "Braian Angola", poste: "Arrière / Ailier", vers: "", info: "" },
+      { date: "2026-11-23", nom: "Myles Cale", poste: "Arrière / Ailier", vers: "", info: "D’un commun accord, après 6 matchs" },
+    ],
+    restent: [
+      { date: "2026-07", nom: "Bodian Massa", poste: "Ailier", info: "Reste au club" },
+      { date: "2026-08-21", nom: "Edwin Jackson", poste: "Ailier", info: "Prolongé" },
+      { date: "2026-08-21", nom: "David Lighty", poste: "Ailier", info: "Prolongé" },
+      { date: "2026-11-26", nom: "Juhann Begarin", poste: "Arrière / Ailier", info: "Prolongé jusqu’à la fin de la saison" },
+    ],
+    banc: "Tony Parker, président du club, devient aussi l’entraîneur après le départ de Pierric Poupet (officialisé le 15 juin 2026).",
+    date: "2 janvier 2027",
+  },
 
   departs: [
     { date: "2026-11-23", nom: "Myles Cale", texte: "Quitte le club d’un commun accord après 6 matchs.", lien: "articles/myles-cale-quitte-asvel.html" },
@@ -291,7 +341,7 @@ window.ASVEL = {
      rubrique : "Match", "Mercato", "Club", "Espoirs", "Histoire"
      date : "AAAA-MM-JJ" (ou "AAAA-MM" si tu ne connais que le mois)        */
   articles: [
-    { date: "2026-12-31", rubrique: "Mercato", titre: "Officiel : Patrick Baldwin Jr rejoint l'ASVEL pour deux mois", resume: "Ancien premier tour de Draft NBA, l'ailier américain de 24 ans arrive de l'Étoile Rouge de Belgrade pour une pige de deux mois. Il doit apporter le tir extérieur qui manque à Villeurbanne.", fichier: "articles/patrick-baldwin-jr-officiel-asvel.html", image: "img/covers/patrick-baldwin-jr-officiel-asvel.jpg" },
+    { date: "2026-12-31", rubrique: "Mercato", titre: "Officiel : Patrick Baldwin Jr rejoint l'ASVEL jusqu'à la fin de la saison", resume: "Ancien premier tour de Draft NBA, l'ailier américain de 24 ans arrive de l'Étoile Rouge de Belgrade, prêté jusqu'à la fin de la saison. Il doit apporter le tir extérieur qui manque à Villeurbanne.", fichier: "articles/patrick-baldwin-jr-officiel-asvel.html", image: "img/covers/patrick-baldwin-jr-officiel-asvel.jpg" },
     { date: "2026-12-31", rubrique: "Bilan", titre: "Bilan 2026 : l'année folle de l'ASVEL, de Cholet à Patrick Baldwin Jr", resume: "Élimination en quarts face à Cholet, Tony Parker sur le banc, budget divisé par deux, mercato XXL, crise en EuroLeague et frères Buss : retour sur l'année 2026 de la LDLC ASVEL.", fichier: "articles/bilan-2026-asvel-annee-saison.html", image: "img/covers/bilan-2026-asvel-annee-saison.jpg" },
     { date: "2026-12-22", rubrique: "Match", titre: "L'ASVEL laisse filer le Barça (85-93), dixième revers de suite en EuroLeague", resume: "Devant une LDLC Arena pleine, les Villeurbannais ont mené de 16 points avant de s'écrouler en seconde période. Ils bouclent la phase aller à la dernière place (4-15).", fichier: "articles/asvel-barcelone-85-93-dixieme-defaite.html" },
     { date: "2026-12-20", rubrique: "Match", titre: "L'ASVEL fait tomber Nanterre (80-74), Fodzo Dada en patron", resume: "Après neuf revers de suite en EuroLeague, les Villeurbannais se relancent en Betclic ÉLITE face au dauphin du championnat. Marc-Owen Fodzo Dada signe 15 points et 21 d'évaluation.", fichier: "articles/asvel-nanterre-80-74-victoire-fodzo-dada-mvp.html" },
@@ -350,25 +400,25 @@ window.ASVEL = {
   /* STATS DES JOUEURS (fiches joueurs) : TOTAUX de la saison par compétition.
      mj = matchs joués, min = minutes, pts = points, reb = rebonds, pd = passes, eval = évaluation.
      Les moyennes par match sont calculées automatiquement. */
-  statsJoueursDate: "30 décembre 2026 (avant ASVEL – Olympiacos)",
+  statsJoueursDate: "31 décembre 2026 (après ASVEL – Olympiacos, dernier match de 2026)",
   statsJoueurs: {
-    "Patty Mills": { "Betclic ÉLITE": { mj: 10, min: 235, pts: 153, reb: 24, pd: 24, eval: 150 }, "EuroLeague": { mj: 13, min: 286, pts: 196, reb: 10, pd: 27, eval: 153 } },
-    "Tremont Waters": { "Betclic ÉLITE": { mj: 12, min: 257, pts: 159, reb: 12, pd: 59, eval: 164 }, "EuroLeague": { mj: 18, min: 341, pts: 165, reb: 17, pd: 71, eval: 145 }, "Coupe de France": { mj: 1, min: 21, pts: 15, reb: 2, pd: 4, eval: 15 } },
-    "Jae Crowder": { "Betclic ÉLITE": { mj: 11, min: 280, pts: 144, reb: 56, pd: 37, eval: 151 }, "EuroLeague": { mj: 13, min: 301, pts: 142, reb: 48, pd: 46, eval: 136 }, "Coupe de France": { mj: 1, min: 19, pts: 11, reb: 4, pd: 1, eval: 6 } },
-    "Both Gach": { "Betclic ÉLITE": { mj: 13, min: 321, pts: 135, reb: 53, pd: 18, eval: 149 }, "EuroLeague": { mj: 19, min: 421, pts: 183, reb: 52, pd: 37, eval: 199 }, "Coupe de France": { mj: 1, min: 27, pts: 14, reb: 3, pd: 2, eval: 12 } },
-    "Hugo Besson": { "Betclic ÉLITE": { mj: 14, min: 287, pts: 125, reb: 32, pd: 28, eval: 97 }, "EuroLeague": { mj: 18, min: 339, pts: 189, reb: 51, pd: 38, eval: 185 }, "Coupe de France": { mj: 1, min: 14, pts: 8, reb: 1, pd: 0, eval: 5 } },
-    "Marc-Owen Fodzo Dada": { "Betclic ÉLITE": { mj: 14, min: 231, pts: 124, reb: 29, pd: 33, eval: 114 }, "EuroLeague": { mj: 18, min: 257, pts: 106, reb: 24, pd: 36, eval: 94 }, "Coupe de France": { mj: 1, min: 21, pts: 11, reb: 3, pd: 4, eval: 17 } },
-    "TyTy Washington Jr.": { "Betclic ÉLITE": { mj: 7, min: 179, pts: 55, reb: 18, pd: 34, eval: 76 }, "EuroLeague": { mj: 15, min: 326, pts: 155, reb: 45, pd: 47, eval: 174 }, "Coupe de France": { mj: 1, min: 24, pts: 11, reb: 2, pd: 2, eval: 7 } },
-    "Mathis Dossou-Yovo": { "Betclic ÉLITE": { mj: 3, min: 63, pts: 22, reb: 18, pd: 3, eval: 29 }, "EuroLeague": { mj: 6, min: 92, pts: 47, reb: 20, pd: 5, eval: 47 } },
-    "Joel Bolomboy": { "Betclic ÉLITE": { mj: 12, min: 297, pts: 85, reb: 85, pd: 21, eval: 162 }, "EuroLeague": { mj: 17, min: 340, pts: 115, reb: 72, pd: 13, eval: 172 }, "Coupe de France": { mj: 1, min: 25, pts: 6, reb: 8, pd: 3, eval: 15 } },
-    "Nate Sestina": { "Betclic ÉLITE": { mj: 13, min: 212, pts: 85, reb: 32, pd: 9, eval: 76 }, "EuroLeague": { mj: 19, min: 308, pts: 121, reb: 49, pd: 22, eval: 145 }, "Coupe de France": { mj: 1, min: 20, pts: 11, reb: 3, pd: 3, eval: 13 } },
-    "Yves Pons": { "Betclic ÉLITE": { mj: 8, min: 98, pts: 42, reb: 16, pd: 3, eval: 49 }, "EuroLeague": { mj: 10, min: 133, pts: 41, reb: 22, pd: 2, eval: 56 }, "Coupe de France": { mj: 1, min: 4, pts: 3, reb: 1, pd: 1, eval: 3 } },
-    "Juhann Begarin": { "Betclic ÉLITE": { mj: 2, min: 41, pts: 10, reb: 9, pd: 4, eval: 19 } },
-    "Yohan Bassoumba": { "Betclic ÉLITE": { mj: 5, min: 39, pts: 17, reb: 6, pd: 0, eval: 13 }, "EuroLeague": { mj: 7, min: 38, pts: 5, reb: 7, pd: 2, eval: 5 } },
-    "Edwin Jackson": { "Betclic ÉLITE": { mj: 12, min: 140, pts: 38, reb: 18, pd: 13, eval: 39 }, "EuroLeague": { mj: 6, min: 97, pts: 41, reb: 7, pd: 12, eval: 30 }, "Coupe de France": { mj: 1, min: 13, pts: 2, reb: 0, pd: 2, eval: 5 } },
-    "Bodian Massa": { "Betclic ÉLITE": { mj: 13, min: 140, pts: 30, reb: 42, pd: 3, eval: 52 }, "EuroLeague": { mj: 19, min: 272, pts: 60, reb: 50, pd: 14, eval: 95 }, "Coupe de France": { mj: 1, min: 12, pts: 3, reb: 7, pd: 0, eval: 10 } },
-    "David Lighty": { "Betclic ÉLITE": { mj: 4, min: 26, pts: 6, reb: 2, pd: 2, eval: 7 }, "EuroLeague": { mj: 16, min: 179, pts: 53, reb: 19, pd: 10, eval: 62 } },
-    "Lorenz Sanz": { "Betclic ÉLITE": { mj: 3, min: 10, pts: 4, reb: 2, pd: 1, eval: 3 }, "EuroLeague": { mj: 1, min: 1, pts: 0, reb: 1, pd: 0, eval: 1 } },
+    "Patty Mills": {"Betclic ÉLITE": {"mj": 10, "min": 235, "pts": 153, "reb": 24, "pd": 24, "eval": 150}, "EuroLeague": {"mj": 14, "min": 306, "pts": 202, "reb": 12, "pd": 34, "eval": 167}},
+    "Tremont Waters": {"Betclic ÉLITE": {"mj": 12, "min": 257, "pts": 159, "reb": 12, "pd": 59, "eval": 164}, "EuroLeague": {"mj": 19, "min": 354, "pts": 167, "reb": 17, "pd": 73, "eval": 142}, "Coupe de France": {"mj": 1, "min": 21, "pts": 15, "reb": 2, "pd": 4, "eval": 15}},
+    "Jae Crowder": {"Betclic ÉLITE": {"mj": 11, "min": 280, "pts": 144, "reb": 56, "pd": 37, "eval": 151}, "EuroLeague": {"mj": 14, "min": 320, "pts": 154, "reb": 51, "pd": 48, "eval": 149}, "Coupe de France": {"mj": 1, "min": 19, "pts": 11, "reb": 4, "pd": 1, "eval": 6}},
+    "Both Gach": {"Betclic ÉLITE": {"mj": 13, "min": 321, "pts": 135, "reb": 53, "pd": 18, "eval": 149}, "EuroLeague": {"mj": 20, "min": 443, "pts": 201, "reb": 53, "pd": 37, "eval": 214}, "Coupe de France": {"mj": 1, "min": 27, "pts": 14, "reb": 3, "pd": 2, "eval": 12}},
+    "Hugo Besson": {"Betclic ÉLITE": {"mj": 14, "min": 287, "pts": 125, "reb": 32, "pd": 28, "eval": 97}, "EuroLeague": {"mj": 19, "min": 355, "pts": 192, "reb": 56, "pd": 39, "eval": 188}, "Coupe de France": {"mj": 1, "min": 14, "pts": 8, "reb": 1, "pd": 0, "eval": 5}},
+    "Marc-Owen Fodzo Dada": {"Betclic ÉLITE": {"mj": 14, "min": 231, "pts": 124, "reb": 29, "pd": 33, "eval": 114}, "EuroLeague": {"mj": 19, "min": 274, "pts": 115, "reb": 25, "pd": 36, "eval": 98}, "Coupe de France": {"mj": 1, "min": 21, "pts": 11, "reb": 3, "pd": 4, "eval": 17}},
+    "TyTy Washington Jr.": {"Betclic ÉLITE": {"mj": 7, "min": 179, "pts": 55, "reb": 18, "pd": 34, "eval": 76}, "EuroLeague": {"mj": 16, "min": 350, "pts": 159, "reb": 47, "pd": 52, "eval": 184}, "Coupe de France": {"mj": 1, "min": 24, "pts": 11, "reb": 2, "pd": 2, "eval": 7}},
+    "Mathis Dossou-Yovo": {"Betclic ÉLITE": {"mj": 3, "min": 63, "pts": 22, "reb": 18, "pd": 3, "eval": 29}, "EuroLeague": {"mj": 6, "min": 92, "pts": 47, "reb": 20, "pd": 5, "eval": 47}},
+    "Joel Bolomboy": {"Betclic ÉLITE": {"mj": 12, "min": 297, "pts": 85, "reb": 85, "pd": 21, "eval": 162}, "EuroLeague": {"mj": 18, "min": 363, "pts": 124, "reb": 75, "pd": 13, "eval": 181}, "Coupe de France": {"mj": 1, "min": 25, "pts": 6, "reb": 8, "pd": 3, "eval": 15}},
+    "Nate Sestina": {"Betclic ÉLITE": {"mj": 13, "min": 212, "pts": 85, "reb": 32, "pd": 9, "eval": 76}, "EuroLeague": {"mj": 20, "min": 332, "pts": 134, "reb": 51, "pd": 25, "eval": 156}, "Coupe de France": {"mj": 1, "min": 20, "pts": 11, "reb": 3, "pd": 3, "eval": 13}},
+    "Yves Pons": {"Betclic ÉLITE": {"mj": 8, "min": 98, "pts": 42, "reb": 16, "pd": 3, "eval": 49}, "EuroLeague": {"mj": 10, "min": 133, "pts": 41, "reb": 22, "pd": 2, "eval": 56}, "Coupe de France": {"mj": 1, "min": 4, "pts": 3, "reb": 1, "pd": 1, "eval": 3}},
+    "Juhann Begarin": {"Betclic ÉLITE": {"mj": 2, "min": 41, "pts": 10, "reb": 9, "pd": 4, "eval": 19}},
+    "Yohan Bassoumba": {"Betclic ÉLITE": {"mj": 5, "min": 39, "pts": 17, "reb": 6, "pd": 0, "eval": 13}, "EuroLeague": {"mj": 8, "min": 53, "pts": 12, "reb": 7, "pd": 3, "eval": 9}},
+    "Edwin Jackson": {"Betclic ÉLITE": {"mj": 12, "min": 140, "pts": 38, "reb": 18, "pd": 13, "eval": 39}, "EuroLeague": {"mj": 7, "min": 102, "pts": 41, "reb": 8, "pd": 12, "eval": 28}, "Coupe de France": {"mj": 1, "min": 13, "pts": 2, "reb": 0, "pd": 2, "eval": 5}},
+    "Bodian Massa": {"Betclic ÉLITE": {"mj": 13, "min": 140, "pts": 30, "reb": 42, "pd": 3, "eval": 52}, "EuroLeague": {"mj": 19, "min": 272, "pts": 60, "reb": 50, "pd": 14, "eval": 95}, "Coupe de France": {"mj": 1, "min": 12, "pts": 3, "reb": 7, "pd": 0, "eval": 10}},
+    "David Lighty": {"Betclic ÉLITE": {"mj": 4, "min": 26, "pts": 6, "reb": 2, "pd": 2, "eval": 7}, "EuroLeague": {"mj": 16, "min": 179, "pts": 53, "reb": 19, "pd": 10, "eval": 62}},
+    "Lorenz Sanz": {"Betclic ÉLITE": {"mj": 3, "min": 10, "pts": 4, "reb": 2, "pd": 1, "eval": 3}, "EuroLeague": {"mj": 2, "min": 4, "pts": 0, "reb": 1, "pd": 0, "eval": -1}}
   },
 
 };
